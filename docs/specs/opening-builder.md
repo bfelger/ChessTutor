@@ -55,7 +55,13 @@ export function buildOpeningFromText(text: string): same | {ok:false, errors:[{c
 - Also checks that every `Id` is unique, that the file name equals `<Id>.pgn` (warning
   only), and that every manifest file exists.
 - Prints `file:line:col  code  message` for each error, then a summary
-  `N openings, M errors`.
+  `N openings, M errors` (N = manifest entries). Errors without a position use `1:1`.
+- Extra codes: `missing-file` (a manifest entry whose file doesn't exist) and
+  `duplicate-id` (an `Id` already used by an earlier file). Both count as errors.
+- A file name that differs from `<Id>.pgn` prints a `warning` line in the same format;
+  warnings are not counted in M and don't affect the exit code.
+- A missing or unparseable `manifest.json` (or one without an `openings` array) prints a
+  message naming the manifest path to stderr and exits 1, with no summary line.
 - Exit code 0 if there are no errors, 1 otherwise.
 
 ## Test cases (fixtures in `tests/fixtures/`)

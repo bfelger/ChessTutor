@@ -1,0 +1,5 @@
+[Id "illegal-two"]
+[Opening "Illegal Two"]
+[Side "white"]
+
+1. e4 e5 2. Nf3 (2. Qd5 Nc6) (2. Ke5 Nc6) 2... Nc6 *

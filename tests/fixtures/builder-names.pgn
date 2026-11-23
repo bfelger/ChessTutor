@@ -1,0 +1,6 @@
+[Id "names-test"]
+[Opening "Italian Game"]
+[Side "white"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 { [%name "Giuoco Piano"] }
+4. c3 ( 4. b4 { [%name "Evans Gambit"] } 4... Bxb4 ) 4... Nf6 *

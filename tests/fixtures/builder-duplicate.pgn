@@ -1,0 +1,5 @@
+[Id "duplicate-test"]
+[Opening "Duplicate Test"]
+[Side "white"]
+
+1. e4 e5 2. Nf3 (2. Nf3) 2... Nc6 *
