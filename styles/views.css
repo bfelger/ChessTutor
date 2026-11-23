@@ -76,3 +76,22 @@
 .branches:empty { display: none; }
 .branch { min-height: 44px; padding: 0 var(--space-3); }
 .controls-bar button:disabled { opacity: 0.4; }
+
+/* Practice view */
+.practice-status { margin: var(--space-1) 0; color: var(--muted); }
+.feedback { min-height: 1.5em; font-weight: 600; overflow-wrap: anywhere; }
+.feedback[data-kind="correct"] { color: var(--ok, #2e7d32); }
+.feedback[data-kind="wrong"] { color: var(--bad, #c62828); }
+.hint-text { margin: var(--space-1) 0; }
+.hint-text:empty { display: none; }
+.summary-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: var(--space-3) var(--space-4);
+  margin: var(--space-2) 0;
+}
+.summary-card h3 { margin: 0 0 var(--space-2); }
+.summary-card p { margin: 0 0 var(--space-1); }
+.summary-card .actions { margin-top: var(--space-3); }
+.summary-card .btn { border: 0; font: inherit; font-weight: 600; cursor: pointer; }

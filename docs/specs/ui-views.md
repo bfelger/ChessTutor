@@ -39,6 +39,11 @@ Mobile: board, then the name, then the comment, then a sticky control bar; the m
 ## Practice (T-017) {#practice}
 - `createPracticeSession(opening, {advanced, chooseReply})`. In advanced mode,
   `chooseReply` is weighted by `progress.nodeWeight`.
+- Reply weighting: `nodeWeight` scores learner-move records only, so a reply is weighted
+  by the highest `nodeWeight` among the learner moves that follow it (the reply itself at a leaf).
+- Toggling Advanced on the practice page discards the current session and starts a new one
+  in the new mode (the practice session has no `setAdvanced`).
+- **[Again]** replays the same line (opponent replies from the last `summary().lineNodeIds`).
 - Loop: when the status is `opponent-to-move`, wait `settings.opponentDelayMs` and then call `playOpponent()`.
 - Board movable for the learner color, with dests from `createPosition(fen).legalMoves()`.
 - What happens after each verdict:
