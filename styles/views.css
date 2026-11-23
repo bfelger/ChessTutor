@@ -111,3 +111,12 @@
 .badge { margin: var(--space-1) 0; font-weight: 600; color: var(--bad, #c62828); }
 .badge:empty { display: none; }
 .controls-bar [hidden] { display: none; }
+
+/* Progress view */
+.progress-actions { align-items: center; margin-bottom: var(--space-3); }
+.progress-actions .btn { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+.progress-actions select { min-height: 44px; max-width: 100%; }
+.table-scroll { overflow-x: auto; max-width: 100%; border: 1px solid var(--border); border-radius: 8px; }
+.progress-table { border-collapse: collapse; width: 100%; min-width: 480px; }
+.progress-table th, .progress-table td { padding: var(--space-2) var(--space-3); text-align: left; white-space: nowrap; border-bottom: 1px solid var(--border); }
+.progress-table .mode { color: var(--muted); font-weight: 400; }

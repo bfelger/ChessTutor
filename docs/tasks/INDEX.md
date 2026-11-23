@@ -26,8 +26,8 @@ Model tier: **small** = Haiku-class, **mid** = Sonnet-class, **large** = Opus-cl
 | [T-016](T-016-learn-view.md) | Learn view | 2 UI | T-008, T-015 | mid | done |
 | [T-017](T-017-practice-view.md) | Practice view (core and advanced) | 2 UI | T-009, T-014, T-016 | large | done |
 | [T-018](T-018-identify-view.md) | Identify view (quiz and explorer) | 2 UI | T-010, T-014, T-015 | mid | done |
-| [T-019](T-019-progress-view.md) | Progress view (stats, export/import) | 2 UI | T-011, T-015 | small | ready |
-| [T-020](T-020-e2e-journeys.md) | End-to-end user journeys (desktop and mobile) | 3 Polish | T-016…T-019 | mid | todo |
+| [T-019](T-019-progress-view.md) | Progress view (stats, export/import) | 2 UI | T-011, T-015 | small | done |
+| [T-020](T-020-e2e-journeys.md) | End-to-end user journeys (desktop and mobile) | 3 Polish | T-016…T-019 | mid | ready |
 | [T-021](T-021-accessibility.md) | Accessibility: keyboard and SAN entry, ARIA | 3 Polish | T-014 | mid | ready |
 | [T-022](T-022-pwa-offline.md) | PWA / offline (optional) | 3 Polish | T-015 | small | ready |
 
