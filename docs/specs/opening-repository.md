@@ -31,6 +31,7 @@ export function createRepository({ fetchText, baseUrl = 'openings/' }): Reposito
 - A file that fails to build → a `LoadError` carrying the builder's errors.
 - A duplicate `Id` → the second one is rejected with a `LoadError` with code `duplicate-id`.
 - Calling `loadAll` twice reloads and replaces the earlier state.
+- If a reload rejects with `ManifestError`, the earlier state is kept unchanged.
 
 ## Browser wiring (in `src/app.js`, not here)
 ```js

@@ -13,7 +13,7 @@ Model tier: **small** = Haiku-class, **mid** = Sonnet-class, **large** = Opus-cl
 | [T-003](T-003-pgn-tokenizer.md) | PGN tokenizer | 1 Core | T-001 | mid | done |
 | [T-004](T-004-pgn-parser.md) | PGN parser and tree helpers | 1 Core | T-003 | mid | done |
 | [T-005](T-005-opening-builder.md) | Opening builder and validate CLI | 1 Core | T-002, T-004 | mid | done |
-| [T-006](T-006-opening-repository.md) | Opening repository (manifest loader) | 1 Core | T-005 | small | ready |
+| [T-006](T-006-opening-repository.md) | Opening repository (manifest loader) | 1 Core | T-005 | small | done |
 | [T-007](T-007-identifier.md) | Position index and identifier | 1 Core | T-005 | mid | ready |
 | [T-008](T-008-learn-session.md) | Learn session state machine | 1 Core | T-005 | mid | ready |
 | [T-009](T-009-practice-session.md) | Practice session state machine | 1 Core | T-008 | mid | todo |
