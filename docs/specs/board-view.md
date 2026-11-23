@@ -53,6 +53,9 @@ DOM contract (relied on by e2e tests; don't change it without updating this spec
 </div>
 ```
 - Square classes: `light`/`dark`, plus `last-move`, `mark-correct|wrong|hint|check|target`, and `selected`.
+- Input adds: `.sq.dragging` (source square while dragging), `.pc.ghost` (the drag piece under
+  the pointer), and the promotion picker `.promotion` holding four
+  `button[data-promotion="q|r|b|n"]`.
 - Coordinates are shown on the edge squares (`.coord-file`, `.coord-rank`).
 - Pieces are SVG files in `assets/pieces/{wK,…,bP}.svg`, used as CSS background
   images. The set is Colin M.L. Burnett's "cburnett" (GPLv2+, as distributed by Lichess);
@@ -79,6 +82,9 @@ Pointer events only (no separate mouse or touch handlers).
 
 - `onMove` fires **only** for moves in `dests`. The caller then calls `setPosition`.
   The board doesn't move pieces on its own beyond the drag ghost.
+- "Own piece" means any piece of `movable.color`, even one with no `dests` (it is selected
+  but has no targets).
+- `setPosition`, `setOrientation` and `setMovable` clear any selection, drag or open picker.
 - Keyboard and SAN text entry are covered by T-021, not here.
 
 ## E2E test cases (`tests/e2e/board.spec.js`, both desktop and mobile projects)

@@ -1,5 +1,6 @@
 // Spec: docs/specs/board-view.md
 import { fenToPieces, diffPieces, indexToSquare } from './geometry.js';
+import { attachBoardInput } from './board-input.js';
 
 const MARK_KINDS = ['correct', 'wrong', 'hint', 'check', 'target'];
 const MARK_CLASSES = MARK_KINDS.map((k) => `mark-${k}`);
@@ -17,6 +18,9 @@ export function createBoardView(container, {
   let marks = [];
   const flashes = new Map(); // square -> {kind, timer}
   const squares = new Map(); // square -> element
+  let movable = null; // { color, dests } or null = not interactive
+  let selection = { square: null, targets: [] };
+  const moveListeners = new Set();
 
   function render() {
     root.dataset.orientation = currentOrientation;
@@ -69,8 +73,10 @@ export function createBoardView(container, {
 
   function applyHighlights() {
     for (const el of squares.values()) {
-      el.classList.remove('last-move', ...MARK_CLASSES);
+      el.classList.remove('last-move', 'selected', ...MARK_CLASSES);
     }
+    if (selection.square) squares.get(selection.square)?.classList.add('selected');
+    for (const sq of selection.targets) squares.get(sq)?.classList.add('mark-target');
     for (const sq of lastMove) if (sq) squares.get(sq)?.classList.add('last-move');
     for (const { square, kind } of marks) {
       squares.get(square)?.classList.add(`mark-${kind}`);
@@ -81,6 +87,7 @@ export function createBoardView(container, {
   }
 
   function setPosition(fen, { animate = true } = {}) {
+    input.reset();
     const next = fenToPieces(fen);
     const diff = diffPieces(pieces, next);
     pieces = next;
@@ -114,6 +121,7 @@ export function createBoardView(container, {
   function setOrientation(o) {
     const next = o === 'black' ? 'black' : 'white';
     if (next === currentOrientation) return;
+    input.reset();
     currentOrientation = next;
     render();
   }
@@ -140,11 +148,37 @@ export function createBoardView(container, {
     applyHighlights();
   }
 
+  function setMovable(m) {
+    input.reset();
+    movable = m && m.color ? { color: m.color, dests: m.dests || new Map() } : null;
+  }
+
+  function onMove(cb) {
+    moveListeners.add(cb);
+    return () => moveListeners.delete(cb);
+  }
+
   function destroy() {
+    input.destroy();
+    moveListeners.clear();
     for (const { timer } of flashes.values()) clearTimeout(timer);
     flashes.clear();
     root.remove();
   }
+
+  const input = attachBoardInput(root, {
+    getPiece: (sq) => pieces.get(sq),
+    getOrientation: () => currentOrientation,
+    getMovable: () => movable,
+    getSquareEl: (sq) => squares.get(sq),
+    setSelection: (square, targets) => {
+      selection = { square, targets: square ? [...targets] : [] };
+      applyHighlights();
+    },
+    emit: (move) => {
+      for (const cb of [...moveListeners]) cb(move);
+    },
+  });
 
   render();
 
@@ -156,6 +190,8 @@ export function createBoardView(container, {
     setLastMove,
     setMarks,
     flash,
+    setMovable,
+    onMove,
     destroy,
   };
 }

@@ -67,3 +67,38 @@
 .coord-rank { left: 3%; top: 3%; }
 .sq.light .coord-file, .sq.light .coord-rank { color: var(--sq-dark); }
 .sq.dark .coord-file, .sq.dark .coord-rank { color: var(--sq-light); }
+
+/* ---- Input (T-014) ---- */
+.board { position: relative; }
+
+/* The source piece fades while its ghost is being dragged. */
+.sq.dragging .pc { opacity: 0.3; }
+
+.pc.ghost {
+  position: fixed;
+  inset: auto;
+  z-index: 20;
+  pointer-events: none;
+  will-change: left, top;
+}
+
+.promotion {
+  position: absolute;
+  z-index: 30;
+  width: 12.5%;
+  display: flex;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+.promotion-choice {
+  position: relative;
+  flex: none;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background: #fff;
+  cursor: pointer;
+}
+.promotion-choice:focus-visible { outline: 3px solid #2196f3; outline-offset: -3px; }
+.promotion-choice .pc { inset: 6%; }
