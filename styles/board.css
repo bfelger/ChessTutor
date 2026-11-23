@@ -1,0 +1,69 @@
+/* Spec: docs/specs/board-view.md */
+.board {
+  --board-max: 640px;
+  --sq-light: #f0d9b5;
+  --sq-dark: #b58863;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  aspect-ratio: 1;
+  width: min(100%, var(--board-max));
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.sq {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+.sq.light { background: var(--sq-light); }
+.sq.dark { background: var(--sq-dark); }
+
+.sq.last-move { box-shadow: inset 0 0 0 100vmax rgba(255, 235, 59, 0.35); }
+.sq.selected { box-shadow: inset 0 0 0 100vmax rgba(80, 160, 255, 0.4); }
+.sq.mark-correct { box-shadow: inset 0 0 0 100vmax rgba(76, 175, 80, 0.5); }
+.sq.mark-wrong { box-shadow: inset 0 0 0 100vmax rgba(244, 67, 54, 0.5); }
+.sq.mark-hint { box-shadow: inset 0 0 0 100vmax rgba(33, 150, 243, 0.45); }
+.sq.mark-check { box-shadow: inset 0 0 0 100vmax rgba(255, 82, 82, 0.55); }
+.sq.mark-target::after {
+  content: '';
+  position: absolute;
+  inset: 35%;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+
+.pc {
+  position: absolute;
+  inset: 0;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  will-change: transform;
+}
+.pc[data-piece='wK'] { background-image: url('../assets/pieces/wK.svg'); }
+.pc[data-piece='wQ'] { background-image: url('../assets/pieces/wQ.svg'); }
+.pc[data-piece='wR'] { background-image: url('../assets/pieces/wR.svg'); }
+.pc[data-piece='wB'] { background-image: url('../assets/pieces/wB.svg'); }
+.pc[data-piece='wN'] { background-image: url('../assets/pieces/wN.svg'); }
+.pc[data-piece='wP'] { background-image: url('../assets/pieces/wP.svg'); }
+.pc[data-piece='bK'] { background-image: url('../assets/pieces/bK.svg'); }
+.pc[data-piece='bQ'] { background-image: url('../assets/pieces/bQ.svg'); }
+.pc[data-piece='bR'] { background-image: url('../assets/pieces/bR.svg'); }
+.pc[data-piece='bB'] { background-image: url('../assets/pieces/bB.svg'); }
+.pc[data-piece='bN'] { background-image: url('../assets/pieces/bN.svg'); }
+.pc[data-piece='bP'] { background-image: url('../assets/pieces/bP.svg'); }
+
+.coord-file,
+.coord-rank {
+  position: absolute;
+  font: 600 clamp(8px, 1.6vmin, 12px) / 1 system-ui, sans-serif;
+  pointer-events: none;
+}
+.coord-file { right: 3%; bottom: 3%; }
+.coord-rank { left: 3%; top: 3%; }
+.sq.light .coord-file, .sq.light .coord-rank { color: var(--sq-dark); }
+.sq.dark .coord-file, .sq.dark .coord-rank { color: var(--sq-light); }

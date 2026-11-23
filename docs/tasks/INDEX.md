@@ -20,9 +20,9 @@ Model tier: **small** = Haiku-class, **mid** = Sonnet-class, **large** = Opus-cl
 | [T-010](T-010-quiz.md) | Quiz generator | 1 Core | T-007 | mid | done |
 | [T-011](T-011-progress.md) | Storage wrapper and progress/SRS | 1 Core | T-008 | mid | done |
 | [T-012](T-012-seed-content.md) | Seed opening content (3 openings) | 1 Content | T-005 | large + human review | done |
-| [T-013](T-013-board-view.md) | Board geometry and rendering | 2 UI | T-001 | mid | ready |
-| [T-014](T-014-board-input.md) | Board input: tap, drag, promotion | 2 UI | T-013 | large | todo |
-| [T-015](T-015-app-shell.md) | App shell: router, settings, layout, Home | 2 UI | T-006, T-011, T-013 | mid | todo |
+| [T-013](T-013-board-view.md) | Board geometry and rendering | 2 UI | T-001 | mid | done |
+| [T-014](T-014-board-input.md) | Board input: tap, drag, promotion | 2 UI | T-013 | large | ready |
+| [T-015](T-015-app-shell.md) | App shell: router, settings, layout, Home | 2 UI | T-006, T-011, T-013 | mid | ready |
 | [T-016](T-016-learn-view.md) | Learn view | 2 UI | T-008, T-015 | mid | todo |
 | [T-017](T-017-practice-view.md) | Practice view (core and advanced) | 2 UI | T-009, T-014, T-016 | large | todo |
 | [T-018](T-018-identify-view.md) | Identify view (quiz and explorer) | 2 UI | T-010, T-014, T-015 | mid | todo |

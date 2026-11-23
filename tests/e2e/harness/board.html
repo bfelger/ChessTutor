@@ -1,0 +1,22 @@
+<!doctype html>
+<!-- Spec: docs/specs/board-view.md -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Board harness</title>
+  <link rel="stylesheet" href="/styles/board.css">
+  <style>body { margin: 0; } #host { width: 100%; }</style>
+</head>
+<body>
+  <div id="host"></div>
+  <script type="module">
+    import { createBoardView } from '/src/ui/board/board-view.js';
+    const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+    const board = createBoardView(document.getElementById('host'));
+    board.setPosition(START, { animate: false });
+    window.board = board;
+    window.ready = true;
+  </script>
+</body>
+</html>

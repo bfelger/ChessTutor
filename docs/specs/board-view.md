@@ -15,7 +15,8 @@ export function squareToIndex(square, orientation): {row:0..7, col:0..7}; // row
 export function indexToSquare(row, col, orientation): string;
 export function pointToSquare(x, y, rect: {left,top,width,height}, orientation): string | null; // null if outside
 export function fenToPieces(fen): Map<square, 'wK'|'bP'|...>;
-export function diffPieces(prev: Map, next: Map): {added:[], removed:[], moved:[{from,to,piece}]}; // for animation
+export function diffPieces(prev: Map, next: Map): {
+  added: [{square,piece}], removed: [{square,piece}], moved: [{from,to,piece}] }; // for animation
 ```
 
 Geometry test cases:
@@ -23,7 +24,7 @@ Geometry test cases:
 - **TC-G2** `indexToSquare` is the inverse of `squareToIndex` for all 64 squares in both orientations.
 - **TC-G3** `pointToSquare` at the centre of each corner square in a 400×400 rect; an outside point → null.
 - **TC-G4** `fenToPieces(START_FEN)` has 32 entries, e1 → 'wK'.
-- **TC-G5** `diffPieces` for 1.e4 → moved `[{from:'e2',to:'e4',piece:'wP'}]`; for a capture → moved + removed; castling → two moves.
+- **TC-G5** `diffPieces` for 1.e4 → moved `[{from:'e2',to:'e4',piece:'wP'}]`; for a capture → moved + `removed: [{square, piece}]` (the captured piece); castling → two moves.
 
 ## Board view API (T-013)
 
@@ -38,6 +39,7 @@ export function createBoardView(container: HTMLElement, {
 //   setMarks([{square, kind:'correct'|'wrong'|'hint'|'check'|'target'}])   // replaces previous marks
 //   flash(square, kind, ms=600)                                          // temporary mark
 //   destroy()
+//   element: HTMLElement                                                  // the root .board div
 //   // added by T-014:
 //   setMovable({ color:'w'|'b'|null, dests: Map<from, to[]> })            // null = not interactive
 //   onMove(cb: ({from,to,promotion?}) => void): unsubscribe
@@ -53,8 +55,8 @@ DOM contract (relied on by e2e tests; don't change it without updating this spec
 - Square classes: `light`/`dark`, plus `last-move`, `mark-correct|wrong|hint|check|target`, and `selected`.
 - Coordinates are shown on the edge squares (`.coord-file`, `.coord-rank`).
 - Pieces are SVG files in `assets/pieces/{wK,…,bP}.svg`, used as CSS background
-  images. **Open question for T-013:** pick a piece set whose license allows
-  redistribution (record it in `assets/pieces/LICENSE`) and get a human to sign off.
+  images. The set is Colin M.L. Burnett's "cburnett" (GPLv2+, as distributed by Lichess);
+  the license and source are recorded in `assets/pieces/LICENSE`. A human signed off on it in T-013.
 
 ## Layout and responsiveness
 - `.board` uses `aspect-ratio: 1` and `width: min(100%, var(--board-max))`. The
