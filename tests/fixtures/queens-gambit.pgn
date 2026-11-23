@@ -1,0 +1,8 @@
+[Id "queens-gambit"]
+[Opening "Queen's Gambit"]
+[ECO "D06"]
+[Side "white"]
+
+1. d4 d5 2. c4 e6 { [%name "Queen's Gambit Declined"] }
+  ( 2... dxc4 { [%name "Queen's Gambit Accepted"] } )
+3. Nc3 Nf6 *
