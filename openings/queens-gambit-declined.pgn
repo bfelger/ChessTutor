@@ -1,0 +1,34 @@
+[Id "queens-gambit-declined"]
+[Opening "Queen's Gambit Declined"]
+[ECO "D60"]
+[Side "white"]
+
+{ White offers a wing pawn to win control of the center. If Black grabs it, White gets a free hand in the middle. Black usually declines and builds a solid, slightly cramped position. }
+1. d4 { Claim central space and open the diagonal for the queenside bishop. } 1... d5
+2. c4 { Challenge d5 from the side. If Black takes, White recovers the pawn with a lasting center advantage. } 2... e6
+3. Nc3 { Add pressure on d5 and develop a piece toward the center. } 3... Nf6
+4. Bg5 { Pin the knight that guards d5, so the d5 pawn has fewer defenders. } 4... Be7
+  ( 4... Nbd7 { Black develops the other knight and asks White to show a plan. }
+    5. e3 { Solid: support d4 and free the light-squared bishop. }
+      ( 5. cxd5 { Take on d5 now, so that Black's pinned knight cannot recapture comfortably. }
+        5... exd5 { [%name "Elephant Trap Line"] Black recaptures with the pawn and keeps a firm center. }
+        6. e3 { Stay calm. Grabbing d5 with the knight loses a piece: after the knights trade, the bishop takes the queen and Black wins material back with a check. }
+        6... c6 7. Bd3 { Develop the bishop to its best diagonal. } 7... Be7 )
+    5... c6 6. Nf3 { Develop and guard d4. } 6... Qa5 { [%name "Cambridge Springs"] The queen adds a pin on the c3 knight, so White has to watch tactics on c3. }
+    7. Nd2 { Add a defender to the knight on c3 so the pin does no damage, and get ready to recapture there. } 7... Bb4 )
+5. e3 { Support the d4 pawn and open the bishop on f1. } 5... O-O
+6. Nf3 { Complete kingside development before choosing a plan. } 6... Nbd7 { [%name "Orthodox Defense"] Black sets up a compact defensive formation. }
+  ( 6... h6 { Black asks the bishop what it wants to do. }
+    7. Bh4 { Keep the pin. } 7... b6 { [%name "Tartakower Variation"] Black plans to fianchetto the bishop and trade pieces to relieve the cramp. }
+    8. cxd5 { Open the c-file and clarify the center. } 8... Nxd5
+    9. Bxe7 { Trade a defender while it is still possible. } 9... Qxe7
+    10. Nxd5 { Trade another of Black's active pieces. } 10... exd5
+    11. Rc1 { Occupy the open file at once. } 11... Be6
+    12. Qa4 { Eye the a-file and c6 square for a queenside initiative. } 12... c5
+    13. Qa3 { Keep the queen active while the pawn structure is clarified. } 13... Rc8 )
+7. Rc1 { Prepare to meet ...c6 and ...dxc4 with active play on the c-file. } 7... c6
+8. Bd3 { Aim at the kingside and prepare to recapture on c4 in the best way. } 8... dxc4
+9. Bxc4 { Win the pawn back with a developing move. } 9... Nd5
+10. Bxe7 { Trade the bishop to remove Black's most active defender. } 10... Qxe7
+11. O-O { Safe king first. Black's trades have not changed the plan. } 11... Nxc3
+12. Rxc3 { Keep pieces active and ready for the central break. } 12... e5 *

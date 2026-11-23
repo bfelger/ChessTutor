@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "openings": [
+    { "file": "italian-game.pgn" },
+    { "file": "queens-gambit-declined.pgn" },
+    { "file": "sicilian-najdorf.pgn" }
+  ]
+}

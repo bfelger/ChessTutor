@@ -1,0 +1,40 @@
+[Id "sicilian-najdorf"]
+[Opening "Sicilian Defense: Najdorf Variation"]
+[ECO "B90"]
+[Side "black"]
+
+{ Black fights for the center with a wing pawn and aims for an unbalanced game with winning chances. The quiet a6 move is the signature idea: it controls b5 and prepares queenside expansion. }
+1. e4 1... c5 { Challenge the center from the flank instead of copying White. }
+2. Nf3 2... d6 { Prepare ...Nf6 without allowing e4-e5 to gain time. }
+3. d4
+  ( 3. Bb5+ { [%name "Moscow Variation"] White checks right away to trade the light-squared bishop. }
+    3... Bd7 { Block with the bishop and offer a trade. }
+    4. Bxd7+ Qxd7 { Recapture with the queen, keeping the structure intact. }
+    5. c4 Nc6 { Develop and watch the d4 square. }
+    6. Nc3 Nf6 { Bring the last kingside piece out. } )
+3... cxd4 { Trade the c-pawn for White's central d-pawn. }
+4. Nxd4 4... Nf6 { Hit the e4 pawn and force White to defend it. }
+5. Nc3 5... a6 { The Najdorf move: stop Nb5 and Bb5, and prepare ...b5. }
+6. Be3
+  ( 6. Bg5 { [%name "Najdorf, 6.Bg5"] White pins the knight to pressure the e6 square. }
+    6... e6 { Build a solid center and prepare ...Be7 and ...Qc7. }
+    7. f4 7... Be7 { Develop the bishop to safety and prepare castling. }
+    8. Qf3 8... Qc7 { Protect e7 and keep contact with the c-file. }
+    9. O-O-O 9... Nbd7 { Finish development. The knight supports ...b5 and ...Nc5. } )
+  ( 6. Be2 { [%name "Opocensky Variation"] A calm development move that keeps all options open. }
+    6... e5 { Gain space and drive the knight from d4. }
+    7. Nb3 7... Be7 { Develop and prepare to castle. }
+    8. O-O 8... O-O { Safe king. Black's structure is solid and flexible. } )
+  ( 6. Bc4 { [%name "Najdorf, 6.Bc4"] White aims at f7 and prepares aggressive play. }
+    6... e6 { Close the diagonal to f7 and stay compact. }
+    7. Bb3 7... b5 { Use the a6 pawn: expand while the bishop is out of reach. }
+    8. O-O 8... Be7 { Develop and prepare to castle. } )
+6... e5 { Kick the knight from d4 and take control of the center. }
+7. Nb3 7... Be6 { Develop with a threat to hit c4 and keep d5 under watch. }
+8. f3 { White builds a pawn wall and heads for a kingside attack. } 8... Be7 { Develop and prepare to castle. }
+9. Qd2 9... O-O { Safe king. Black will counterattack on the queenside. }
+10. O-O-O 10... Nbd7 { Bring the last minor piece into play and support ...b5. }
+11. g4 { White starts the pawn storm on the kingside. } 11... b5 { Race ahead with your own attack, using the a6 pawn as support. }
+12. g5 12... b4 { Hit the knight on c3 so that White must react. }
+13. Ne2 13... Ne8 { Retreat the attacked knight and keep the position solid. }
+14. f4 14... a5 { Keep the queenside pawns rolling while White's attack gathers speed. } *
