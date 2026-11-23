@@ -70,6 +70,14 @@ Two tabs:
   After each move, `identifyMoves` updates the panel: the name and ECO, an
   "out of book after move N" badge when `exact` is false, and the continuations list
   (clicking one plays it). [Undo] and [Reset].
+- **Seeding:** a `?seed=N` query parameter seeds the quiz rng. It is read from
+  `location.search` (e.g. `/?seed=3#/identify`), not from the hash, because the router
+  matches the hash exactly.
+- **Test hook:** when a seed is present, the view root carries `data-answer` (the correct
+  name) so E2E tests can answer deterministically. It is absent without a seed.
+- **Explore details:** "out of book after move N" uses the full-move number,
+  `ceil(matchedPly / 2)`. Continuations are listed only after an exact match, and only
+  core ones unless Advanced is on.
 - **E2E:** answering a quiz with the correct choice shows ✓; playing 1.e4 e5 2.Nf3 Nc6
   3.Bc4 Nf6 in Explore shows "Two Knights Defense".
 
