@@ -27,7 +27,7 @@ export function createPosition(fen = START_FEN): Position;
 //            | UCI string ("e2e4", "e7e8q")
 //            | {from, to, promotion?}
 //   undo(): MoveInfo | null
-//   clone(): Position                        independent copy
+//   clone(): Position                        independent copy; replays history, so undo() still works
 //   isCheck(): boolean
 //   isGameOver(): boolean
 

@@ -25,7 +25,7 @@ identify them, learn them, and practice the right moves, on desktop and mobile.
 6. **No runtime dependencies and no build step.** The only dev dependency is Playwright.
 7. Every source file starts with `// Spec: docs/specs/<name>.md`.
 8. **Stay inside the task's *Files* list.** If you need to edit anything else, stop and say so.
-9. Don't commit unless asked. Don't change `docs/tasks/INDEX.md` status unless your
+9. Commit and mark the task `done` in `docs/tasks/INDEX.md` only when the task finished cleanly: all acceptance criteria met, tests pass, and no open questions, spec gaps or follow-ups. Otherwise leave the status as it is, don't commit, and report. Also mark any tasks whose dependencies are now all `done` as `ready`.
    instructions say to.
 
 ## Commands (available once T-001 is done)
