@@ -2,12 +2,26 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Chess Tutor</title>
   <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/board.css">
+  <link rel="stylesheet" href="styles/views.css">
 </head>
 <body>
-  <main id="view">Chess Tutor</main>
+  <header class="app-header">
+    <a class="app-title" href="#/">Chess Tutor</a>
+    <nav>
+      <a href="#/" data-nav="home">Openings</a>
+      <a href="#/identify" data-nav="identify">Identify</a>
+      <a href="#/progress" data-nav="progress">Progress</a>
+    </nav>
+    <button id="advanced-toggle" class="switch" type="button" role="switch" aria-checked="false">
+      <span class="switch-label">Advanced</span><span class="switch-knob" aria-hidden="true"></span>
+    </button>
+  </header>
+  <main id="view"></main>
+  <div id="toast" role="status" aria-live="polite"></div>
   <script type="module" src="src/app.js"></script>
 </body>
 </html>

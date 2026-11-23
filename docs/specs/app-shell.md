@@ -43,7 +43,8 @@ Every view module exports:
 ```js
 export function mount(container: HTMLElement, ctx: AppContext, params): () => void; // returns unmount
 ```
-`AppContext = { repo, index, progress, settings, router, toast(msg) }`.
+`AppContext = { repo, index, progress, settings, router, toast(msg), loadErrors }`
+(`loadErrors` is the `errors` array from `repo.loadAll()`; Home lists it).
 `app.js` unmounts the previous view before mounting the next one. Views must remove
 every listener and timer when unmounted.
 

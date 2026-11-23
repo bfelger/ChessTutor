@@ -1,0 +1,55 @@
+/* Spec: docs/specs/app-shell.md#layout, docs/specs/ui-views.md */
+.card-list { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+
+.opening-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: var(--space-3) var(--space-4);
+  min-width: 0;
+}
+.opening-card h3 { margin: 0; overflow-wrap: anywhere; }
+.opening-card .eco { color: var(--muted); font-weight: 400; font-size: 0.85em; }
+.opening-card .stats { margin: var(--space-1) 0 var(--space-3); color: var(--muted); }
+.actions { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 var(--space-4);
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--accent-text);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.warning { background: var(--warn-bg); border-radius: 8px; padding: var(--space-2) var(--space-3); margin-bottom: var(--space-3); }
+.warning li { overflow-wrap: anywhere; }
+
+.fatal { padding: var(--space-4); }
+
+/* Layout: mobile first, board on top and the panel below */
+.view-layout { display: grid; gap: var(--space-3); grid-template-columns: minmax(0, 1fr); }
+.view-layout .panel { min-width: 0; }
+.controls-bar {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+.controls-bar button { min-height: 44px; min-width: 44px; }
+
+@media (min-width: 768px) {
+  .view-layout {
+    grid-template-columns: minmax(320px, min(80vh, 640px)) minmax(0, 420px);
+    align-items: start;
+  }
+  .controls-bar { position: static; border-top: 0; padding: 0; background: none; }
+}
