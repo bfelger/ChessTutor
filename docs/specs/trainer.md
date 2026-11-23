@@ -107,9 +107,10 @@ export function createPracticeSession(opening: Opening, {
      reaches `maxWrongBeforeReveal`, set `revealed: true` and `hintLevel = 2`.
    - `attempt` is included **once per learner node**, on the first `correct` or `wrong`
      verdict at that node. `correct` = whether that first verdict was correct AND
-     `hintLevel` was 0. `moveKey` = `${opening.id}|${node.key}|${expected[0].uci}`
-     (`node` being the position before the move). If there are several expected moves,
-     use the first.
+     `hintLevel` was 0. `moveKey` = `${opening.id}|${node.key}|${uci}`
+     (`node` being the position before the move). On a `correct` verdict, `uci` is the move
+     the learner actually played (so each of several expected moves has its own record).
+     On a first `wrong` verdict no expected move was played, so `uci` = `expected[0].uci`.
 4. **playOpponent:** candidates = playable opponent children; pick with
    `chooseReply(candidates, {rng, node, opening})`, then advance.
 5. **hint:** level 1 = the UI shows `expected[0].from`; level 2 = the UI shows the full

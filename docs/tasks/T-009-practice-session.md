@@ -24,7 +24,7 @@ emits progress attempts.
 
 ## Acceptance criteria
 - [ ] Every TC passes
-- [ ] `attempt.moveKey` is exactly `${opening.id}|${node.key}|${expected[0].uci}`
+- [ ] `attempt.moveKey` is `${opening.id}|${node.key}|${uci}`: the played move on a correct verdict, `expected[0].uci` on a first wrong one
 - [ ] No timers. Exported `StateError`.
 
 ## Out of scope

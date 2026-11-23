@@ -172,3 +172,14 @@ test('TC-P15 restart resets state and counters', () => {
   assert.deepEqual(s.summary(), { plies: 0, learnerMoves: 0, firstTryCorrect: 0, mistakes: 0, accuracy: 0, lineNodeIds: [] });
   assert.equal(s.submit('e4').attempt.correct, true);
 });
+
+test('TC-P-key correct attempt key uses the move actually played (advanced, several expected)', () => {
+  const s = createPracticeSession(white, { advanced: true, chooseReply: (c) => c[0] });
+  play(s, 'e4', 'Nf3', 'Bc4', 'c3', 'd4', 'cxd4');
+  s.playOpponent(); // 6...Bb4+
+  const st = s.state();
+  assert.deepEqual(st.expected.map((n) => n.san), ['Bd2', 'Nc3']);
+  const r = s.submit('Nc3');
+  assert.equal(r.verdict, 'correct');
+  assert.equal(r.attempt.moveKey, `italian-game|${st.node.key}|${st.expected[1].uci}`);
+});

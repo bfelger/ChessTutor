@@ -89,7 +89,7 @@ export function createPracticeSession(
           attempted.add(node.id);
           const correct = hintLevel === 0;
           if (correct) firstTryCorrect++;
-          result.attempt = { moveKey: `${opening.id}|${node.key}|${expected[0].uci}`, correct };
+          result.attempt = { moveKey: `${opening.id}|${node.key}|${hit.uci}`, correct };
         }
         learnerMoves++;
         advance(hit);

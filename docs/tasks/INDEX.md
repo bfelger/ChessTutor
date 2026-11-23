@@ -18,7 +18,7 @@ Model tier: **small** = Haiku-class, **mid** = Sonnet-class, **large** = Opus-cl
 | [T-008](T-008-learn-session.md) | Learn session state machine | 1 Core | T-005 | mid | done |
 | [T-009](T-009-practice-session.md) | Practice session state machine | 1 Core | T-008 | mid | done |
 | [T-010](T-010-quiz.md) | Quiz generator | 1 Core | T-007 | mid | done |
-| [T-011](T-011-progress.md) | Storage wrapper and progress/SRS | 1 Core | T-008 | mid | ready |
+| [T-011](T-011-progress.md) | Storage wrapper and progress/SRS | 1 Core | T-008 | mid | done |
 | [T-012](T-012-seed-content.md) | Seed opening content (3 openings) | 1 Content | T-005 | large + human review | ready |
 | [T-013](T-013-board-view.md) | Board geometry and rendering | 2 UI | T-001 | mid | ready |
 | [T-014](T-014-board-input.md) | Board input: tap, drag, promotion | 2 UI | T-013 | large | todo |
