@@ -1,0 +1,30 @@
+# Vision
+
+Chess Tutor is a personal trainer for chess openings. It runs fully in the browser on
+desktop and phone, with no account and no server.
+
+## User stories
+
+Tasks and specs refer to these by ID.
+
+| ID | Story | Acceptance (high level) |
+|---|---|---|
+| **US-1 Identify** | When an opponent plays an opening against me, I want to recognize it by name. | *Quiz*: the app plays N plies from a random line and I pick the name from 4 choices. *Explorer*: I play moves freely and the app shows the current opening name live, or says "out of book". |
+| **US-2 Learn** | I want to step through an opening's main line with comments, so I know the ideas behind it. | Board is oriented to my side. Forward/back/jump work. Comments and annotation symbols (`!`, `?!`…) are shown. I can enter branches. |
+| **US-3 Practice** | I want to find the correct move at each of my turns. | The app plays the opponent's moves. My move is judged *correct*, *alternative* (a known move, but not the one being drilled) or *wrong*. Hints are available. I get a summary at the end of the line. |
+| **US-4 Advanced** | I want to learn the key continuations and variations, not just the main line. | An "Advanced" toggle adds variations: the opponent sometimes picks a sideline and I have to answer it correctly. Coverage stats show which branches I've seen. |
+| **US-5 Author** | I want to add openings as SAN lines with annotations and comments. | Write a `.pgn` file and add it to `openings/manifest.json`. `npm run validate` reports illegal moves with line numbers. |
+| **US-6 Devices** | I want it to work well on my phone and my desktop. | Tap-tap and drag both work. Portrait phone layout with no horizontal scroll. Board fits the viewport. |
+| **US-7 Progress** | I want the app to remember what I know and focus on what I don't. | Accuracy is stored per move. Spaced repetition picks the moves that are due. Progress can be exported and imported as JSON. |
+
+## Non-goals
+
+- No engine analysis or evaluation
+- No online play, accounts or backend
+- No build tooling, framework or npm runtime dependencies
+- No full PGN game databases (one opening tree per file is enough)
+
+## Future ideas (not planned)
+
+Board arrows and highlights from `[%cal]`/`[%csl]` comments, an offline PWA (T-022 is
+optional), sound, and importing a repertoire from Lichess or Chess.com.
