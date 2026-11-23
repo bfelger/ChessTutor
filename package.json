@@ -1,0 +1,16 @@
+{
+  "name": "chess-tutor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "test:e2e": "playwright test",
+    "serve": "node scripts/serve.js",
+    "validate": "node scripts/validate-openings.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.48.0"
+  }
+}

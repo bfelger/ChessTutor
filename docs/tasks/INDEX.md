@@ -8,9 +8,9 @@ Model tier: **small** = Haiku-class, **mid** = Sonnet-class, **large** = Opus-cl
 
 | ID | Title | Phase | Depends on | Tier | Status |
 |---|---|---|---|---|---|
-| [T-001](T-001-bootstrap.md) | Bootstrap tooling and skeleton | 0 Foundation | — | small | ready |
-| [T-002](T-002-chess-adapter.md) | Vendor chess.js and build the adapter | 0 Foundation | T-001 | small | todo |
-| [T-003](T-003-pgn-tokenizer.md) | PGN tokenizer | 1 Core | T-001 | mid | todo |
+| [T-001](T-001-bootstrap.md) | Bootstrap tooling and skeleton | 0 Foundation | — | small | done |
+| [T-002](T-002-chess-adapter.md) | Vendor chess.js and build the adapter | 0 Foundation | T-001 | small | ready |
+| [T-003](T-003-pgn-tokenizer.md) | PGN tokenizer | 1 Core | T-001 | mid | ready |
 | [T-004](T-004-pgn-parser.md) | PGN parser and tree helpers | 1 Core | T-003 | mid | todo |
 | [T-005](T-005-opening-builder.md) | Opening builder and validate CLI | 1 Core | T-002, T-004 | mid | todo |
 | [T-006](T-006-opening-repository.md) | Opening repository (manifest loader) | 1 Core | T-005 | small | todo |
@@ -20,7 +20,7 @@ Model tier: **small** = Haiku-class, **mid** = Sonnet-class, **large** = Opus-cl
 | [T-010](T-010-quiz.md) | Quiz generator | 1 Core | T-007 | mid | todo |
 | [T-011](T-011-progress.md) | Storage wrapper and progress/SRS | 1 Core | T-008 | mid | todo |
 | [T-012](T-012-seed-content.md) | Seed opening content (3 openings) | 1 Content | T-005 | large + human review | todo |
-| [T-013](T-013-board-view.md) | Board geometry and rendering | 2 UI | T-001 | mid | todo |
+| [T-013](T-013-board-view.md) | Board geometry and rendering | 2 UI | T-001 | mid | ready |
 | [T-014](T-014-board-input.md) | Board input: tap, drag, promotion | 2 UI | T-013 | large | todo |
 | [T-015](T-015-app-shell.md) | App shell: router, settings, layout, Home | 2 UI | T-006, T-011, T-013 | mid | todo |
 | [T-016](T-016-learn-view.md) | Learn view | 2 UI | T-008, T-015 | mid | todo |
