@@ -1,0 +1,19 @@
+[Id "italian-game"]
+[Opening "Italian Game"]
+[ECO "C50"]
+[Side "white"]
+
+{ White develops quickly and aims the bishop at f7, Black's weakest point. }
+1. e4 { Grab the center and open lines for the queen and bishop. } 1... e5
+2. Nf3 { Develop with tempo: e5 is attacked. } 2... Nc6
+3. Bc4 { The Italian bishop eyes f7. }
+3... Bc5 { [%name "Giuoco Piano"] The "quiet game": Black mirrors White's development. }
+  ( 3... Nf6 { [%name "Two Knights Defense"] Black counterattacks e4 instead. }
+    4. d3 { Calm and solid; e4 is protected. } 4... Be7 5. O-O O-O )
+4. c3 { Prepare d4 to build a big pawn center. } 4... Nf6
+5. d4 exd4 6. cxd4 Bb4+
+7. Bd2 { The safe main line. }
+  ( 7. Nc3 { A sharp gambit: White gives up e4 for rapid development. }
+    7... Nxe4 8. O-O Bxc3 9. d5 { [%name "Møller Attack"] } )
+7... Bxd2+ 8. Nbxd2 d5! { Black must strike back in the center at once. }
+9. exd5 Nxd5 10. Qb3 { Pressure on d5 and b7. } 10... Nce7 11. O-O O-O 12. Rfe1 c6 *
