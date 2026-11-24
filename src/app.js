@@ -107,3 +107,8 @@ async function start() {
 }
 
 start();
+
+// Offline support (docs/specs/pwa.md). Skipped on the Playwright server so tests never see cached files.
+if ('serviceWorker' in navigator && window.location.host !== 'localhost:4173') {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
