@@ -2,18 +2,10 @@
 import { h } from '../dom.js';
 import { createBoardView } from '../board/board-view.js';
 import { createPracticeSession, playableChildren } from '../../core/practice-session.js';
-import { createPosition } from '../../core/chess-adapter.js';
+import { createMoveEntry } from '../board/move-entry.js';
+import { destsFor, resolveSanAt } from '../board/legal-dests.js';
 
 const ALT_TEXT = "That's a known move, but this drill wants a different one. Try again.";
-
-function destsFor(fen) {
-  const dests = new Map();
-  for (const m of createPosition(fen).legalMoves()) {
-    if (!dests.has(m.from)) dests.set(m.from, []);
-    dests.get(m.from).push(m.to);
-  }
-  return dests;
-}
 
 function weightedPick(candidates, weights, rng) {
   const total = weights.reduce((a, b) => a + b, 0);
@@ -71,7 +63,7 @@ export function mount(container, ctx, params) {
   const boardHost = h('div', { class: 'board-area' });
   const title = h('h2', { class: 'learn-title', 'data-role': 'title' });
   const statusEl = h('p', { class: 'practice-status', 'data-role': 'status' });
-  const feedbackEl = h('div', { class: 'feedback', 'data-role': 'feedback', 'aria-live': 'polite' });
+  const feedbackEl = h('div', { class: 'feedback', 'data-role': 'feedback' });
   const commentEl = h('div', { class: 'comment', 'data-role': 'comment' });
   const hintEl = h('p', { class: 'hint-text', 'data-role': 'hint' });
   const summaryHost = h('div', { class: 'summary-host' });
@@ -92,6 +84,13 @@ export function mount(container, ctx, params) {
   const board = createBoardView(boardHost, {
     orientation: opening.side,
     coordinates: settings.showCoordinates,
+  });
+
+  let currentDests = null;
+  let currentFen = null;
+  const entry = createMoveEntry(boardHost, board, {
+    resolveSan: (s) => resolveSanAt(currentFen, s),
+    getDests: () => currentDests,
   });
 
   let prevFen = null;
@@ -140,7 +139,10 @@ export function mount(container, ctx, params) {
     title.textContent = state.lineName ? `${opening.name} › ${state.lineName}` : opening.name;
 
     const learnerTurn = state.status === 'learner-to-move';
-    board.setMovable(learnerTurn ? { color: learnerColor, dests: destsFor(state.fen) } : null);
+    currentFen = state.fen;
+    currentDests = learnerTurn ? destsFor(state.fen) : null;
+    board.setMovable(learnerTurn ? { color: learnerColor, dests: currentDests } : null);
+    entry.refresh();
 
     statusEl.textContent =
       state.status === 'complete' ? 'Line complete' : learnerTurn ? 'Your move' : 'Opponent is thinking…';
@@ -173,6 +175,7 @@ export function mount(container, ctx, params) {
       const pick = session.playOpponent();
       showComments(pick);
       render();
+      board.announce(`Opponent played ${pick.san}${session.state().status === 'complete' ? '. Line complete' : ''}`);
     }, delay);
   }
 
@@ -186,18 +189,22 @@ export function mount(container, ctx, params) {
       board.flash(move.to, 'correct');
       setFeedback('correct', '✓');
       showComments(result.node);
+      board.announce(session.state().status === 'complete' ? 'Correct. Line complete' : 'Correct');
       return;
     }
     // Snap back: re-render the unchanged position.
     render();
     if (result.verdict === 'alternative') {
       setFeedback('alternative', ALT_TEXT);
+      board.announce(ALT_TEXT);
     } else if (result.verdict === 'wrong') {
       board.flash(move.to, 'wrong');
       if (result.revealed) {
         setFeedback('wrong', '✗ Try again. The move was ', h('strong', null, result.expectedSan[0] ?? ''));
+        board.announce(`Wrong, try again. The move was ${result.expectedSan[0] ?? ''}`);
       } else {
         setFeedback('wrong', '✗ Try again');
+        board.announce('Wrong, try again');
       }
     }
     // illegal: nothing
@@ -239,6 +246,7 @@ export function mount(container, ctx, params) {
     clearTimer();
     unsubscribe();
     offMove();
+    entry.destroy();
     board.destroy();
     root.remove();
   };

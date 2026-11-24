@@ -128,3 +128,55 @@ test('TC-PV6 no opponent move after leaving the page', async ({ page }) => {
   expect(errors).toEqual([]);
   await expect(page.locator('.board')).toHaveCount(0);
 });
+
+// ---- T-021 accessibility wiring ----
+const live = (page) => page.locator('.board-live');
+const entry = (page) => page.locator('.move-entry input');
+async function typeMove(page, text) {
+  await entry(page).fill(text);
+  await entry(page).press('Enter');
+}
+
+test('TC-AV1 typing the expected SAN plays it; live region says Correct', async ({ page }) => {
+  await useSettings(page, { opponentDelayMs: 1500 });
+  await page.goto('/#/practice/italian-game');
+  await waitLearner(page, 0);
+  await typeMove(page, 'e4');
+  await expect(sq(page, 'e4').locator('.pc')).toHaveAttribute('data-piece', 'wP');
+  await expect(page.locator('[data-role="feedback"]')).toContainText('✓');
+  await expect(live(page)).toHaveText('Correct');
+});
+
+test('TC-AV2 typing a legal wrong move snaps back; live region says Wrong, try again', async ({ page }) => {
+  await useSettings(page, { opponentDelayMs: 0 });
+  await page.goto('/#/practice/italian-game');
+  await waitLearner(page, 0);
+  await typeMove(page, 'e3');
+  await expect(page.locator('[data-role="feedback"]')).toContainText('Try again');
+  await expect(view(page)).toHaveAttribute('data-ply', '0');
+  await expect(sq(page, 'e2').locator('.pc')).toHaveAttribute('data-piece', 'wP');
+  await expect(live(page)).toHaveText('Wrong, try again');
+});
+
+test('TC-AV3 opponent move is announced; entry is disabled on the opponent turn', async ({ page }) => {
+  await useSettings(page, { opponentDelayMs: 600 });
+  await page.goto('/#/practice/italian-game');
+  await waitLearner(page, 0);
+  await expect(entry(page)).toBeEnabled();
+  await typeMove(page, 'e4');
+  await expect(view(page)).toHaveAttribute('data-status', 'opponent-to-move');
+  await expect(entry(page)).toBeDisabled();
+  await expect(live(page)).toHaveText(/^Opponent played /);
+  await waitLearner(page, 2);
+  await expect(entry(page)).toBeEnabled();
+});
+
+test('TC-AV7 axe scan of Practice finds no serious violations', async ({ page }) => {
+  const { default: AxeBuilder } = await import('@axe-core/playwright');
+  await useSettings(page, { opponentDelayMs: 0 });
+  await page.goto('/#/practice/italian-game');
+  await waitLearner(page, 0);
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  const bad = violations.filter((v) => ['serious', 'critical'].includes(v.impact));
+  expect(bad.map((v) => `${v.id}: ${v.help}`)).toEqual([]);
+});

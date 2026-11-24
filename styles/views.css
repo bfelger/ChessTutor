@@ -105,7 +105,7 @@
 .quiz-moves { overflow-wrap: anywhere; }
 .choices { display: grid; gap: var(--space-2); margin: var(--space-2) 0; }
 .choices .choice { min-height: 44px; text-align: left; border: 1px solid var(--border); font: inherit; cursor: pointer; }
-.choices .choice .eco { color: var(--muted); font-size: 0.85em; }
+.choices .choice .eco { color: inherit; font-size: 0.85em; }
 .choices .choice.correct { outline: 2px solid var(--ok, #2e7d32); }
 .choices .choice.wrong { outline: 2px solid var(--bad, #c62828); }
 .badge { margin: var(--space-1) 0; font-weight: 600; color: var(--bad, #c62828); }

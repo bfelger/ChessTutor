@@ -13,6 +13,8 @@
   -webkit-user-select: none;
 }
 
+.board-row { display: contents; }
+
 .sq {
   position: relative;
   min-width: 0;
@@ -63,6 +65,10 @@
   font: 600 clamp(8px, 1.6vmin, 12px) / 1 system-ui, sans-serif;
   pointer-events: none;
 }
+/* Coordinates are drawn from data-coord, so they aren't part of the cell's text
+   content (which would clash with its aria-label). */
+.coord-file::after,
+.coord-rank::after { content: attr(data-coord); }
 .coord-file { right: 3%; bottom: 3%; }
 .coord-rank { left: 3%; top: 3%; }
 .sq.light .coord-file, .sq.light .coord-rank { color: var(--sq-dark); }
@@ -102,3 +108,26 @@
 }
 .promotion-choice:focus-visible { outline: 3px solid #2196f3; outline-offset: -3px; }
 .promotion-choice .pc { inset: 6%; }
+
+/* ---- Accessibility (T-021) ---- */
+.sq:focus { outline: none; }
+.sq:focus-visible { outline: 3px solid #2196f3; outline-offset: -3px; z-index: 1; }
+
+.board-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.move-entry { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 0.75rem; }
+.move-entry label { flex: 1 1 100%; font: 600 0.9rem system-ui, sans-serif; }
+.move-entry input { flex: 1 1 8rem; min-width: 0; padding: 0.5rem; font: inherit; }
+.move-entry input[aria-invalid='true'] { outline: 2px solid #b71c1c; }
+.move-entry button { padding: 0.5rem 1rem; font: inherit; }
+.move-entry-error { flex: 1 1 100%; min-height: 1.2em; color: #b71c1c; font: 0.9rem system-ui, sans-serif; }

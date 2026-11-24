@@ -4,6 +4,8 @@ import { createBoardView } from '../board/board-view.js';
 import { createQuiz, QuizError } from '../../core/quiz.js';
 import { identifyMoves } from '../../core/identifier.js';
 import { createPosition, START_FEN } from '../../core/chess-adapter.js';
+import { createMoveEntry } from '../board/move-entry.js';
+import { destsFor, resolveSanAt } from '../board/legal-dests.js';
 
 function mulberry32(seed) {
   let a = seed >>> 0;
@@ -25,15 +27,6 @@ function seedFromLocation() {
   } catch {
     return null;
   }
-}
-
-function destsFor(fen) {
-  const dests = new Map();
-  for (const m of createPosition(fen).legalMoves()) {
-    if (!dests.has(m.from)) dests.set(m.from, []);
-    dests.get(m.from).push(m.to);
-  }
-  return dests;
 }
 
 function allOpenings(ctx) {
@@ -66,7 +59,7 @@ function mountQuiz(container, ctx) {
   const promptEl = h('p', { class: 'quiz-prompt', 'data-role': 'prompt' });
   const movesEl = h('p', { class: 'quiz-moves', 'data-role': 'moves' });
   const choicesEl = h('div', { class: 'choices', 'data-role': 'choices' });
-  const feedbackEl = h('div', { class: 'feedback', 'data-role': 'feedback', 'aria-live': 'polite' });
+  const feedbackEl = h('div', { class: 'feedback', 'data-role': 'feedback' });
   const btnSkip = h('button', { type: 'button', class: 'btn', 'data-action': 'skip', onclick: () => finishAnimation() }, 'Skip');
   const btnNext = h('button', { type: 'button', class: 'btn', 'data-action': 'next', onclick: () => nextQuestion() }, 'Next');
   const controls = h('div', { class: 'controls-bar' }, btnSkip, btnNext);
@@ -205,6 +198,7 @@ function mountQuiz(container, ctx) {
       question.answer.eco ? ` (${question.answer.eco})` : '',
     );
     movesEl.textContent = question.moves.map((m) => m.san).join(' ');
+    board.announce(feedbackEl.textContent);
     setState('answered');
   }
 
@@ -260,6 +254,12 @@ function mountExplore(container, ctx) {
     coordinates: ctx.settings.get().showCoordinates,
   });
 
+  let currentDests = null;
+  const entry = createMoveEntry(boardHost, board, {
+    resolveSan: (s) => resolveSanAt(pos.fen(), s),
+    getDests: () => currentDests,
+  });
+
   let prevFen = null;
 
   function render(lastMove) {
@@ -267,7 +267,9 @@ function mountExplore(container, ctx) {
     board.setPosition(fen, { animate: prevFen !== null && prevFen !== fen });
     prevFen = fen;
     board.setLastMove(lastMove?.from ?? null, lastMove?.to ?? null);
-    board.setMovable(pos.isGameOver() ? null : { color: pos.turn(), dests: destsFor(fen) });
+    currentDests = pos.isGameOver() ? null : destsFor(fen);
+    board.setMovable(currentDests ? { color: pos.turn(), dests: currentDests } : null);
+    entry.refresh();
 
     root.dataset.ply = String(ucis.length);
     btnUndo.disabled = ucis.length === 0;
@@ -311,6 +313,7 @@ function mountExplore(container, ctx) {
     ucis.push(m.uci ?? `${m.from}${m.to}${m.promotion ?? ''}`);
     sans.push(m.san);
     render(m);
+    board.announce(`${m.san}. ${nameEl.textContent}`);
   }
 
   function replay() {
@@ -347,6 +350,7 @@ function mountExplore(container, ctx) {
     destroyed = true;
     unsubscribe();
     offMove();
+    entry.destroy();
     board.destroy();
     root.remove();
   };

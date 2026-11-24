@@ -88,3 +88,47 @@ Two tabs:
   confirmation, per opening or all).
 - **E2E:** after one practice attempt, the table shows Seen ≥ 1; export and then
   import round-trips.
+
+---
+
+## Accessibility wiring (T-021) {#a11y-wiring}
+Connects the board's accessibility API (`specs/board-view.md#accessibility`) to the views.
+No visual redesign: the move entry sits directly under the board, inside the board host.
+
+**Shared helper:** `src/ui/board/legal-dests.js` (new, replaces the private `destsFor`
+copies in the practice and identify views):
+```js
+export function destsFor(fen): Map<from, to[]>                      // legal moves via the adapter
+export function resolveSanAt(fen, san): {from,to,promotion?} | null  // adapter; null if illegal
+```
+A view mounts the entry with `createMoveEntry(boardHost, board, { resolveSan: (s) => resolveSanAt(currentFen, s), getDests })`
+and calls `entry.refresh()` after every `board.setMovable(...)`. It calls `entry.destroy()`
+in its teardown, next to `board.destroy()`.
+
+| View | Mounts move entry | Announcements (`board.announce`) |
+|---|---|---|
+| Practice | yes, enabled only on the learner's turn | Opponent's move: `"Opponent played <SAN>"`. Verdicts: correct → `"Correct"`, wrong → `"Wrong, try again"` (plus `"The move was <SAN>"` when revealed), alternative → the same text as the visible feedback. Line complete → `"Line complete"`. |
+| Identify, Explore | yes, for the side to move | After each move: `"<SAN>. <opening name>"` (`"Out of book"` when not matched). |
+| Identify, Quiz | no (answers are buttons) | The answer verdict, same text as the visible feedback. |
+| Learn | no (the learner steps through a line) | On every step: `"<move number and SAN>"` (e.g. `"3. Bc4"`), or `"Start position"`. |
+
+- Announcements use the board's polite live region; the views don't add their own live regions.
+- Because `announce` replaces the previous text, one call per event: a final correct move
+  announces `"Correct. Line complete"`, and an opponent move that ends the line announces
+  `"Opponent played <SAN>. Line complete"`. A revealed wrong move announces
+  `"Wrong, try again. The move was <SAN>"`. Learn numbers moves `"3. Bc4"` for White and
+  `"3... Nf6"` for Black. The views' own `aria-live` attributes were removed to avoid
+  double announcements.
+- Quiz choice buttons show the ECO code in the button's text colour (not `--muted`) so the
+  filled button meets contrast (axe `color-contrast`).
+- A move typed into the entry takes exactly the path of a board move (`onMove` →
+  the view's existing handler), so verdicts, progress recording and snap-back behave the same.
+
+### Test cases (e2e, desktop and mobile; in `practice.spec.js`, `identify.spec.js`, `learn.spec.js`)
+- **TC-AV1** Practice: typing the expected SAN into the move entry plays it and shows the correct feedback; the live region says `"Correct"`.
+- **TC-AV2** Practice: typing a legal but wrong move shows the wrong feedback, snaps back, and the live region says `"Wrong, try again"`.
+- **TC-AV3** Practice: after the learner's move the live region later says `"Opponent played …"`; during the opponent's turn the move entry is disabled.
+- **TC-AV4** Identify Explore: typing `e4` then `e5` updates the move list; the live region names the opening once matched; typing `Nf9` shows the entry error and leaves the position unchanged.
+- **TC-AV5** Identify Quiz: answering puts the verdict in the live region.
+- **TC-AV6** Learn: pressing Next updates the live region with the move just shown.
+- **TC-AV7** An axe scan of each of the Learn, Practice and Identify (Explore and Quiz) pages reports no `serious` or `critical` violations.

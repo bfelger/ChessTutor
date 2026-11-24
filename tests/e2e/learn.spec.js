@@ -77,3 +77,24 @@ test('TC-LV6 clicking a move in the list jumps to it', async ({ page }) => {
   await expect(page.locator('.move.current')).toHaveAttribute('data-node-id', '0.0.0');
   await expect(page.locator('[data-role="comment"]')).toContainText('Develop with tempo');
 });
+
+// ---- T-021 accessibility wiring ----
+test('TC-AV6 Next announces the move just shown', async ({ page }) => {
+  await page.goto('/#/learn/italian-game');
+  await expect(page.locator('[data-view="learn"]')).toBeVisible();
+  await page.getByRole('button', { name: 'Next move' }).click();
+  await expect(page.locator('.board-live')).toHaveText('1. e4');
+  await page.getByRole('button', { name: 'Next move' }).click();
+  await expect(page.locator('.board-live')).toHaveText('1... e5');
+  await page.getByRole('button', { name: 'Start' }).click();
+  await expect(page.locator('.board-live')).toHaveText('Start position');
+});
+
+test('TC-AV7 axe scan of Learn finds no serious violations', async ({ page }) => {
+  const { default: AxeBuilder } = await import('@axe-core/playwright');
+  await page.goto('/#/learn/italian-game');
+  await expect(page.locator('[data-view="learn"]')).toBeVisible();
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  const bad = violations.filter((v) => ['serious', 'critical'].includes(v.impact));
+  expect(bad.map((v) => `${v.id}: ${v.help}`)).toEqual([]);
+});

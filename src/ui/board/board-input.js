@@ -1,6 +1,6 @@
 // Spec: docs/specs/board-view.md
 // Pointer input for the board view: tap-tap, drag, and the promotion picker.
-import { pointToSquare } from './geometry.js';
+import { pointToSquare, squareToIndex, indexToSquare } from './geometry.js';
 
 const DRAG_THRESHOLD_PX = 4;
 const PROMOTION_PIECES = ['q', 'r', 'b', 'n'];
@@ -15,6 +15,8 @@ const PROMOTION_PIECES = ['q', 'r', 'b', 'n'];
  *   getSquareEl: (sq: string) => HTMLElement|undefined,
  *   setSelection: (sq: string|null, targets: string[]) => void,
  *   emit: (move: {from:string,to:string,promotion?:string}) => void,
+ *   getFocused: () => string,                         // current roving-tabindex square
+ *   focusSquare: (sq: string) => void,
  * }} hooks
  * @returns {{ reset: () => void, destroy: () => void }}
  */
@@ -170,6 +172,7 @@ export function attachBoardInput(root, hooks) {
     }
     root.appendChild(el);
     picker = { el, from, to };
+    el.querySelector('button')?.focus();
     doc.addEventListener('pointerdown', onDocPointerDown, true);
     doc.addEventListener('keydown', onDocKeyDown, true);
   }
@@ -196,12 +199,59 @@ export function attachBoardInput(root, hooks) {
   }
 
   function onDocKeyDown(e) {
-    if (picker && e.key === 'Escape') {
+    if (!picker) return;
+    const { from, to, el } = picker;
+    if (e.key === 'Escape') {
       e.preventDefault();
       closePicker();
+      hooks.focusSquare(to);
+      return;
+    }
+    const buttons = [...el.querySelectorAll('[data-promotion]')];
+    const idx = buttons.indexOf(doc.activeElement);
+    if (['ArrowDown', 'ArrowRight', 'ArrowUp', 'ArrowLeft'].includes(e.key)) {
+      e.preventDefault();
+      e.stopPropagation();
+      const step = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : -1;
+      buttons[(Math.max(idx, 0) + step + buttons.length) % buttons.length].focus();
+    } else if ((e.key === 'Enter' || e.key === ' ') && idx >= 0) {
+      e.preventDefault();
+      e.stopPropagation();
+      const promotion = buttons[idx].dataset.promotion;
+      closePicker();
+      hooks.focusSquare(to);
+      hooks.emit({ from, to, promotion });
     }
   }
 
+  // ---- keyboard on the grid ----
+
+  const ARROWS = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] };
+  const clamp = (n) => Math.min(7, Math.max(0, n));
+
+  function onKeyDown(e) {
+    if (picker || e.altKey || e.ctrlKey || e.metaKey) return;
+    const sqEl = e.target instanceof Element ? e.target.closest('[data-square]') : null;
+    if (!sqEl || e.target !== sqEl) return;
+    const sq = sqEl.dataset.square;
+    const orientation = hooks.getOrientation();
+    const { row, col } = squareToIndex(sq, orientation);
+    let next = null;
+    if (ARROWS[e.key]) {
+      const [dr, dc] = ARROWS[e.key];
+      next = indexToSquare(clamp(row + dr), clamp(col + dc), orientation);
+    } else if (e.key === 'Home') next = indexToSquare(row, 0, orientation);
+    else if (e.key === 'End') next = indexToSquare(row, 7, orientation);
+    if (next) {
+      e.preventDefault();
+      hooks.focusSquare(next);
+    } else if ((e.key === 'Enter' || e.key === ' ') && hooks.getMovable()) {
+      e.preventDefault();
+      handleTap(sq);
+    }
+  }
+
+  root.addEventListener('keydown', onKeyDown);
   root.addEventListener('pointerdown', onPointerDown);
   root.addEventListener('pointermove', onPointerMove);
   root.addEventListener('pointerup', onPointerUp);
@@ -217,6 +267,7 @@ export function attachBoardInput(root, hooks) {
     destroy() {
       endPress();
       closePicker();
+      root.removeEventListener('keydown', onKeyDown);
       root.removeEventListener('pointerdown', onPointerDown);
       root.removeEventListener('pointermove', onPointerMove);
       root.removeEventListener('pointerup', onPointerUp);

@@ -36,7 +36,7 @@ export function mount(container, ctx, params) {
   const moveListEl = h('div', { class: 'move-list', 'data-role': 'move-list' });
   const moveDetails = h('details', { class: 'move-list-wrap' }, h('summary', null, 'Moves'), moveListEl);
   if (typeof matchMedia === 'function' && matchMedia('(min-width: 768px)').matches) moveDetails.open = true;
-  const commentEl = h('div', { class: 'comment', 'data-role': 'comment', 'aria-live': 'polite' });
+  const commentEl = h('div', { class: 'comment', 'data-role': 'comment' });
   const branchesEl = h('div', { class: 'branches', 'data-role': 'branches' });
 
   const mk = (role, label, text, onclick) =>
@@ -117,6 +117,10 @@ export function mount(container, ctx, params) {
 
   function go(state) {
     render(state);
+    const n = state.node;
+    board.announce(
+      !state.path.length ? 'Start position' : `${Math.ceil(n.ply / 2)}${n.ply % 2 === 1 ? '.' : '...'} ${n.san}`,
+    );
   }
 
   render(session.state());

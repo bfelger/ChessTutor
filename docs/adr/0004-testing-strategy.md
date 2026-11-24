@@ -21,3 +21,6 @@ trainer state machines, and spaced repetition.
 ## Consequences
 - No jsdom.
 - Every spec has a *Test cases* section with IDs (TC-n), and test names repeat those IDs.
+
+- **Amendment (T-021):** `@axe-core/playwright` is allowed as a second dev dependency, used only by the
+  accessibility scan (TC-A8) in `tests/e2e/board.spec.js`.

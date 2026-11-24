@@ -124,3 +124,49 @@ test('TC-IV6 Explore: continuations, out-of-book badge, Undo and Reset', async (
   await expect(view(page)).toHaveAttribute('data-ply', '0');
   await expect(sq(page, 'e2').locator('.pc')).toHaveAttribute('data-piece', 'wP');
 });
+
+// ---- T-021 accessibility wiring ----
+const live = (page) => page.locator('.board-live');
+
+test('TC-AV4 Explore: typed moves update the list, name the opening, reject Nf9', async ({ page }) => {
+  await useSettings(page, {});
+  await page.goto('/#/identify/explore');
+  const input = page.locator('.move-entry input');
+  await input.fill('e4');
+  await input.press('Enter');
+  await expect(page.locator('[data-role="moves"]')).toHaveText('1.e4');
+  await expect(live(page)).toContainText('Italian Game');
+  await input.fill('e5');
+  await input.press('Enter');
+  await expect(page.locator('[data-role="moves"]')).toHaveText('1.e4 e5');
+  await input.fill('Nf9');
+  await input.press('Enter');
+  await expect(page.locator('.move-entry-error')).not.toHaveText('');
+  await expect(view(page)).toHaveAttribute('data-ply', '2');
+  await expect(page.locator('[data-role="moves"]')).toHaveText('1.e4 e5');
+});
+
+test('TC-AV5 Quiz: the verdict goes to the live region', async ({ page }) => {
+  await useSettings(page, { opponentDelayMs: 0 });
+  await page.goto('/?seed=1#/identify');
+  await expect(view(page)).toHaveAttribute('data-state', 'asking');
+  const answer = await view(page).getAttribute('data-answer');
+  await page.locator(`[data-choice="${answer}"]`).click();
+  await expect(live(page)).toContainText('Correct');
+  await expect(live(page)).toContainText(answer);
+});
+
+test('TC-AV7 axe scan of Identify (Quiz and Explore) finds no serious violations', async ({ page }) => {
+  const { default: AxeBuilder } = await import('@axe-core/playwright');
+  await useSettings(page, { opponentDelayMs: 0 });
+  const scan = async () => {
+    const { violations } = await new AxeBuilder({ page }).analyze();
+    return violations.filter((v) => ['serious', 'critical'].includes(v.impact)).map((v) => `${v.id}: ${v.help}`);
+  };
+  await page.goto('/?seed=1#/identify');
+  await expect(view(page)).toHaveAttribute('data-state', 'asking');
+  expect(await scan()).toEqual([]);
+  await page.goto('/#/identify/explore');
+  await expect(page.locator('.move-entry input')).toBeVisible();
+  expect(await scan()).toEqual([]);
+});

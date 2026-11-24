@@ -221,3 +221,129 @@ test('TC-E3c after destroy a tap does not fire onMove', async ({ page }, testInf
   }
   expect(await moves(page)).toEqual([]);
 });
+
+// ---- Accessibility (T-021) ----
+
+const SAN_TABLE = { Nf3: { from: 'g1', to: 'f3' }, 'O-O': { from: 'e1', to: 'g1' }, Ke5: { from: 'e1', to: 'e5' } };
+
+// Mounts the move entry via a dynamic import so the harness page stays unchanged.
+async function mountEntry(page) {
+  await page.evaluate(async (table) => {
+    const { createMoveEntry } = await import('/src/ui/board/move-entry.js');
+    window.dests = new Map([['g1', ['f3', 'h3']], ['e1', ['g1', 'c1']], ['e7', ['e8']], ['e2', ['e3', 'e4']]]);
+    window.entry = createMoveEntry(document.getElementById('host'), window.board, {
+      resolveSan: (t) => table[t] || null,
+      getDests: () => window.dests,
+    });
+  }, SAN_TABLE);
+}
+
+async function submitEntry(page, text) {
+  await page.locator('.move-entry input').fill(text);
+  await page.locator('.move-entry input').press('Enter');
+}
+
+test('TC-A1 grid role and square labels', async ({ page }) => {
+  await expect(page.locator('.board')).toHaveAttribute('role', 'grid');
+  await page.evaluate(() => window.setup('rnbqkbnr/pppppppp/8/8/4N3/8/PPPPPPPP/R1BQKBNR w KQkq - 0 1', {}, 'w'));
+  await expect(page.locator('[data-square="e4"]')).toHaveAttribute('aria-label', 'e4, white knight');
+  await expect(page.locator('[data-square="e5"]')).toHaveAttribute('aria-label', 'e5, empty');
+});
+
+test('TC-A2 roving tabindex, arrows respect orientation and clamp', async ({ page }) => {
+  const stops = () => page.locator('.board .sq[tabindex="0"]');
+  await expect(stops()).toHaveCount(1);
+  await expect(stops()).toHaveAttribute('data-square', 'e1');
+  await page.locator('[data-square="e1"]').focus();
+  await page.keyboard.press('ArrowUp');
+  await expect(stops()).toHaveAttribute('data-square', 'e2');
+  await page.keyboard.press('ArrowRight');
+  await expect(stops()).toHaveAttribute('data-square', 'f2');
+  for (let i = 0; i < 10; i++) await page.keyboard.press('ArrowLeft');
+  await expect(stops()).toHaveAttribute('data-square', 'a2');
+  for (let i = 0; i < 10; i++) await page.keyboard.press('ArrowDown');
+  await expect(stops()).toHaveAttribute('data-square', 'a1');
+  await expect(page.locator('[data-square="a1"]')).toBeFocused();
+  await page.evaluate(() => window.board.setOrientation('black'));
+  await page.locator('[data-square="e8"]').focus();
+  await page.keyboard.press('ArrowDown'); // e8 is the bottom edge in black orientation
+  await expect(stops()).toHaveAttribute('data-square', 'e8');
+  await page.keyboard.press('ArrowUp');
+  await expect(stops()).toHaveAttribute('data-square', 'e7');
+  await expect(stops()).toHaveCount(1);
+});
+
+test('TC-A3 keyboard moves e2 to e4', async ({ page }) => {
+  await page.locator('[data-square="e2"]').focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('[data-square="e2"]')).toHaveClass(/selected/);
+  await page.keyboard.press('ArrowUp');
+  await page.keyboard.press('ArrowUp');
+  await page.keyboard.press('Enter');
+  expect(await moves(page)).toEqual([{ from: 'e2', to: 'e4' }]);
+});
+
+test('TC-A4 promotion by keyboard, Escape refocuses the target', async ({ page }) => {
+  const setupPromo = () => page.evaluate(() => window.setup('k7/4P3/8/8/8/8/8/4K3 w - - 0 1', { e7: ['e8'] }, 'w'));
+  await setupPromo();
+  await page.locator('[data-square="e7"]').focus();
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('ArrowUp');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.promotion button').first()).toBeFocused();
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('ArrowDown'); // q, r, b, n
+  await page.keyboard.press('Enter');
+  expect(await moves(page)).toEqual([{ from: 'e7', to: 'e8', promotion: 'n' }]);
+  await setupPromo();
+  await page.locator('[data-square="e7"]').focus();
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('ArrowUp');
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.promotion')).toHaveCount(0);
+  await expect(page.locator('[data-square="e8"]')).toBeFocused();
+  expect(await moves(page)).toHaveLength(1);
+});
+
+test('TC-A5 move entry accepts SAN, UCI and castling', async ({ page }) => {
+  await mountEntry(page);
+  await submitEntry(page, 'Nf3');
+  await submitEntry(page, 'g1f3');
+  await submitEntry(page, 'O-O');
+  expect(await moves(page)).toEqual([
+    { from: 'g1', to: 'f3' }, { from: 'g1', to: 'f3' }, { from: 'e1', to: 'g1' },
+  ]);
+  await expect(page.locator('.move-entry input')).toHaveValue('');
+  await expect(page.locator('.move-entry-error')).toHaveText('');
+});
+
+test('TC-A6 move entry rejects invalid input', async ({ page }) => {
+  await mountEntry(page);
+  for (const text of ['Nf9', 'Ke5']) {
+    await submitEntry(page, text);
+    await expect(page.locator('.move-entry-error')).toContainText(`'${text}' is not a legal move here`);
+    await expect(page.locator('.move-entry input')).toHaveValue(text);
+    await expect(page.locator('.move-entry input')).toHaveAttribute('aria-invalid', 'true');
+  }
+  await page.evaluate(() => window.setup('k7/4P3/8/8/8/8/8/4K3 w - - 0 1', { e7: ['e8'] }, 'w'));
+  await submitEntry(page, 'e7e8');
+  await expect(page.locator('.move-entry-error')).toContainText('Add a promotion piece');
+  expect(await moves(page)).toEqual([]);
+});
+
+test('TC-A7 announce writes to a polite live region', async ({ page }) => {
+  await page.evaluate(() => window.board.announce('Opponent played e5'));
+  const live = page.locator('.board-live');
+  await expect(live).toHaveText('Opponent played e5');
+  await expect(live).toHaveAttribute('aria-live', 'polite');
+});
+
+test('TC-A8 axe scan finds no serious violations', async ({ page }) => {
+  const { default: AxeBuilder } = await import('@axe-core/playwright');
+  await mountEntry(page);
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  const bad = violations.filter((v) => ['serious', 'critical'].includes(v.impact));
+  expect(bad.map((v) => `${v.id}: ${v.help}`)).toEqual([]);
+});
