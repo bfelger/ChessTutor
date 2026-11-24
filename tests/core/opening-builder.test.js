@@ -216,3 +216,21 @@ test('CLI: duplicate Id and missing file are errors', () => {
   assert.match(r.stdout, /duplicate-id/);
   assert.match(r.stdout, /gone\.pgn\S*\s+missing-file/);
 });
+
+test('TC-14 CLI: name conflict prints one warning, exit 0', () => {
+  const dir = tempRepo(
+    [
+      ['sicilian-mini.pgn', 'sicilian-mini.pgn'],
+      ['sicilian-open-mini.pgn', 'sicilian-open-mini.pgn'],
+    ],
+    [{ file: 'sicilian-mini.pgn' }, { file: 'sicilian-open-mini.pgn' }],
+  );
+  const r = run(dir);
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  const warnings = r.stdout.split('\n').filter((l) => /\swarning\s/.test(l));
+  assert.equal(warnings.length, 1, r.stdout);
+  assert.match(warnings[0], /sicilian-open-mini\.pgn:\d+:\d+\s+warning/);
+  assert.match(warnings[0], /"Open Sicilian"/);
+  assert.match(warnings[0], /sicilian-mini calls this position "Sicilian Defense"/);
+  assert.match(r.stdout, /2 openings, 0 errors/);
+});

@@ -1,5 +1,5 @@
 // Spec: docs/specs/quiz.md
-import { identifyKeys } from './identifier.js';
+import { identifyKeys, namesAt } from './identifier.js';
 
 export class QuizError extends Error {
   constructor(code, message = code) {
@@ -101,7 +101,10 @@ export function createQuiz({
     };
     const first = path[0].uci;
     const letter = answer.eco ? answer.eco[0] : null;
-    const others = [...names.values()].filter((e) => e.name !== answer.name);
+    const valid = new Set(namesAt(index, last.key));
+    valid.add(answer.name);
+    const others = [...names.values()].filter((e) => !valid.has(e.name));
+    if (others.length === 0) return null;
     const sameMove = others.filter((e) => e.firstMoves.has(first));
     const rest = others.filter((e) => !e.firstMoves.has(first));
     const sameEco = rest.filter((e) => letter && e.ecoLetters.has(letter));

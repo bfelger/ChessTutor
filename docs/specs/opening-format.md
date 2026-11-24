@@ -67,6 +67,24 @@ Directives are removed from the comment text before it's shown.
   move gets the verdict *alternative* rather than *wrong*.
 - **Identify** uses the `[%name]` line names, so name every branch you want to be quizzed on.
 
+## Openings that share moves
+
+Two files often start with the same moves. For example, a Najdorf file and a
+main-line Sicilian file both begin `1.e4 c5`. A position gets **one** name in Identify,
+chosen by the tie-break in `specs/identifier.md` (core over advanced, then a `[%name]` over
+the file's `Opening` name, then the manifest order). So name the shared moves the same
+way in every file that contains them, and name the point where the line becomes its own
+thing:
+
+```pgn
+[Opening "Sicilian Defense: Najdorf Variation"]
+1. e4 c5 { [%name "Sicilian Defense"] } 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3
+5... a6 { [%name "Sicilian Defense: Najdorf Variation"] } …
+```
+
+`npm run validate` prints a warning wherever two files give the same position
+different names.
+
 ## Example
 
 This is also the content of `openings/italian-game.pgn` (T-012) and of the test
@@ -97,6 +115,7 @@ fixture `tests/fixtures/italian-sample.pgn` (T-004).
 ## Checklist for new content
 1. Pick the `Id`, then create `openings/<id>.pgn`.
 2. Add it to `manifest.json`.
-3. Run `npm run validate` and fix anything it reports at `file:line:col`.
+3. Run `npm run validate` and fix anything it reports at `file:line:col`, including
+   name-conflict warnings (see *Openings that share moves*).
 4. Name every branch you want quizzed on with `[%name]`.
 5. Get a human to review the opening theory. The validator checks legality, not quality.

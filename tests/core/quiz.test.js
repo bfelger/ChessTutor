@@ -110,3 +110,49 @@ test('allNames is sorted and distinct', () => {
   assert.deepEqual(names, [...names].sort());
   assert.equal(new Set(names).size, names.length);
 });
+
+// --- Shared positions (TC-10, TC-11) ----------------------------------------
+test('TC-10 distractors never include names valid at the final position', async () => {
+  const { createPosition, positionKey } = await import('../../src/core/chess-adapter.js');
+  const { namesAt } = await import('../../src/core/identifier.js');
+  const all = [...openings, mustBuild(fixture('sicilian-open-mini.pgn'))];
+  const idx = buildPositionIndex(all);
+  const sharedKeys = new Set();
+  for (const o of all.filter((x) => x.id === 'sicilian-open-mini')) {
+    const st = [...o.root.children];
+    while (st.length) {
+      const n = st.pop();
+      sharedKeys.add(n.key);
+      st.push(...n.children);
+    }
+  }
+  let sharedHit = 0;
+  for (let seed = 0; seed <= 200; seed++) {
+    for (const advanced of [false, true]) {
+      let q;
+      try {
+        q = createQuiz({ openings: all, index: idx, rng: seededRng(seed), advanced }).next();
+      } catch (e) {
+        if (e instanceof QuizError) continue;
+        throw e;
+      }
+      const pos = createPosition();
+      let key;
+      for (const m of q.moves) {
+        pos.move(m.uci);
+        key = positionKey(pos.fen());
+      }
+      const valid = namesAt(idx, key);
+      for (const c of q.choices) if (c.name !== q.answer.name) assert.ok(!valid.includes(c.name), `seed ${seed}`);
+      if (sharedKeys.has(key) && valid.length > 1) sharedHit++;
+    }
+  }
+  assert.ok(sharedHit > 0, 'non-vacuous');
+});
+
+test('TC-11 no distractor available -> no-question', () => {
+  const a = mustBuild('[Id "a"]\n[Opening "Alpha"]\n[Side "white"]\n\n1. e4 e5 2. Nf3 Nc6 *\n');
+  const b = mustBuild('[Id "b"]\n[Opening "Beta"]\n[Side "white"]\n\n1. e4 e5 2. Nf3 Nc6 *\n');
+  const quiz = createQuiz({ openings: [a, b], index: buildPositionIndex([a, b]), rng: seededRng(1) });
+  assert.throws(() => quiz.next(), (e) => e instanceof QuizError && e.code === 'no-question');
+});

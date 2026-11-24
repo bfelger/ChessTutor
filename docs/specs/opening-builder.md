@@ -60,6 +60,12 @@ export function buildOpeningFromText(text: string): same | {ok:false, errors:[{c
   `duplicate-id` (an `Id` already used by an earlier file). Both count as errors.
 - A file name that differs from `<Id>.pgn` prints a `warning` line in the same format;
   warnings are not counted in M and don't affect the exit code.
+- **Name conflicts:** after building every file, the CLI calls `findNameConflicts` from
+  `specs/identifier.md#name-conflicts` on the openings that built successfully, in
+  manifest order. It prints one `warning` per conflict, at the node's `loc` in the later
+  file:
+  `file:line:col  warning  "Open Sicilian" here, but sicilian-mini calls this position "Sicilian Defense". The quiz and Explorer will use only one name; give the shared moves the same [%name] in both files.`
+  (one `<openingId> calls this position "<name>"` clause per entry in `others`, joined with `; `).
 - A missing or unparseable `manifest.json` (or one without an `openings` array) prints a
   message naming the manifest path to stderr and exits 1, with no summary line.
 - Exit code 0 if there are no errors, 1 otherwise.
@@ -82,6 +88,10 @@ export function buildOpeningFromText(text: string): same | {ok:false, errors:[{c
 - **TC-11** Duplicate sibling moves (`2. Nf3 (2. Nf3)`) → `duplicate-move`.
 - **TC-12** `buildOpeningFromText` with a syntax error → `{ok:false, errors:[{code:'syntax',…}]}`.
 - **TC-13** The input object is unchanged after building (deep-equal before and after).
+- **TC-14** CLI name conflict: a temp dir whose manifest lists `sicilian-mini.pgn` then
+  `sicilian-open-mini.pgn` → exactly one `warning` line, pointing at
+  `sicilian-open-mini.pgn` and naming both "Open Sicilian" and "Sicilian Defense"; summary
+  `2 openings, 0 errors`; exit code 0.
 
 ## Out of scope
 Fetching files (repository), indexing (identifier).

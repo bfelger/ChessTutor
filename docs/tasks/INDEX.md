@@ -30,6 +30,7 @@ Model tier: **small** = Haiku-class, **mid** = Sonnet-class, **large** = Opus-cl
 | [T-020](T-020-e2e-journeys.md) | End-to-end user journeys (desktop and mobile) | 3 Polish | T-016…T-019 | mid | done |
 | [T-021](T-021-accessibility.md) | Accessibility: keyboard and SAN entry, ARIA | 3 Polish | T-014 | mid | done |
 | [T-022](T-022-pwa-offline.md) | PWA / offline (optional) | 3 Polish | T-015 | small | ready |
+| [T-023](T-023-shared-position-names.md) | Shared positions: quiz distractors + validate warning | 4 Content tooling | T-005, T-007, T-010 | mid | done |
 
 ## Tracks that can run in parallel
 

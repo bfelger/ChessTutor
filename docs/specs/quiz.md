@@ -1,7 +1,7 @@
 # Spec: quiz (Identify mode questions)
 
 **File:** `src/core/quiz.js` · **Tests:** `tests/core/quiz.test.js` · **Task:** T-010
-**Depends on:** `specs/identifier.md` (`identifyKeys`), `Opening` (`specs/opening-builder.md`)
+**Depends on:** `specs/identifier.md` (`identifyKeys`, `namesAt`), `Opening` (`specs/opening-builder.md`)
 **Stories:** US-1
 
 ## Purpose
@@ -38,7 +38,13 @@ export function createQuiz({ openings, index, rng = Math.random, advanced = fals
    `QuizError('no-question')`.
 5. **Distractors:** take other distinct names in this order and stop when full:
    (a) the same first move, (b) the same ECO letter, (c) any. Shuffle within each group with rng.
+   **Never use a name that is also valid for the final position:** leave out every name in
+   `namesAt(index, lastKey)` (`specs/identifier.md`), where `lastKey` is the key after the
+   last move in `moves`. So when two openings share a position, a choice that's
+   correct for the other opening is never marked wrong.
 6. If there are fewer distinct names than `numChoices`, return fewer choices (minimum 2).
+   If excluding names leaves no distractor at all, this target fails: try another one (it
+   counts toward the 20 tries in step 4).
 
 ## Test cases (fixtures: `italian-sample.pgn` + `queens-gambit.pgn` + `sicilian-mini.pgn`)
 - **TC-1** With a seeded rng, `next()` is deterministic.
@@ -50,6 +56,14 @@ export function createQuiz({ openings, index, rng = Math.random, advanced = fals
 - **TC-7** Only one distinct name available → throws `QuizError` with code `not-enough-names`.
 - **TC-8** `check` matches names case-sensitively and exactly.
 - **TC-9** `moves.length >= minPly` for all questions.
+- **TC-10** Shared positions. Openings = the three fixtures plus `sicilian-open-mini.pgn`
+  (`Opening "Open Sicilian"`, `1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4`, no `[%name]`). For
+  seeds 0..200 (advanced and core): no choice other than the answer is in
+  `namesAt(index, lastKey)`. At least one of those questions ends at a position that
+  sicilian-open-mini also reaches, so the test can't pass vacuously.
+- **TC-11** If the only other names are all valid at the final position, there's no
+  distractor and `next()` throws `QuizError('no-question')`. Use two inline openings with
+  identical moves and different base names.
 
 ## Out of scope
 Animation, scoring and streaks (the view handles those), and spaced repetition for quiz items.

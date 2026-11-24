@@ -96,3 +96,45 @@ export function identifyMoves(index, moves, openings) {
   }
   return toIdentification(m, keys, continuations);
 }
+
+export function namesAt(index, key) {
+  const list = index.get(key);
+  if (!list) return [];
+  return [...new Set(list.map((e) => e.name))];
+}
+
+export function findNameConflicts(openings) {
+  const index = buildPositionIndex(openings);
+  const out = [];
+  openings.forEach((opening, order) => {
+    const conflictsFor = (node) => {
+      const others = [];
+      const seen = new Set();
+      for (const e of index.get(node.key) ?? []) {
+        if (e.order >= order || e.name === node.lineName) continue;
+        const k = `${e.openingId}\0${e.name}`;
+        if (seen.has(k)) continue;
+        seen.add(k);
+        others.push({ openingId: e.openingId, name: e.name });
+      }
+      return others;
+    };
+    const visit = (node, parentHad) => {
+      const others = conflictsFor(node);
+      if (others.length && !parentHad) {
+        out.push({
+          openingId: opening.id,
+          nodeId: node.id,
+          ply: node.ply,
+          san: node.san,
+          loc: node.loc,
+          name: node.lineName,
+          others,
+        });
+      }
+      for (const child of node.children) visit(child, others.length > 0);
+    };
+    for (const child of opening.root.children) visit(child, false);
+  });
+  return out;
+}

@@ -127,3 +127,54 @@ test('TC-10 first move not in book → null', () => {
   assert.equal(id(['h4']), null);
   assert.equal(identifyMoves(index, ['h4'], openings), null);
 });
+
+// --- Name conflicts (TC-11..TC-16) ------------------------------------------
+const { namesAt, findNameConflicts } = await import('../../src/core/identifier.js');
+const sicMini = mustBuild(fixture('sicilian-mini.pgn'));
+const sicOpen = mustBuild(fixture('sicilian-open-mini.pgn'));
+const inline = (name, moves) => mustBuild(`[Id "${name.toLowerCase()}"]\n[Opening "${name}"]\n[Side "white"]\n\n${moves} *\n`);
+
+test('TC-11 namesAt lists distinct names best first; unknown key -> []', () => {
+  const idx = buildPositionIndex([italian, sicMini]);
+  const [key] = keysFor(['e4']);
+  assert.deepEqual(namesAt(idx, key).sort(), ['Italian Game', 'Sicilian Defense']);
+  assert.equal(namesAt(idx, key).length, 2);
+  assert.deepEqual(namesAt(idx, 'nope'), []);
+});
+
+test('TC-12 findNameConflicts reports one run start', () => {
+  const c = findNameConflicts([sicMini, sicOpen]);
+  assert.equal(c.length, 1);
+  assert.equal(c[0].openingId, 'sicilian-open-mini');
+  assert.equal(c[0].ply, 1);
+  assert.equal(c[0].san, 'e4');
+  assert.equal(c[0].name, 'Open Sicilian');
+  assert.deepEqual(c[0].others, [{ openingId: 'sicilian-mini', name: 'Sicilian Defense' }]);
+});
+
+test('TC-13 order matters', () => {
+  const c = findNameConflicts([sicOpen, sicMini]);
+  assert.equal(c.length, 1);
+  assert.equal(c[0].openingId, 'sicilian-mini');
+});
+
+test('TC-14 same name -> no conflict', () => {
+  const a = inline('Same', '1. e4 e5 2. Nf3');
+  const b = inline('Same', '1. e4 e5 2. Nf3 Nc6');
+  b.id = 'same-b';
+  assert.deepEqual(findNameConflicts([a, b]), []);
+});
+
+test('TC-15 broken run reported twice', () => {
+  const A = inline('A', '1. e4 e5 2. Nf3 Nc6 3. Bc4');
+  const B = inline('B', '1. e4 e5 2. Bc4 Nc6 3. Nf3');
+  const c = findNameConflicts([A, B]);
+  assert.equal(c.length, 2);
+  assert.ok(c.every((x) => x.openingId === 'b'));
+  assert.deepEqual(c.map((x) => [x.ply, x.san]), [[1, 'e4'], [5, 'Nf3']]);
+});
+
+test('TC-16 self transposition -> []', () => {
+  const t = mustBuild('[Id "self"]\n[Opening "Self"]\n[Side "white"]\n\n1. Nf3 Nf6 2. Ng1 Ng8 3. Nf3 Nf6 *\n');
+  assert.deepEqual(findNameConflicts([t]), []);
+});
