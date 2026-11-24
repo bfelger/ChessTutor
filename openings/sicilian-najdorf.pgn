@@ -4,7 +4,7 @@
 [Side "black"]
 
 { Black fights for the center with a wing pawn and aims for an unbalanced game with winning chances. The quiet a6 move is the signature idea: it controls b5 and prepares queenside expansion. }
-1. e4 1... c5 { Challenge the center from the flank instead of copying White. }
+1. e4 { [%name "King's Pawn Opening"] } 1... c5 { [%name "Sicilian Defense"] Challenge the center from the flank instead of copying White. }
 2. Nf3 2... d6 { Prepare ...Nf6 without allowing e4-e5 to gain time. }
 3. d4
   ( 3. Bb5+ { [%name "Moscow Variation"] White checks right away to trade the light-squared bishop. }
@@ -14,7 +14,7 @@
     6. Nc3 Nf6 { Bring the last kingside piece out. } )
 3... cxd4 { Trade the c-pawn for White's central d-pawn. }
 4. Nxd4 4... Nf6 { Hit the e4 pawn and force White to defend it. }
-5. Nc3 5... a6 { The Najdorf move: stop Nb5 and Bb5, and prepare ...b5. }
+5. Nc3 5... a6 { [%name "Sicilian Defense: Najdorf Variation"] The Najdorf move: stop Nb5 and Bb5, and prepare ...b5. }
 6. Be3
   ( 6. Bg5 { [%name "Najdorf, 6.Bg5"] White pins the knight to pressure the e6 square. }
     6... e6 { Build a solid center and prepare ...Be7 and ...Qc7. }

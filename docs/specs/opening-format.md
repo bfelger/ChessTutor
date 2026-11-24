@@ -87,8 +87,10 @@ different names.
 
 ## Example
 
-This is also the content of `openings/italian-game.pgn` (T-012) and of the test
-fixture `tests/fixtures/italian-sample.pgn` (T-004).
+This is also the content of the test fixture `tests/fixtures/italian-sample.pgn` (T-004).
+`openings/italian-game.pgn` (T-012) is the same apart from two names it needs because it
+shares moves with the Najdorf file (see *Openings that share moves*):
+`[%name "King's Pawn Opening"]` on `1. e4` and `[%name "Italian Game"]` on `3. Bc4`.
 
 ```pgn
 [Id "italian-game"]
