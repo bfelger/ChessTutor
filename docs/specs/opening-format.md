@@ -85,12 +85,21 @@ thing:
 `npm run validate` prints a warning wherever two files give the same position
 different names.
 
+Names already used for shared moves (reuse these in new files):
+
+| Moves | Name |
+|---|---|
+| `1.e4` | King's Pawn Opening |
+| `1.e4 e5` (through `2.Nf3 Nc6`, which the Ruy Lopez, Italian, Scotch and Four Knights all share) | Open Game |
+| `1.e4 c5` | Sicilian Defense |
+
 ## Example
 
 This is also the content of the test fixture `tests/fixtures/italian-sample.pgn` (T-004).
-`openings/italian-game.pgn` (T-012) is the same apart from two names it needs because it
-shares moves with the Najdorf file (see *Openings that share moves*):
-`[%name "King's Pawn Opening"]` on `1. e4` and `[%name "Italian Game"]` on `3. Bc4`.
+`openings/italian-game.pgn` (T-012) is the same apart from three names for moves it
+shares with other openings (see *Openings that share moves*):
+`[%name "King's Pawn Opening"]` on `1. e4`, `[%name "Open Game"]` on `1... e5`, and
+`[%name "Italian Game"]` on `3. Bc4`.
 
 ```pgn
 [Id "italian-game"]

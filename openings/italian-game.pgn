@@ -4,7 +4,7 @@
 [Side "white"]
 
 { White develops quickly and aims the bishop at f7, Black's weakest point. }
-1. e4 { [%name "King's Pawn Opening"] Grab the center and open lines for the queen and bishop. } 1... e5
+1. e4 { [%name "King's Pawn Opening"] Grab the center and open lines for the queen and bishop. } 1... e5 { [%name "Open Game"] }
 2. Nf3 { Develop with tempo: e5 is attacked. } 2... Nc6
 3. Bc4 { [%name "Italian Game"] The Italian bishop eyes f7. }
 3... Bc5 { [%name "Giuoco Piano"] The "quiet game": Black mirrors White's development. }
