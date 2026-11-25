@@ -1,0 +1,14 @@
+[Id "scotch-game"]
+[Opening "Scotch Game"]
+[ECO "C45"]
+[Side "white"]
+
+{ White opens the center at once instead of preparing slowly. }
+1. e4 { [%name "King's Pawn Opening"] Grab the center and open lines for the queen and bishop. } 1... e5 { [%name "Open Game"] }
+2. Nf3 { Develop with tempo: e5 is attacked. } 2... Nc6
+3. d4 { [%name "Scotch Game"] Strike the center before Black is ready. } 3... exd4
+4. Nxd4 { Recapture and keep a lead in the center. }
+4... Bc5 { [%name "Scotch Game: Classical Variation"] Black attacks the knight on d4. }
+  ( 4... Nf6 { [%name "Scotch Game: Schmidt Variation"] Black attacks e4 and invites a pawn structure fight. }
+    5. Nxc6 bxc6 6. e5 Qe7 7. Qe2 Nd5 8. c4 Ba6 )
+5. Be3 { Defend the knight and develop. } 5... Qf6 6. c3 { Support the knight on d4. } 6... Nge7 7. Bc4 Ne5 8. Be2 Qg6 9. O-O *

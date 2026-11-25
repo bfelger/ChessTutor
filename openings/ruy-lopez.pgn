@@ -1,0 +1,20 @@
+[Id "ruy-lopez"]
+[Opening "Ruy Lopez"]
+[ECO "C60"]
+[Side "white"]
+
+{ White pins the knight that defends e5 and builds slowly for a long-term advantage. }
+1. e4 { [%name "King's Pawn Opening"] Grab the center and open lines for the queen and bishop. } 1... e5 { [%name "Open Game"] }
+2. Nf3 { Develop with tempo: e5 is attacked. } 2... Nc6
+3. Bb5 { [%name "Ruy Lopez"] Pressure the knight that guards e5. }
+3... a6 { [%name "Ruy Lopez: Morphy Defense"] Black asks the bishop what it intends to do. }
+  ( 3... Nf6 { [%name "Ruy Lopez: Berlin Defense"] Black counterattacks e4 and heads for a very solid endgame. }
+    4. O-O Nxe4 5. d4 Nd6 6. Bxc6 dxc6 7. dxe5 Nf5 8. Qxd8+ Kxd8 )
+4. Ba4 { Keep the bishop on the diagonal. }
+  ( 4. Bxc6 { [%name "Ruy Lopez: Exchange Variation"] White damages Black's pawns and heads for a simple endgame edge. }
+    4... dxc6 5. O-O f6 )
+4... Nf6 5. O-O { Castle first; e4 can be defended later. }
+5... Be7 { [%name "Ruy Lopez: Closed Variation"] }
+  ( 5... Nxe4 { [%name "Ruy Lopez: Open Variation"] Black grabs the pawn and gives back the center. }
+    6. d4 b5 7. Bb3 d5 8. dxe5 Be6 )
+6. Re1 { Defend e4 so the bishop can retreat safely. } 6... b5 7. Bb3 d6 8. c3 { Make room for the bishop and prepare d4. } 8... O-O 9. h3 { A useful waiting move that prevents ...Bg4. } *

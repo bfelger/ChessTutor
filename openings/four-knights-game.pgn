@@ -1,0 +1,17 @@
+[Id "four-knights-game"]
+[Opening "Four Knights Game"]
+[ECO "C47"]
+[Side "white"]
+
+{ A symmetrical, classical setup: both sides develop knights and aim for sound development. }
+1. e4 { [%name "King's Pawn Opening"] Grab the center and open lines for the queen and bishop. } 1... e5 { [%name "Open Game"] }
+2. Nf3 { Develop with tempo: e5 is attacked. } 2... Nc6
+3. Nc3 { Defend e4 with a piece and develop. }
+3... Nf6 { [%name "Four Knights Game"] Black mirrors White. }
+4. Bb5 { [%name "Four Knights Game: Spanish Variation"] The pin from the Ruy Lopez, now with a knight on c3. }
+  ( 4. d4 { [%name "Four Knights Game: Scotch Variation"] Open the center, as in the Scotch Game. }
+    4... exd4 5. Nxd4 Bb4 6. Nxc6 bxc6 7. Bd3 d5 8. exd5 cxd5 9. O-O O-O )
+4... Bb4 { Black copies the pin. }
+  ( 4... Nd4 { [%name "Four Knights Game: Rubinstein Variation"] Black moves the knight again to hit the bishop. }
+    5. Nxd4 exd4 6. e5 dxc3 7. exf6 Qxf6 8. dxc3 )
+5. O-O O-O 6. d3 { Solid: support e4 and free the c1 bishop. } 6... d6 7. Bg5 { Pin the knight on f6. } 7... Bxc3 8. bxc3 Qe7 *

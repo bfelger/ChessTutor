@@ -2,6 +2,9 @@
   "version": 1,
   "openings": [
     { "file": "italian-game.pgn" },
+    { "file": "ruy-lopez.pgn" },
+    { "file": "scotch-game.pgn" },
+    { "file": "four-knights-game.pgn" },
     { "file": "queens-gambit-declined.pgn" },
     { "file": "sicilian-najdorf.pgn" }
   ]
