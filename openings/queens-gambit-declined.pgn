@@ -4,8 +4,8 @@
 [Side "white"]
 
 { White offers a wing pawn to win control of the center. If Black grabs it, White gets a free hand in the middle. Black usually declines and builds a solid, slightly cramped position. }
-1. d4 { Claim central space and open the diagonal for the queenside bishop. } 1... d5
-2. c4 { Challenge d5 from the side. If Black takes, White recovers the pawn with a lasting center advantage. } 2... e6
+1. d4 { [%name "Queen's Pawn Opening"] Claim central space and open the diagonal for the queenside bishop. } 1... d5
+2. c4 { [%name "Queen's Gambit"] Challenge d5 from the side. If Black takes, White recovers the pawn with a lasting center advantage. } 2... e6 { [%name "Queen's Gambit Declined"] }
 3. Nc3 { Add pressure on d5 and develop a piece toward the center. } 3... Nf6
 4. Bg5 { Pin the knight that guards d5, so the d5 pawn has fewer defenders. } 4... Be7
   ( 4... Nbd7 { Black develops the other knight and asks White to show a plan. }

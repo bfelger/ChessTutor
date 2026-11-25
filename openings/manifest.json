@@ -11,6 +11,9 @@
     { "file": "caro-kann-defense.pgn" },
     { "file": "french-defense.pgn" },
     { "file": "scandinavian-defense.pgn" },
+    { "file": "queens-gambit-accepted.pgn" },
+    { "file": "slav-defense.pgn" },
+    { "file": "kings-indian-defense.pgn" },
     { "file": "queens-gambit-declined.pgn" },
     { "file": "sicilian-najdorf.pgn" }
   ]

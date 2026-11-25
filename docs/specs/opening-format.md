@@ -92,6 +92,8 @@ Names already used for shared moves (reuse these in new files):
 | `1.e4` | King's Pawn Opening |
 | `1.e4 e5` (through `2.Nf3 Nc6`, which the Ruy Lopez, Italian, Scotch and Four Knights all share) | Open Game |
 | `1.e4 c5` | Sicilian Defense |
+| `1.d4` (and `1.d4 d5`) | Queen's Pawn Opening |
+| `1.d4 d5 2.c4` | Queen's Gambit |
 
 ## Example
 

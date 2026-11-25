@@ -1,0 +1,17 @@
+[Id "queens-gambit-accepted"]
+[Opening "Queen's Gambit Accepted"]
+[ECO "D20"]
+[Side "white"]
+
+{ White offers a wing pawn for central control. If Black takes it, White develops quickly, wins the pawn back and keeps the better center. }
+1. d4 { [%name "Queen's Pawn Opening"] Claim central space and open the diagonal for the queenside bishop. } 1... d5
+2. c4 { [%name "Queen's Gambit"] Challenge d5 from the side. }
+2... dxc4 { [%name "Queen's Gambit Accepted"] Black takes the pawn. }
+3. Nf3 { Develop and prepare to win the pawn back. }
+  ( 3. e3 { Open the bishop at once; the pawn on c4 cannot be held. }
+    3... Nf6 4. Bxc4 e6 5. Nf3 c5 6. O-O a6 )
+3... Nf6 4. e3 { Free the bishop so it can take on c4. } 4... e6
+5. Bxc4 { The pawn is back and the bishop is active. } 5... c5
+6. O-O { Safe king. } 6... a6 7. Qe2 { Prepare Rd1 and keep an eye on b5. } 7... b5
+8. Bb3 { The bishop is safe and eyes the e6 pawn. } 8... Nc6
+9. Rd1 { Support the center and prepare to meet ...cxd4. } 9... Qc7 10. Nc3 *
