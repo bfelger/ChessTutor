@@ -18,7 +18,8 @@ Generate multiple-choice questions: "Here are some moves; which opening is this?
  * }} Question */
 
 export function createQuiz({ openings, index, rng = Math.random, advanced = false,
-                             numChoices = 4, minPly = 3 }): Quiz;
+                             numChoices = 4, minPly = 3,
+                             continuations = advanced }): Quiz;
 // Quiz:
 //   next(): Question            // throws QuizError('not-enough-names') if there are < 2 distinct line names
 //   check(question, choiceName: string): boolean
@@ -31,8 +32,10 @@ export function createQuiz({ openings, index, rng = Math.random, advanced = fals
    *starts*), **plus** each opening's root-level name, targeted at node ply ≥ minPly on
    its mainline. If no node in that opening is at minPly or deeper, use its last mainline node.
 2. Pick a target uniformly with `rng`.
-3. `moves` = the path to the target. Optionally extend by 0–2 more plies along
-   children[0] (chosen with rng), **but only while the identified name stays the same**.
+3. `moves` = the path to the target. If `continuations` is true (default: same as
+   `advanced`), optionally extend by 0–2 more plies along children[0] (chosen with rng),
+   **but only while the identified name stays the same**. With `continuations` false (basic
+   mode) `moves` ends exactly at the target and `rng` is not consumed for the extension.
 4. **Sanity check:** `identifyKeys(index, keys)` must return `answer.name`. If it doesn't
    (a transposition ambiguity), try another target. Give up after 20 tries →
    `QuizError('no-question')`.
@@ -64,6 +67,8 @@ export function createQuiz({ openings, index, rng = Math.random, advanced = fals
 - **TC-11** If the only other names are all valid at the final position, there's no
   distractor and `next()` throws `QuizError('no-question')`. Use two inline openings with
   identical moves and different base names.
+- **TC-12** `continuations:false` (and default core mode): for seeds 0..200, `moves.length`
+  equals the `ply` of the node `answer.nodeId`. With `continuations:true`, some seed ends later.
 
 ## Out of scope
 Animation, scoring and streaks (the view handles those), and spaced repetition for quiz items.

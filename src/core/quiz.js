@@ -31,6 +31,7 @@ export function createQuiz({
   advanced = false,
   numChoices = 4,
   minPly = 3,
+  continuations = advanced,
 }) {
   const playable = (node) => advanced || node.level === 'core';
 
@@ -83,7 +84,7 @@ export function createQuiz({
     const { opening, path: base } = pick(rng, candidates);
     const target = base[base.length - 1];
     const path = [...base];
-    const extra = Math.floor(rng() * 3);
+    const extra = continuations ? Math.floor(rng() * 3) : 0;
     for (let i = 0; i < extra; i++) {
       const next = path[path.length - 1].children[0];
       if (!next || !playable(next) || next.lineName !== target.lineName) break;

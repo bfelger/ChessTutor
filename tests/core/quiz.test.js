@@ -156,3 +156,31 @@ test('TC-11 no distractor available -> no-question', () => {
   const quiz = createQuiz({ openings: [a, b], index: buildPositionIndex([a, b]), rng: seededRng(1) });
   assert.throws(() => quiz.next(), (e) => e instanceof QuizError && e.code === 'no-question');
 });
+
+test('TC-12 continuations:false ends exactly where the name starts', () => {
+  // The answer node's parent must not already carry the same name, unless the name
+  // is an opening's root-level name (then the target is the node at minPly).
+  const parentOf = (q) => {
+    const o = openings.find((x) => x.id === q.answer.openingId);
+    const walk = (n) => {
+      for (const c of n.children) {
+        if (c.id === q.answer.nodeId) return n;
+        const r = walk(c);
+        if (r) return r;
+      }
+      return null;
+    };
+    return { o, parent: walk(o.root) };
+  };
+  const continues = (q) => {
+    const { o, parent } = parentOf(q);
+    return q.answer.name !== o.name && parent.lineName === q.answer.name;
+  };
+  let extended = false;
+  for (let seed = 0; seed < 200; seed++) {
+    assert.equal(continues(make(seed, { continuations: false, advanced: true }).next()), false, `seed ${seed}`);
+    assert.equal(continues(make(seed).next()), false, `core seed ${seed}`);
+    if (continues(make(seed, { continuations: true, advanced: true }).next())) extended = true;
+  }
+  assert.ok(extended, 'continuations:true should sometimes extend');
+});
