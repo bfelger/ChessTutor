@@ -1,0 +1,25 @@
+[Id "french-defense"]
+[Opening "French Defense"]
+[ECO "C11"]
+[Side "black"]
+
+{ Black builds a solid pawn chain and strikes at White's center with ...c5, accepting a cramped bishop on c8 in return for a sturdy position. }
+1. e4 { [%name "King's Pawn Opening"] }
+1... e6 { [%name "French Defense"] Prepare ...d5 and keep the pawn structure solid. }
+2. d4 2... d5 { Challenge the e4 pawn at once. }
+3. Nc3
+  ( 3. Nd2 { [%name "French Defense: Tarrasch Variation"] White avoids the pin and keeps the c-pawn free. }
+    3... Nf6 4. e5 Nfd7 5. Bd3 c5 6. c3 Nc6 7. Ne2 cxd4 8. cxd4 f6 )
+  ( 3. e5 { [%name "French Defense: Advance Variation"] White gains space and fixes the center. }
+    3... c5 4. c3 Nc6 5. Nf3 Qb6 6. a3 c4 )
+  ( 3. exd5 { [%name "French Defense: Exchange Variation"] White releases the tension and heads for a symmetrical game. }
+    3... exd5 4. Nf3 Nf6 5. Bd3 Bd6 )
+3... Nf6 { [%name "French Defense: Classical Variation"] Develop and hit e4 again. }
+  ( 3... Bb4 { [%name "French Defense: Winawer Variation"] Pin the knight and fight for the center directly. }
+    4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. Qg4 )
+4. Bg5 { White pins the knight on f6. } 4... Be7 { Break the pin and prepare to castle. }
+5. e5 5... Nfd7 { Retreat the attacked knight; it supports ...c5 later. }
+6. Bxe7 6... Qxe7 { Recapture and keep the pieces coordinated. }
+7. f4 7... O-O { Safe king, ready for the central break ...c5. }
+8. Nf3 8... c5 { The French thematic break: hit White's center. }
+9. Qd2 9... Nc6 { Add more pressure on d4. } *
