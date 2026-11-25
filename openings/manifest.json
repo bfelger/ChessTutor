@@ -14,6 +14,9 @@
     { "file": "queens-gambit-accepted.pgn" },
     { "file": "slav-defense.pgn" },
     { "file": "kings-indian-defense.pgn" },
+    { "file": "english-opening.pgn" },
+    { "file": "nimzo-indian-defense.pgn" },
+    { "file": "grunfeld-defense.pgn" },
     { "file": "queens-gambit-declined.pgn" },
     { "file": "sicilian-najdorf.pgn" }
   ]

@@ -1,0 +1,19 @@
+[Id "grunfeld-defense"]
+[Opening "Grünfeld Defense"]
+[ECO "D85"]
+[Side "black"]
+
+{ Black allows White a big pawn center, then strikes it with ...d5, ...c5 and a fianchettoed bishop on g7. }
+1. d4 { [%name "Queen's Pawn Opening"] } 1... Nf6 { [%name "Indian Defense"] Develop and control e4. }
+2. c4 2... g6 { [%name "King's Indian Defense"] Prepare the fianchetto. }
+3. Nc3 3... d5 { [%name "Grünfeld Defense"] Strike at the center right away. }
+4. cxd5 { [%name "Grünfeld Defense: Exchange Variation"] White takes and builds a big center. }
+  ( 4. Nf3 { [%name "Grünfeld Defense: Russian Variation"] White keeps the pawn structure flexible. }
+    4... Bg7 5. Qb3 dxc4 6. Qxc4 O-O 7. e4 Bg4 )
+  ( 4. Bf4 { [%name "Grünfeld Defense: Bf4 Variation"] White develops quickly and keeps the center in view. }
+    4... Bg7 5. e3 O-O 6. Rc1 c5 )
+4... Nxd5 5. e4 { White builds the center and gains a tempo on the knight. } 5... Nxc3 { Trade a piece to relieve the pressure. }
+6. bxc3 6... Bg7 { Aim at the c3 pawn and the long diagonal. }
+7. Nf3 7... c5 { Attack the center, as the d4 pawn is hard to protect. }
+8. Be3 8... Qa5 { Pin the c3 pawn and eye e4 and c3. }
+9. Qd2 9... O-O 10. Rc1 *

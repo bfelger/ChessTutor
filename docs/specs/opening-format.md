@@ -94,6 +94,8 @@ Names already used for shared moves (reuse these in new files):
 | `1.e4 c5` | Sicilian Defense |
 | `1.d4` (and `1.d4 d5`) | Queen's Pawn Opening |
 | `1.d4 d5 2.c4` | Queen's Gambit |
+| `1.d4 Nf6` (through `2.c4`, shared by the King's Indian, Nimzo-Indian and Grünfeld) | Indian Defense |
+| `1.d4 Nf6 2.c4 g6` | King's Indian Defense |
 
 ## Example
 

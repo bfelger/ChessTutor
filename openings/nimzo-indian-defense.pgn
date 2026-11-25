@@ -1,0 +1,19 @@
+[Id "nimzo-indian-defense"]
+[Opening "Nimzo-Indian Defense"]
+[ECO "E32"]
+[Side "black"]
+
+{ Black pins the knight on c3 to stop White from taking e4, and is ready to give up the bishop pair to damage White's pawns. }
+1. d4 { [%name "Queen's Pawn Opening"] } 1... Nf6 { [%name "Indian Defense"] Develop and control e4. }
+2. c4 2... e6 { Open the f8 bishop and prepare to pin the knight. }
+3. Nc3 3... Bb4 { [%name "Nimzo-Indian Defense"] Pin the knight and fight for e4. }
+4. e3 { [%name "Nimzo-Indian Defense: Rubinstein Variation"] A solid setup that prepares to develop the bishop and knight. }
+  ( 4. Qc2 { [%name "Nimzo-Indian Defense: Classical Variation"] White avoids doubled pawns by recapturing with the queen. }
+    4... O-O 5. a3 Bxc3+ 6. Qxc3 b6 7. Bg5 Bb7 8. e3 d6 )
+  ( 4. Nf3 { [%name "Nimzo-Indian Defense: Three Knights Variation"] A flexible developing move. }
+    4... c5 5. g3 Nc6 6. Bg2 Bxc3+ 7. bxc3 d6 )
+4... O-O 5. Bd3 5... d5 { Claim the center. }
+6. Nf3 6... c5 { Attack the center again. }
+7. O-O 7... Nc6 8. a3 { Ask the bishop what it will do. } 8... Bxc3 { Trade the bishop to give White doubled pawns. }
+9. bxc3 9... dxc4 { Gain a tempo on the bishop. }
+10. Bxc4 10... Qc7 { Prepare ...e5 to attack the center and keep an eye on the c3 pawn. } *
