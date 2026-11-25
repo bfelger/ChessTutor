@@ -1,0 +1,21 @@
+[Id "petrov-defense"]
+[Opening "Petrov's Defense"]
+[ECO "C42"]
+[Side "black"]
+
+{ Black mirrors White's development by counterattacking e4 right away, aiming for a solid and symmetrical game. }
+1. e4 { [%name "King's Pawn Opening"] } 1... e5 { [%name "Open Game"] Take the same central square as White. }
+2. Nf3 2... Nf6 { [%name "Petrov's Defense"] Counterattack e4 instead of defending e5. }
+3. Nxe5 { [%name "Petrov's Defense: Classical Attack"] White takes the pawn. }
+  ( 3. d4 { [%name "Petrov's Defense: Steinitz Attack"] White strikes in the center first. }
+    3... Nxe4 4. Bd3 d5 5. Nxe5 Nd7 6. Nxd7 Bxd7 7. O-O Bd6 )
+3... d6 { Kick the knight away; do not rush ...Nxe4, which loses to Qe2. }
+4. Nf3 4... Nxe4 { Now take the pawn back. }
+5. d4 { White builds the center and hits the knight's support. }
+  ( 5. Nc3 { [%name "Petrov's Defense: Nimzowitsch Attack"] White challenges the knight on e4. }
+    5... Nxc3 6. dxc3 Be7 7. Be3 )
+5... d5 { Solidify the knight on e4. }
+6. Bd3 6... Be7 { Develop and prepare to castle. }
+7. O-O 7... Nc6 { Pressure d4 and add a piece to the fight. }
+8. Re1 8... Bg4 { Pin the knight on f3 and stop White's pieces from coordinating. }
+9. c3 9... f5 { Reinforce the knight on e4 and gain space. } *

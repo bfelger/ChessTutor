@@ -1,0 +1,18 @@
+[Id "kings-gambit"]
+[Opening "King's Gambit"]
+[ECO "C30"]
+[Side "white"]
+
+{ White sacrifices the f-pawn to knock out Black's e-pawn, take the center and open the f-file for an attack. }
+1. e4 { [%name "King's Pawn Opening"] Grab the center and open lines for the queen and bishop. } 1... e5 { [%name "Open Game"] }
+2. f4 { [%name "King's Gambit"] Offer a pawn to deflect Black's center pawn. }
+2... exf4 { [%name "King's Gambit Accepted"] Black takes the pawn. }
+  ( 2... d5 { [%name "Falkbeer Countergambit"] Black ignores the pawn and strikes in the center. }
+    3. exd5 e4 4. d3 Nf6 5. dxe4 Nxe4 6. Nf3 Bc5 7. Qe2 Qe7 8. Bd2 Nxd2 9. Nbxd2 )
+  ( 2... Bc5 { [%name "King's Gambit Declined: Classical Defense"] Black develops and eyes the g1-a7 diagonal instead of taking the pawn. }
+    3. Nf3 d6 4. c3 Nf6 5. d4 Bb6 )
+3. Nf3 { Stop ...Qh4+ and prepare to win the pawn back. } 3... g5 { Black tries to hold the extra pawn. }
+4. h4 { Undermine the g5 pawn. } 4... g4
+5. Ne5 { [%name "Kieseritzky Gambit"] The knight lands in the center and hits g4. }
+5... Nf6 { [%name "Kieseritzky Gambit: Berlin Defense"] Attack e4 and force White to act. }
+6. Bc4 d5 7. exd5 Bd6 8. d4 Nh5 9. O-O *

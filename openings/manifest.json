@@ -5,6 +5,9 @@
     { "file": "ruy-lopez.pgn" },
     { "file": "scotch-game.pgn" },
     { "file": "four-knights-game.pgn" },
+    { "file": "kings-gambit.pgn" },
+    { "file": "vienna-game.pgn" },
+    { "file": "petrov-defense.pgn" },
     { "file": "queens-gambit-declined.pgn" },
     { "file": "sicilian-najdorf.pgn" }
   ]

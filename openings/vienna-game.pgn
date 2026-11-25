@@ -1,0 +1,14 @@
+[Id "vienna-game"]
+[Opening "Vienna Game"]
+[ECO "C25"]
+[Side "white"]
+
+{ White develops the queen's knight first, keeping the option of f2-f4 for a flexible and often aggressive game. }
+1. e4 { [%name "King's Pawn Opening"] Grab the center and open lines for the queen and bishop. } 1... e5 { [%name "Open Game"] }
+2. Nc3 { [%name "Vienna Game"] Defend e4 with a piece and prepare f4. }
+2... Nf6
+3. f4 { [%name "Vienna Gambit"] Now the pawn break comes with force. }
+  ( 3. Bc4 { [%name "Vienna Game: Frankenstein-Dracula Variation"] Black may grab e4 and the game turns wild. }
+    3... Nxe4 4. Qh5 Nd6 5. Bb3 Nc6 6. Nb5 g6 7. Qf3 f5 8. Qd5 Qe7 9. Nxc7+ Kd8 10. Nxa8 b6 )
+3... d5 { Black strikes back in the center. }
+4. fxe5 Nxe4 5. Nf3 Be7 6. d4 O-O 7. Bd3 f5 8. exf6 Nxf6 9. O-O *
