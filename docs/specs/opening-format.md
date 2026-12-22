@@ -92,6 +92,10 @@ Names already used for shared moves (reuse these in new files):
 | `1.e4` | King's Pawn Opening |
 | `1.e4 e5` (through `2.Nf3 Nc6`, which the Ruy Lopez, Italian, Scotch and Four Knights all share) | Open Game |
 | `1.e4 c5` | Sicilian Defense |
+| `1.e4 e5 2.Nf3 Nc6 3.Bc4` | Italian Game |
+| `… 3.Bc4 Nf6` | Two Knights Defense |
+| `… 3…Nf6 4.Ng5` (through `5.exd5`) | Two Knights Defense: Knight Attack |
+| `… 5.exd5 Na5` | Two Knights Defense: Polerio Defense |
 | `1.d4` (and `1.d4 d5`) | Queen's Pawn Opening |
 | `1.d4 d5 2.c4` | Queen's Gambit |
 | `1.d4 Nf6` (through `2.c4`, shared by the King's Indian, Nimzo-Indian and Grünfeld) | Indian Defense |

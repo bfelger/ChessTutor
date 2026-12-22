@@ -2,6 +2,8 @@
   "version": 1,
   "openings": [
     { "file": "italian-game.pgn" },
+    { "file": "fried-liver-attack.pgn" },
+    { "file": "fried-liver-defense.pgn" },
     { "file": "ruy-lopez.pgn" },
     { "file": "scotch-game.pgn" },
     { "file": "four-knights-game.pgn" },
