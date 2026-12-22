@@ -1,0 +1,29 @@
+[Id "frankenstein-dracula"]
+[Opening "Vienna Game: Frankenstein-Dracula Variation"]
+[ECO "C27"]
+[Side "white"]
+
+{ A wild line of the Vienna Game: Black grabs e4, White attacks at once, and material flies on both sides. }
+1. e4 { [%name "King's Pawn Opening"] Grab the center and open lines for the queen and bishop. } 1... e5 { [%name "Open Game"] }
+2. Nc3 { [%name "Vienna Game"] Defend e4 with a piece and keep options open. } 2... Nf6
+3. Bc4 { [%name "Vienna Game: Frankenstein-Dracula Variation"] Aim at f7 and invite Black to take on e4. }
+3... Nxe4 { Black takes the pawn, planning to fork with d5 if White takes back. }
+4. Qh5 { Threaten mate on f7 and attack e5. Recapturing on e4 would allow d5. }
+4... Nd6 { The only good move: it covers f7 and attacks the bishop. }
+5. Bb3 { Keep the bishop on the diagonal to f7. }
+5... Nc6 { The sharpest reply: Black is ready to give up a rook. }
+  ( 5... Be7 { The quiet way out. Black returns the pawn and develops safely. }
+    6. Nf3 Nc6 7. Nxe5 { Win the pawn back. } 7... Nxe5 8. Qxe5 O-O 9. Nd5 { Use the lead in space. } 9... Re8 10. O-O Bf8 11. Qf4 )
+6. Nb5 { Go after d6, the knight holding Black's position together. }
+6... g6 { Chase the queen. }
+7. Qf3 { Threaten mate on f7 again. }
+7... f5 { Block the queen's path. }
+8. Qd5 { Hit f7 from another angle. }
+8... Qe7 { Defend f7 and offer the rook on a8. }
+9. Nxc7+ { Fork the king and rook. } 9... Kd8
+10. Nxa8 { White wins a whole rook, but the knight may not get out. }
+10... b6 { Prepare Bb7 to trap the knight. }
+11. d3 { Free the c1 bishop and secure the center. } 11... Bb7
+12. h4 { Stop g5 and give your position some room. } 12... f4 { Black gains space and shuts in your bishop. }
+13. Qf3 { Retreat while still watching the long diagonal. } 13... Nd4
+14. Qg4 { Keep the queen active. White is a rook up but must defend carefully. } 14... Bg7 *
