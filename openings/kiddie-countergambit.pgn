@@ -1,0 +1,40 @@
+[Id "kiddie-countergambit"]
+[Opening "Kiddie Countergambit"]
+[ECO "C20"]
+[Side "black"]
+
+{ The bold answer to an early Qh5. White wants you to answer one threat after another. Give up the e5 pawn instead, castle quickly, and make the queen run. It turns the pressure around on a player who came for an easy win, but it is no refutation: if White plays carefully, the game is about level. }
+1. e4 { [%name "King's Pawn Opening"] }
+1... e5 { [%name "Open Game"] Claim an equal share of the center. }
+2. Qh5?! { [%name "Wayward Queen Attack"] White attacks e5 and hopes for a quick mate on f7. [%claim threatens-Qxe5+] }
+2... Nf6 { [%name "Wayward Queen Attack: Kiddie Countergambit"] Attack the queen and leave the pawn. The standard 2...Nc6 is also good, but then White makes the threats. [%claim threatens-Nxh5] }
+3. Qxe5+ { White takes the pawn with check. }
+  ( 3. Qf3 { White declines, and has already spent two moves on the queen. }
+    3... Nc6 { Develop, with ...Nd4 coming next. [%claim threatens-Nd4, black-better] }
+    4. Bc4? { White goes back to the script, but there is no mate with the knight on f6. }
+    4... Nd4 { Attack the queen and c2 at the same time. [%claim threatens-Nxf3+, threatens-Nxc2+] }
+    5. Qd1 Nxe4 { Black has won a pawn and has all the play. [%claim black-wins] } )
+3... Be7 { Block the check and get ready to castle. White has a pawn, but the queen is in the open. [%claim equal] }
+4. Bc4 { White still dreams of mate on f7. }
+  ( 4. d3 { White protects e4 and stays careful. }
+    4... O-O 5. Nf3 Nc6 { Develop and chase the queen. [%claim threatens-Nxe5] }
+    6. Qf4 d5 { Open the center while you are ahead in development. [%claim threatens-dxe4] }
+    7. Be2 Bb4+ { Clear the e-file with check. }
+    8. Bd2 Re8 { Black's active pieces make up for the pawn. [%claim equal] } )
+  ( 4. Nc3 { Another careful move: White develops and protects e4. }
+    4... O-O 5. Nf3 Nc6 { The same plan works here. [%claim threatens-Nxe5] }
+    6. Qf4 d5 { Open the center. [%claim equal] } )
+4... O-O { Castling defends f7 and frees the rook. White's plan is over. }
+5. Nf3 { It looks natural, but it does not help the queen. }
+  ( 5. d3? { It looks solid, but the queen is in danger on the e-file. }
+    5... Re8 { Now ...Bb4+ would give check and uncover the rook's attack on the queen. [%claim threatens-Bb4+] }
+    6. Qf4 d5 { Hit the bishop and open the center while White's king is still there. [%claim threatens-dxc4] }
+    7. Bb3 dxe4 { Black has the pawn back and much the better position. [%claim black-better] } )
+5... Nc6 { Chase the queen a second time. [%claim threatens-Nxe5, black-better] }
+6. Qf4 6... d5 { Offer another pawn to open lines and hit the bishop. [%claim threatens-dxc4] }
+7. Bxd5 7... Nxd5 { Trade off White's only active bishop. }
+8. exd5 8... Nb4 { Attack c2 and d5. [%claim threatens-Nxc2+, threatens-Nxd5] }
+9. Qe4 { White tries to guard both pawns. }
+9... Re8 { Line up the rook with the queen. The bishop will step aside with a threat. }
+10. O-O 10... Bd6 { The rook attacks the queen. [%claim threatens-Rxe4] }
+11. Qc4 11... b5 { Chase it once more. White is two pawns up, but has only one other piece out and no peace. [%claim black-better] } *

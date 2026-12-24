@@ -8,7 +8,7 @@
 1... e5 { [%name "Open Game"] Claim an equal share of the center. }
 2. Qh5?! { [%name "Wayward Queen Attack"] The queen attacks e5 and looks at f7. The first threat is Qxe5+, not mate. [%claim threatens-Qxe5+] }
 2... Nc6 { The standard defense: protect e5 and develop. It is sound, but White gets to follow the script: your next two moves must each stop a mate on f7, in the right order. Avoid 2...g6, because 3. Qxe5+ attacks the king and the h8 rook together. }
-  ( 2... Nf6 { [%name "Wayward Queen Attack: Kiddie Countergambit"] Tear up White's script. Instead of answering threats, you make them: the queen is attacked at once, and it will be chased again and again. The price is a real pawn. [%claim threatens-Nxh5] }
+  ( 2... Nf6 { [%name "Wayward Queen Attack: Kiddie Countergambit"] Tear up White's script. Instead of answering threats, you make them: the queen is attacked at once, and it will be chased again and again. The price is a real pawn. This defense also has its own entry, where you can practice it as the main line. [%claim threatens-Nxh5] }
     3. Qxe5+ Be7 { Block the check and get ready to castle. White has a pawn but no quick mate, and the queen is now the one in danger. That is frustrating for a player who came for an easy win. Against careful play the game is about level. [%claim equal] }
     4. d3 { White protects e4 and stays careful. }
       ( 4. Bc4 { White still dreams of f7. }
