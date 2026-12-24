@@ -160,7 +160,8 @@ export function createLinePlayer(container, {
 - **E2E:** **TC-LK1** Learn for `italian-game` links to the fixture game, and the link works.
   **TC-LK2** An opening with no games shows no "Famous games" heading. **TC-LK3** The game links
   back to Learn; a game with no `OpeningId` has no link. **TC-LK4** A game with a known year is
-  listed as `title (year)`, and one without as the title alone.
+  listed as `title (year)`, and one without as the title alone. **TC-LK5** Both kinds of link
+  pass the axe `color-contrast` rule.
 
 ---
 

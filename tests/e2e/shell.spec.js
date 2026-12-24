@@ -1,5 +1,6 @@
 // Spec: docs/specs/app-shell.md
 import { test, expect } from '@playwright/test';
+import { routeGames } from '../helpers/game-routes.js';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -7,6 +8,7 @@ const FIXTURE_MANIFEST = path.resolve('tests/e2e/fixture-site/manifest.json');
 const FIXTURE_DIR = path.resolve('tests/fixtures');
 
 test.beforeEach(async ({ page }) => {
+  await routeGames(page);
   await page.route('**/openings/*', (route) => {
     const file = decodeURIComponent(new URL(route.request().url()).pathname.split('/').pop());
     const source = file === 'manifest.json' ? FIXTURE_MANIFEST : path.join(FIXTURE_DIR, file);

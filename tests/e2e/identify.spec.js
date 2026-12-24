@@ -1,5 +1,6 @@
 // Spec: docs/specs/ui-views.md#identify
 import { test, expect } from '@playwright/test';
+import { routeGames } from '../helpers/game-routes.js';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -21,6 +22,7 @@ async function useSettings(page, settings) {
 }
 
 test.beforeEach(async ({ page }) => {
+  await routeGames(page);
   await page.route('**/openings/*', (route) => {
     const file = decodeURIComponent(new URL(route.request().url()).pathname.split('/').pop());
     const source = file === 'manifest.json' ? FIXTURE_MANIFEST : path.join(FIXTURE_DIR, file);

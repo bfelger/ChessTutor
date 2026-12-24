@@ -20,6 +20,7 @@
   That keeps spec and tests traceable both ways.
 - Randomness is always injected. In tests, pass a seeded rng (`tests/helpers/rng.js`,
   created in T-001).
+- E2E specs replace `openings/` and `games/` with fixtures (`tests/helpers/game-routes.js`).
 - E2E: Playwright with two projects, `desktop` (1280×800) and `mobile` (Pixel 7).
 
 ## TDD loop

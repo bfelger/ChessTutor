@@ -220,3 +220,13 @@ test('TC-LK4 the Learn link shows the year when it is known', async ({ page }) =
   await page.reload();
   await expect(link).toHaveText('A Quiet Italian (1901)');
 });
+
+test('TC-LK5 the links between games and openings have enough contrast', async ({ page }) => {
+  const { default: AxeBuilder } = await import('@axe-core/playwright');
+  for (const [hash, links] of [['#/learn/italian-game', 'game-links'], ['#/game/italian-draw', 'opening-link']]) {
+    await page.goto('/' + hash);
+    await expect(page.locator(`[data-role="${links}"] a`)).toBeVisible();
+    const { violations } = await new AxeBuilder({ page }).withRules(['color-contrast']).analyze();
+    expect(violations.flatMap((v) => v.nodes.map((n) => n.html)), hash).toEqual([]);
+  }
+});
