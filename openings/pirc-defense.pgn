@@ -1,0 +1,48 @@
+[Id "pirc-defense"]
+[Opening "Pirc Defense"]
+[ECO "B07"]
+[Side "black"]
+
+{ Black lets White take the center, builds a safe home for the king behind the g7 bishop, and then hits the center with ...e5 or ...c5. It is flexible but a little risky: if Black waits too long to strike back, White's extra space becomes an attack. }
+1. e4 { [%name "King's Pawn Opening"] }
+1... d6 { [%name "Pirc Defense"] Keep the pawns back for now, and stop White's e-pawn from advancing for free. }
+2. d4 { White takes the full center. }
+2... Nf6 { Attack e4 before White is fully settled. [%claim threatens-Nxe4] }
+3. Nc3 { White protects e4 and blocks the c-pawn, which is what makes this a Pirc and not a King's Indian. }
+  ( 3. Bd3 { White protects e4 with the bishop, but leaves d4 with less support. }
+    3... e5 { Strike at d4 at once. [%claim threatens-exd4] }
+    4. c3 d5 { Hit the center a second time. Black has equal play. [%claim equal] } )
+3... g6 { Make room for the bishop on g7. }
+4. Nf3 { [%name "Pirc Defense: Classical Variation"] White develops simply and keeps the center solid. }
+  ( 4. f4 { [%name "Pirc Defense: Austrian Attack"] The most aggressive plan: three pawns abreast, ready for e5. }
+    4... Bg7 5. Nf3 c5 { Do not wait. Attack d4 before White can castle and push e5. [%claim threatens-cxd4] }
+    6. dxc5 Qa5 { Black will win the pawn back, and the pin on the c3 knight leaves e4 hanging. [%claim threatens-Nxe4] }
+    7. Bd3 Qxc5 { Material is level, and the queen stops White from castling. }
+    8. Qe2 { White prepares Be3 to push the queen away. }
+    8... O-O 9. Be3 Qa5 { Step back to a safe square. }
+    10. O-O Bg4 { Pin the knight that supports e5. } )
+  ( 4. Be3 { [%name "Pirc Defense: 150 Attack"] White plans Qd2 and Bh6 to trade off the bishop that guards the black king. }
+    4... Bg7 5. Qd2 c6 { Wait with castling, because the king would walk into the attack. Get ready for ...b5 instead. }
+    6. f3 b5 { Gain space on the queenside, where White wants to castle. }
+    7. Nge2 Nbd7 { Support ...e5. }
+    8. Bh6 Bxh6 9. Qxh6 Bb7 { This is how Kasparov's Immortal began, against Topalov in 1999. } )
+4... Bg7
+5. Be2 { White gets ready to castle. }
+  ( 5. Bc4 { The bishop looks at f7, but it stands on a square where a pawn can hit it. }
+    5... O-O 6. O-O { Natural, but it allows a trick. }
+    6... Nxe4! { Give up the knight for a moment to break up the center. }
+    7. Nxe4 d5 { The fork wins the piece back. [%claim threatens-dxc4, threatens-dxe4, equal] }
+    8. Bd3 dxe4 9. Bxe4 )
+5... O-O { The king is safe. Now look for the right moment to hit the center. }
+6. O-O 6... Bg4 { Put pressure on the knight that defends d4. Black is happy to trade it. }
+7. Be3 7... Nc6 { Add pressure on d4 and prepare ...e5. }
+8. Qd2 { White connects the rooks. }
+  ( 8. d5 { White pushes the knight away. [%claim threatens-dxc6] }
+    8... Bxf3 { Trade first, so that the knight can use e5. }
+    9. Bxf3 Ne5 10. Be2 c6 { Chip away at the pawn on d5. } )
+8... e5 { This is the break Black has been preparing. }
+9. d5 { White closes the center and gains space. [%claim threatens-dxc6] }
+  ( 9. dxe5 { White opens the center instead. }
+    9... dxe5 10. Rad1 Qc8 { Avoid the queen trade and support the bishop on g4. } )
+9... Ne7 { Head for the kingside. }
+10. Rad1 10... Bd7 { Save the bishop from being chased, and clear the way for ...Ng4. } *

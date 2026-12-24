@@ -9,6 +9,7 @@
 [Annotator "Chess Tutor"]
 [ECO "B07"]
 [Opening "Pirc Defense"]
+[OpeningId "pirc-defense"]
 [Orientation "white"]
 
 { Many players call this the finest attacking game of modern times. Garry Kasparov offers a rook on move 24, and Veselin Topalov, a future world champion himself, accepts it. The black king is then driven across the whole board, from a7 to d1. Follow the king, and notice how often White makes a quiet move instead of a check. }
