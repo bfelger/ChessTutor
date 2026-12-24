@@ -10,6 +10,7 @@
 [ECO "C89"]
 [Opening "Ruy Lopez: Marshall Attack"]
 [OpeningId "ruy-lopez"]
+[GuessFrom "9"]
 [Orientation "white"]
 
 { Frank Marshall gives up a pawn in the opening and throws everything at the white king. José Raúl Capablanca, seeing these problems for the first time at the board, takes the pawn and defends. The story goes that Marshall had saved the idea for years to use against him, but earlier games with it are known. Marshall lost this one, yet the opening still carries his name. }

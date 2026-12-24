@@ -10,6 +10,7 @@
 [ECO "D59"]
 [Opening "Queen's Gambit Declined: Tartakower Defense"]
 [OpeningId "queens-gambit-declined"]
+[GuessFrom "13"]
 [Orientation "white"]
 
 { The most watched chess match in history was level after five games. Bobby Fischer, who nearly always opened with 1. e4, surprised Boris Spassky with a Queen's Gambit. The win gave him the lead for the first time. There is no wild sacrifice until the very end: White gets the better pawns, then more space, then an attack. Afterward Spassky joined the audience in applauding. }

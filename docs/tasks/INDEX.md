@@ -44,7 +44,7 @@ Model tier: **small** = Haiku-class, **mid** = Sonnet-class, **large** = Opus-cl
 | [T-034](T-034-guess-session.md) | Guess-the-move session and answer data | 7 Guess the move | T-025 | mid | done |
 | [T-035](T-035-guess-data-script.md) | Script that prepares the guess answers | 7 Guess the move | T-032, T-034 | large | done |
 | [T-036](T-036-guess-view.md) | Guess-the-move screen | 7 Guess the move | T-028, T-034 | large | done |
-| [T-037](T-037-guess-content.md) | Answer data and challenge notes for the ten games | 7 Guess the move | T-035, T-036 | large + human review | ready |
+| [T-037](T-037-guess-content.md) | Answer data and challenge notes for the ten games | 7 Guess the move | T-035, T-036 | large + human review | done |
 
 ## Tracks that can run in parallel
 

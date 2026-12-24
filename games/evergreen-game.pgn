@@ -30,8 +30,9 @@
 14. Nbd2 Bb7 15. Ne4
 15... Qf5? { This loses time. Bxd3 comes next, and the queen has to move again, because any move of the knight on e4 would uncover an attack on her. [%claim white-wins] }
 16. Bxd3 Qh5
-17. Nf6+!? { A knight to rip open the e-file. It is spectacular, but it lets most of White's advantage go. [%claim equal] }
-  ( 17. Ng3 { The simple move. It chases the queen and keeps a winning advantage. [%claim threatens-Nxh5, white-wins] } )
+17. Nf6+!? { A knight to rip open the e-file. It is spectacular, and it led to one of the most famous finishes in chess, but it lets most of White's advantage go: the knight is gone, and Black's rook gets the g-file and aims at the white king. White was already winning, and a calm move such as 17. Ng3 would have kept everything. [%claim equal] }
+  ( 17. Ng3 { The simple move. It chases the queen and keeps a winning advantage. [%claim threatens-Nxh5, white-wins] }
+    17... Qh6 18. Nf5 { The queen is attacked again. While Black looks after her, his king is still in the center. [%claim threatens-Nxh6, white-wins] } )
 17... gxf6 18. exf6 { The knight on e7 is now pinned to the king and attacked by pawn, bishop and rook. [%claim threatens-fxe7, threatens-Bxe7, threatens-Rxe7+] }
 18... Rg8 { Black hits back: the rook pins the g2 pawn, so the knight on f3 has lost its protection. }
 19. Rad1 { White brings in his last piece and lets the knight go. The rook lines up against d7, and that is what makes the coming combination work. }

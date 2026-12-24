@@ -10,6 +10,7 @@
 [ECO "D92"]
 [Opening "Grünfeld Defense"]
 [OpeningId "grunfeld-defense"]
+[GuessFrom "10"]
 [Orientation "black"]
 
 { Bobby Fischer was 13 when he played this game against Donald Byrne, one of the leading American masters. White moves his queen and bishop too often and leaves his king in the center. Fischer answers with a knight offer, then a queen sacrifice. The writer Hans Kmoch called it "The Game of the Century", and the name stuck. }

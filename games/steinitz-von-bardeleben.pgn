@@ -17,7 +17,11 @@
 7. Nc3 { White offers the e4 pawn for quick development instead of blocking with the bishop. }
 7... d5 { Black strikes in the center. Taking on e4 is the critical reply. }
 8. exd5 Nxd5 9. O-O { White is safely castled, and the open e-file will soon point straight at the black king. }
-9... Be6 10. Bg5 Be7
+9... Be6
+10. Bg5 { A natural developing move, and White stays slightly better. But it lets Black reply ...Be7, which blocks the e-file and offers to trade bishops. Putting the rook on that file at once, with 10. Re1, was much stronger. }
+  ( 10. Re1 { Pins the bishop on e6 to the king, so it no longer protects the knight on d5. White threatens to win a piece with Bxd5. [%claim threatens-Bxd5, white-better] }
+    10... Bxc3 11. bxc3 O-O 12. Ng5 { Black has castled, but the knight goes for the bishop on e6. If it is traded off, Black is left with a weak pawn there, right in front of White's rook. [%claim threatens-Nxe6, white-better] } )
+10... Be7
 11. Bxd5 { The start of a series of trades with one aim: to keep the black king in the center. }
 11... Bxd5 12. Nxd5 Qxd5 13. Bxe7 Nxe7
 14. Re1 { The point. The knight is pinned, and castling would leave it hanging. }

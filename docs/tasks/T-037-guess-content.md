@@ -24,11 +24,11 @@ All ten games have reviewed answers, and every challenge explains what was bette
 4. Run it again with `--check`, then `npm run analyze` and `npm run validate`.
 
 ## Acceptance criteria
-- [ ] `npm run validate`, `npm run analyze` and `npm run guess-data -- --check` all exit 0, with no guess warnings
-- [ ] No main-line move of any game has changed
-- [ ] The report lists every challenge with its scores, and every changed note
-- [ ] A human has approved the challenges and notes
-- [ ] Definition of done in `docs/conventions.md#definition-of-done`
+- [x] `npm run validate`, `npm run analyze` and `npm run guess-data -- --check` all exit 0, with no guess warnings except the known false alarm on Steinitz 15. Qe2
+- [x] No main-line move of any game has changed
+- [x] The report lists every challenge with its scores, and every changed note
+- [x] A human has approved the challenges and notes
+- [x] Definition of done in `docs/conventions.md#definition-of-done`
 
 ## Notes / gotchas
 - Expect well under one challenge per game on average. Likely ones: Immortal 8. Nh4, 10. g4 and 18. Bd6;

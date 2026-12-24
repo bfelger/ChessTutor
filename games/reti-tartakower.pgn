@@ -10,6 +10,7 @@
 [ECO "B15"]
 [Opening "Caro-Kann Defense"]
 [OpeningId "caro-kann-defense"]
+[GuessFrom "4"]
 [Orientation "white"]
 
 { Réti and Tartakower both became famous masters and writers, and this short game followed them for the rest of their lives. It was a casual game in Vienna, though played with a clock and a small stake. Black brings his queen out early while his king waits in the center, and a queen sacrifice sets up a double check. The earliest known printed versions end with Black resigning after move 10. The mate on move 11 is the finish given in most books. }
