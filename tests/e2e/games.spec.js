@@ -156,3 +156,26 @@ test('TC-E5 the control bar sticks to the bottom of a phone screen on Learn and 
     expect(Math.abs(box.y + box.height - 700), `${hash} bar is at the bottom edge`).toBeLessThanOrEqual(1);
   }
 });
+
+test('TC-GW7 phones show the game details below the controls, desktops under the title', async ({ page }) => {
+  await page.setViewportSize({ width: 412, height: 839 });
+  await page.goto('/#/game/short-mate');
+  const box = (selector) => view(page, 'game').locator(selector).boundingBox();
+  await expect(view(page, 'game')).toBeVisible();
+  let info = await box('[data-role="game-info"]');
+  let bar = await box('.controls-bar');
+  const comment = await box('[data-role="comment"]');
+  expect(comment.y + comment.height).toBeLessThanOrEqual(bar.y);
+  expect(info.y).toBeGreaterThan(comment.y + comment.height);
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  info = await box('[data-role="game-info"]');
+  bar = await box('.controls-bar');
+  expect(info.y).toBeGreaterThanOrEqual(bar.y + bar.height);
+
+  await page.setViewportSize({ width: 1280, height: 800 });
+  const title = await box('[data-role="title"]');
+  info = await box('[data-role="game-info"]');
+  const moves = await box('.move-list-wrap');
+  expect(info.y).toBeGreaterThanOrEqual(title.y + title.height);
+  expect(moves.y).toBeGreaterThanOrEqual(info.y + info.height);
+});

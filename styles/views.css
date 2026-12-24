@@ -92,6 +92,13 @@
 .game-meta { color: var(--muted); }
 .game-info { margin: var(--space-1) 0; overflow-wrap: anywhere; }
 .game-info p { margin: 0; color: var(--muted); }
+/* Phones: the game details go below the controls so the comment stays in view */
+@media (max-width: 767.98px) {
+  [data-view="game"] .panel { display: flex; flex-direction: column; }
+  [data-view="game"] .panel > * { min-width: 0; }
+  [data-view="game"] .game-info { order: 1; margin-top: var(--space-3); }
+  [data-action="back-to-game"] { align-self: flex-start; }
+}
 [data-action="back-to-game"] { min-height: 44px; padding: 0 var(--space-3); margin-bottom: var(--space-2); }
 
 /* Practice view */

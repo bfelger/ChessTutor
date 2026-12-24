@@ -132,7 +132,8 @@ export function createLinePlayer(container, {
 - A line player with `createLearnSession(game, {advanced:true})` and `isAdvanced: () => true`.
   The Advanced setting has no effect here: variations are always available.
 - Orientation = `game.orientation`. Title = `game.title`.
-- Under the title: players, event, site, year, result, and "Notes: <annotator>".
+- Under the title: players, event, site, year, result, and "Notes: <annotator>". On phones
+  (< 768px) this block moves below the control bar, so the comment stays in view.
 - At the start position the comment area shows the introduction (the root comments).
 - **`mainLineReturn`:** while the current node is off the main line (its id has a segment
   other than `0`), show a **[Back to game]** button that goes to the last main-line move
@@ -147,6 +148,8 @@ export function createLinePlayer(container, {
   - **TC-GW3** With Advanced off, a branch button still appears where the fixture has a variation.
   - **TC-GW4** Entering the variation shows [Back to game]; clicking it returns to the main line and hides the button.
   - **TC-GW5** A game with `Orientation "black"` starts with Black at the bottom.
+  - **TC-GW7** On a 412×839 screen the comment is fully above the control bar without scrolling, and
+    the game details come after the bar; at 1280px the details are between the title and the moves.
   - **TC-GW6** An unknown id shows "Game not found"; an axe scan of the list and a game reports no `serious` or `critical` violations.
 
 ## Links between games and openings (T-029) {#game-links}
