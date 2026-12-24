@@ -74,3 +74,47 @@ test('TC-GR4: before loadAll, and after it rejects, list() is [] and get() is nu
   assert.deepEqual(failing.list(), []);
   assert.equal(failing.get('italian-draw'), null);
 });
+
+test('TC-GR5: loadAll also reads guess-moves.json, in parallel', async () => {
+  const entries = [{ ply: 11, played: 'd2d3', good: [], better: [] }];
+  const files = {
+    'games/manifest.json': manifest('short-mate.pgn'),
+    'games/short-mate.pgn': SHORT_MATE,
+    'games/guess-moves.json': JSON.stringify({ version: 1, games: { 'short-mate': entries } }),
+  };
+  const requested = [];
+  let release;
+  const gate = new Promise((resolve) => { release = resolve; });
+  const repo = createGameRepository({
+    fetchText: async (url) => {
+      requested.push(url);
+      if (url === 'games/manifest.json') await gate;
+      return fakeFetch(files)(url);
+    },
+  });
+  assert.equal(repo.guessEntries('short-mate'), null);
+  const loading = repo.loadAll();
+  assert.ok(requested.includes('games/guess-moves.json'), 'requested before the manifest arrived');
+  release();
+  const { errors } = await loading;
+  assert.deepEqual(errors, []);
+  assert.deepEqual(repo.guessEntries('short-mate'), entries);
+  assert.equal(repo.guessEntries('no-such-game'), null);
+  assert.equal(repo.guessEntries('constructor'), null);
+});
+
+test('TC-GR5: a missing or invalid guess-moves.json leaves the games loaded and no LoadError', async () => {
+  for (const extra of [{}, { 'games/guess-moves.json': '{' }, { 'games/guess-moves.json': '{"version":2,"games":{}}' }]) {
+    const repo = createGameRepository({
+      fetchText: fakeFetch({
+        'games/manifest.json': manifest('short-mate.pgn'),
+        'games/short-mate.pgn': SHORT_MATE,
+        ...extra,
+      }),
+    });
+    const { games, errors } = await repo.loadAll();
+    assert.equal(games.length, 1);
+    assert.deepEqual(errors, []);
+    assert.equal(repo.guessEntries('short-mate'), null);
+  }
+});

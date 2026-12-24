@@ -1,0 +1,13 @@
+[Id "guess-black"]
+[Title "Guess as Black"]
+[White "Gina Example"]
+[Black "Hal Sample"]
+[Event "Test match"]
+[Site "Testville"]
+[Date "2001.02.03"]
+[Result "0-1"]
+[Annotator "Chess Tutor"]
+[Orientation "black"]
+[GuessFrom "2"]
+
+1. e4 f6 2. Qh5+ g6 3. Qe2 e5 4. d4 Nc6 0-1

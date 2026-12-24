@@ -43,6 +43,7 @@ test('TC-G1: a valid fixture fills every field', () => {
     openingName: "King's Pawn Game",
     openingId: null,
     orientation: 'white',
+    guessFrom: 6,
     description: 'A tiny game made up for tests.\n\nIt ends in an early mate.',
   });
   assert.equal(headers.Id, 'short-mate');
@@ -135,4 +136,13 @@ test('TC-G11: the input object is unchanged after building', () => {
   result.game.headers.Id = 'changed';
   result.game.root.children[0].comments.push('changed');
   assert.deepEqual(parsed, before);
+});
+
+test('TC-G13: GuessFrom is read as a number, defaults to 6 and must be a whole number from 1', () => {
+  const withGuessFrom = (value) => SHORT.replace('[Id ', `[GuessFrom "${value}"]\n[Id `);
+  assert.equal(build(withGuessFrom('8')).guessFrom, 8);
+  assert.equal(build(SHORT).guessFrom, 6);
+  for (const value of ['0', 'x', '', '2.5', '-1']) {
+    assert.deepEqual(codes(buildGameFromText(withGuessFrom(value))), ['bad-header'], value);
+  }
 });

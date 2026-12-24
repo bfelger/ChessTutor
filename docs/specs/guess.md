@@ -32,7 +32,7 @@ export function guessPlies(game: Game): {ply:number, node:PositionNode}[];   // 
 export function checkGuessData(game, entries): {code:'stale-guess'|'missing-guess', ply:number, message}[];
 ```
 - `stale-guess`: `ply` isn't guessed, `played` isn't the game's move, or a listed move is
-  illegal there. `missing-guess`: a guessed ply has no entry.
+  illegal there or listed twice (`played` included), or the ply is repeated. `missing-guess`: a guessed ply has no entry.
 
 ## Session {#session}
 ```js
@@ -67,7 +67,7 @@ Rules:
 5. The third wrong guess at a position sets `revealed` and `hintLevel` 2. You still play the move yourself.
 6. The hint is the played move, or in a challenge the first `better` move.
 7. **Scoring:** a guess accepted with no wrong try and no hint counts as `matched`, `good` or
-   `beaten`; otherwise as `helped`. `guesses` counts every accepted guess, challenges included.
+   `beaten`; otherwise as `helped`. `guesses` counts every accepted guess so far, and `challenges` those that were challenges.
 8. An entry with a `checkGuessData` problem is ignored, so that move accepts only the played move.
 
 ## Making the data {#cli}
@@ -104,7 +104,7 @@ move, from the hero's side. Every score comes from the shared engine pool and ca
 Data:
 - **TC-GD1** Valid text parses; bad JSON, a wrong `version` or a malformed entry throws `GuessDataError`.
 - **TC-GD2** `guessPlies` respects `guessFrom`, White and Black heroes, and skips a position with one legal move.
-- **TC-GD3** `checkGuessData` reports a wrong `played`, an illegal listed move, an extra ply and a missing one.
+- **TC-GD3** `checkGuessData` reports a wrong `played`, an illegal listed move, an extra or repeated ply, a move listed twice and a missing ply.
 
 Session:
 - **TC-GS1** Before `guessFrom` the status is `auto`; `playNext` walks to the first guess, for White and for Black.

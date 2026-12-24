@@ -1,5 +1,5 @@
 // Spec: docs/specs/pwa.md
-const VERSION = 'v6';
+const VERSION = 'v7';
 const APP_CACHE = `chess-tutor-app-${VERSION}`;
 const OPENINGS_CACHE = 'chess-tutor-openings';
 
@@ -16,6 +16,8 @@ const APP_FILES = [
   'src/core/content-loader.js',
   'src/core/game-builder.js',
   'src/core/game-repository.js',
+  'src/core/guess-data.js',
+  'src/core/guess-session.js',
   'src/core/identifier.js',
   'src/core/learn-session.js',
   'src/core/opening-builder.js',

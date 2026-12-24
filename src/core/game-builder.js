@@ -8,12 +8,13 @@ import { ID_RE, buildPositionTree, buildFromText } from './position-tree.js';
  *   event:string, site:string, date:string, year:number|null,
  *   result:'1-0'|'0-1'|'1/2-1/2', annotator:string,
  *   eco:string|null, openingName:string|null, openingId:string|null,
- *   orientation:'white'|'black', description:string,
+ *   orientation:'white'|'black', guessFrom:number, description:string,
  *   headers:Record<string,string>, root:object}} Game
  */
 
 const DATE_RE = /^(\d{4}|\?{4})\.(\d{2}|\?\?)\.(\d{2}|\?\?)$/;
 const RESULTS = ['1-0', '0-1', '1/2-1/2'];
+const DEFAULT_GUESS_FROM = 6;
 
 const notBlank = [(v) => v.trim() !== '', 'must not be empty'];
 const kebabId = [(v) => ID_RE.test(v), 'use lowercase letters, digits and single hyphens'];
@@ -31,6 +32,7 @@ const HEADER_RULES = [
   ['Annotator', notBlank, true],
   ['OpeningId', kebabId, false],
   ['Orientation', [(v) => v === 'white' || v === 'black', 'expected "white" or "black"'], false],
+  ['GuessFrom', [(v) => /^\d+$/.test(v) && Number(v) >= 1, 'expected a whole number from 1'], false],
 ];
 
 /** Validate the headers, pushing BuildErrors. */
@@ -87,6 +89,7 @@ export function buildGame(parsed) {
       openingName: headers.Opening ?? null,
       openingId: headers.OpeningId ?? null,
       orientation: headers.Orientation ?? 'white',
+      guessFrom: Number(headers.GuessFrom ?? DEFAULT_GUESS_FROM),
       description: root.comments.join('\n\n'),
       headers,
       root,

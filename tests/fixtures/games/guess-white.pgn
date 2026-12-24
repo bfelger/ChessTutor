@@ -1,0 +1,12 @@
+[Id "guess-white"]
+[Title "Guess as White"]
+[White "Gina Example"]
+[Black "Hal Sample"]
+[Event "Test match"]
+[Site "Testville"]
+[Date "2001.02.03"]
+[Result "1/2-1/2"]
+[Annotator "Chess Tutor"]
+[GuessFrom "2"]
+
+1. f3 e6 2. Nc3 Qh4+ 3. g3 Qe7 4. e4 Nc6 5. d3 d6 6. Be3 Nf6 1/2-1/2
