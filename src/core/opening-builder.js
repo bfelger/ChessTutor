@@ -1,11 +1,5 @@
 // Spec: docs/specs/opening-builder.md
-import { createPosition, positionKey, START_FEN } from './chess-adapter.js';
-import { parsePgn } from './pgn-parser.js';
-import { PgnSyntaxError } from './pgn-tokenizer.js';
-
-/** @typedef {import('./pgn-parser.js').MoveNode} MoveNode */
-
-const ID_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+import { ID_RE, buildPositionTree, buildFromText } from './position-tree.js';
 
 /** Validate the Id / Opening / Side headers, pushing BuildErrors. */
 function checkHeaders(headers, errors) {
@@ -22,12 +16,6 @@ function checkHeaders(headers, errors) {
   need('Side', (v) => v === 'white' || v === 'black', 'expected "white" or "black"');
 }
 
-/** Copy a parsed node's own data (never its children) into a fresh object. */
-const cloneOwn = (node) => {
-  const { children, ...own } = node;
-  return structuredClone(own);
-};
-
 /**
  * Turn a ParsedPgn into a validated Opening. Never mutates its input.
  * @param {import('./pgn-parser.js').ParsedPgn} parsed
@@ -39,67 +27,8 @@ export function buildOpening(parsed) {
   checkHeaders(headers, errors);
   const side = headers.Side === 'black' ? 'black' : 'white';
 
-  const root = {
-    ...cloneOwn(parsed.root),
-    uci: '',
-    from: '',
-    to: '',
-    fen: START_FEN,
-    key: positionKey(START_FEN),
-    keyBefore: '',
-    level: 'core',
-    lineName: headers.Opening ?? '',
-    learnerMove: false,
-    children: [],
-  };
-
-  const addChildren = (parsedParent, parent) => {
-    const seen = new Set();
-    parsedParent.children.forEach((child, index) => {
-      const info = createPosition(parent.fen).move(child.san);
-      if (!info) {
-        errors.push({
-          code: 'illegal-move',
-          message: `Illegal move ${child.san} in position ${parent.fen}`,
-          nodeId: child.id,
-          san: child.san,
-          line: child.loc.line,
-          col: child.loc.col,
-        });
-        return; // skip this subtree, keep validating siblings
-      }
-      if (seen.has(info.san)) {
-        errors.push({
-          code: 'duplicate-move',
-          message: `Duplicate sibling move ${info.san}`,
-          nodeId: child.id,
-          san: info.san,
-          line: child.loc.line,
-          col: child.loc.col,
-        });
-        return;
-      }
-      seen.add(info.san);
-
-      const node = {
-        ...cloneOwn(child),
-        san: info.san,
-        uci: info.uci,
-        from: info.from,
-        to: info.to,
-        fen: info.fenAfter,
-        key: positionKey(info.fenAfter),
-        keyBefore: parent.key,
-        level: child.directives.level ?? (index === 0 ? parent.level : 'advanced'),
-        lineName: child.directives.name ?? parent.lineName,
-        learnerMove: side === 'white' ? child.ply % 2 === 1 : child.ply % 2 === 0,
-        children: [],
-      };
-      parent.children.push(node);
-      addChildren(child, node);
-    });
-  };
-  addChildren(parsed.root, root);
+  const { root, errors: moveErrors } = buildPositionTree(parsed, { side, lineName: headers.Opening ?? '' });
+  errors.push(...moveErrors);
 
   if (errors.length > 0) return { ok: false, errors };
 
@@ -122,14 +51,5 @@ export function buildOpening(parsed) {
  * @param {string} text
  */
 export function buildOpeningFromText(text) {
-  let parsed;
-  try {
-    parsed = parsePgn(text);
-  } catch (err) {
-    if (err instanceof PgnSyntaxError) {
-      return { ok: false, errors: [{ code: 'syntax', message: err.message, line: err.line, col: err.col }] };
-    }
-    throw err;
-  }
-  return buildOpening(parsed);
+  return buildFromText(text, buildOpening);
 }

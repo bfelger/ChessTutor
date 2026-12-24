@@ -77,6 +77,7 @@ Test cases (fixtures in `tests/fixtures/games/`):
 - **TC-G9** A syntax error → `syntax` with line and col.
 - **TC-G10** `createLearnSession(game, {advanced:true})` steps to the end, and lists a variation in `branches`.
 - **TC-G11** The input object is unchanged after building.
+- **TC-G12** A blank `Title`, or a malformed `Id`, `OpeningId` or `Orientation` → `bad-header`.
 
 ---
 

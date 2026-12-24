@@ -1,0 +1,18 @@
+[Id "short-mate"]
+[Title "A Short Mate"]
+[White "Alice Example"]
+[Black "Bob Sample"]
+[Event "Test match"]
+[Site "Testville"]
+[Date "1858.??.??"]
+[Result "1-0"]
+[Annotator "Chess Tutor"]
+[ECO "C20"]
+[Opening "King's Pawn Game"]
+[Orientation "white"]
+
+{ A tiny game made up for tests. }
+{ It ends in an early mate. }
+1. e4 e5 2. Bc4 Nc6 3. Qh5 Nf6??
+  ( 3... g6 { Stops the mate. } 4. Qf3 Nf6 )
+4. Qxf7# { Checkmate. } 1-0

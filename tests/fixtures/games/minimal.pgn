@@ -1,0 +1,11 @@
+[Id "minimal"]
+[Title "Required Headers Only"]
+[White "Erin Example"]
+[Black "Frank Sample"]
+[Event "Test match"]
+[Site "Testville"]
+[Date "2000.01.02"]
+[Result "0-1"]
+[Annotator "Chess Tutor"]
+
+1. f3 e5 2. g4 Qh4# 0-1
