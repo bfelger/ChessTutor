@@ -76,6 +76,7 @@ This is also the content of `games/opera-game.pgn` (T-026).
 [Annotator "Chess Tutor"]
 [ECO "C41"]
 [Opening "Philidor Defense"]
+[OpeningId "philidor-defense"]
 [Orientation "white"]
 
 { Morphy played this game at the Paris opera against two opponents who chose their moves together. It is a model of rapid development: every white piece joins the attack while half of Black's army stays at home. }
