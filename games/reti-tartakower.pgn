@@ -1,0 +1,32 @@
+[Id "reti-tartakower"]
+[Title "Réti's Double Check"]
+[White "Richard Réti"]
+[Black "Savielly Tartakower"]
+[Event "Casual game"]
+[Site "Vienna"]
+[Date "1910.??.??"]
+[Result "1-0"]
+[Annotator "Chess Tutor"]
+[ECO "B15"]
+[Opening "Caro-Kann Defense"]
+[OpeningId "caro-kann-defense"]
+[Orientation "white"]
+
+{ Réti and Tartakower both became famous masters and writers, and this short game followed them for the rest of their lives. It was a casual game in Vienna, though played with a clock and a small stake. Black brings his queen out early while his king waits in the center, and a queen sacrifice sets up a double check. The earliest known printed versions end with Black resigning after move 10. The mate on move 11 is the finish given in most books. }
+1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Nf6 { Black challenges the knight at once. }
+5. Qd3 { An unusual way to guard the knight. It blocks the bishop on f1, but it clears the way for White to castle queenside. }
+5... e5 { Black opens the center before he is developed. It is his king, not White's, that will feel the draft. }
+  ( 5... Nxe4 6. Qxe4 Nd7 { A calmer plan: trade knights, then bring the other one to f6 and gain time on the queen. } )
+6. dxe5 Qa5+ { This check wins the pawn back, but it uses the queen to do it. }
+7. Bd2 Qxe5 { The queen now stands on the open e-file and pins the knight. Material is level, but White is better developed. }
+8. O-O-O! { White leaves the knight on e4 to its fate. The rook on d1 now stands behind the bishop and queen on the d-file. }
+8... Nxe4? { The losing move. Black takes a piece and allows a forced mate. }
+  ( 8... Be7 { Developing keeps the game going. The bishop guards d8, so the queen sacrifice no longer works. } )
+  ( 8... Qxe4 { Taking with the queen is no better. }
+    9. Re1 { The queen is pinned to her king, and Black has to give her up. } )
+9. Qd8+!! { The queen is given up to pull the king onto the d-file, into the line of the rook. }
+9... Kxd8
+10. Bg5+ { Double check. The bishop and the rook attack the king together, so blocking or capturing cannot answer both, and the king must move. }
+10... Kc7
+  ( 10... Ke8 11. Rd8# { On the other side the rook gives mate, protected by the bishop. } )
+11. Bd8# { The bishop gives mate, protected by the rook. The king's own pieces and pawns take away most of the squares around him. } 1-0

@@ -1,0 +1,46 @@
+[Id "rubinstein-immortal"]
+[Title "Rubinstein's Immortal Game"]
+[White "Gersz Rotlewi"]
+[Black "Akiba Rubinstein"]
+[Event "All-Russian Masters Tournament"]
+[Site "Łódź"]
+[Date "1907.12.??"]
+[Result "0-1"]
+[Annotator "Chess Tutor"]
+[ECO "D32"]
+[Opening "Tarrasch Defense: Symmetrical Variation"]
+[OpeningId "queens-gambit-declined"]
+[Orientation "black"]
+
+{ Rubinstein was one of the strongest players never to play for the world title, and this is his best-known win. The opening is almost a mirror image, but White loses time with his queen and bishop. Black uses the extra moves to aim both rooks and both bishops at White's position. Then he gives up his queen and a rook in one of the most admired combinations ever played. }
+1. d4 d5 2. Nf3 e6 3. e3 c5 4. c4 Nc6 5. Nc3 Nf6
+6. dxc5 Bxc5 7. a3 a6 8. b4 Bd6 9. Bb2 O-O { The two setups are very similar. In positions like this, each tempo counts. }
+10. Qd2 { Aims at d5, but the d-file will open and the queen will have to move again. }
+10... Qe7! { Black ignores the threat to the d5 pawn and connects his plans: a rook is coming to d8. }
+11. Bd3
+  ( 11. cxd5 exd5 12. Nxd5 { Winning the pawn costs White time. }
+    12... Nxd5 13. Qxd5 Rd8 { The rook hits the queen, and Black is far ahead in development while White's king is still in the center. } )
+11... dxc4 12. Bxc4 { The bishop has used two moves to get here. Black took only when it had already moved. }
+12... b5 13. Bd3 Rd8 14. Qe2 { The queen moves a second time, away from the rook's file. Black is now clearly ahead in the race. }
+14... Bb7 15. O-O
+15... Ne5! { Trades off the knight that guards White's kingside and opens the long diagonal for the bishop on b7. }
+16. Nxe5 Bxe5 { Threatens to win a pawn: the bishop takes on h2 with check, and then a queen check on d6 also attacks the bishop on d3. }
+17. f4 Bc7 18. e4 { White builds a big center, but the pawns leave open diagonals behind them. }
+18... Rac8 19. e5
+19... Bb6+ 20. Kh1 { Now all four of Black's long-range pieces look into White's position. }
+20... Ng4! { Offers the knight and prepares Qh4. If the white queen takes it, the rook takes the bishop on d3. }
+21. Be4 Qh4 { Threatens mate on h2. }
+22. g3
+  ( 22. h3 { The other way to stop the mate also fails to a rook sacrifice. }
+    22... Rxc3 23. Bxc3 Bxe4 24. Qxg4 Qxg4 25. hxg4
+    25... Rd3 { Threatens mate on h3 as well as the bishop on c3. The g2 pawn is pinned, so it cannot help. } )
+22... Rxc3!! { Black leaves his queen where it is and takes the knight that protected the bishop on e4. }
+23. gxh4
+  ( 23. Bxc3 { Taking the rook takes the defender of e4 out of the game. }
+    23... Bxe4+ 24. Qxe4 Qxh2# )
+23... Rd2!! { The second blow. White's queen has to guard both e4 and h2, and she cannot do both jobs. }
+24. Qxd2
+  ( 24. Qxg4 { The queen takes the knight that supports the mate on h2, but the long diagonal decides. }
+    24... Bxe4+ 25. Rf3 Rxf3 26. Qg2 Rf1+ 27. Rxf1 Bxg2# )
+24... Bxe4+ 25. Qg2
+25... Rh3! { Black does not even take the queen. She is pinned to her king, so she cannot stop mate on h2, and White resigned. The best he can do is delay it: 26. Rf3 Bxf3 27. Qxf3 Rxh2 is mate. } 0-1

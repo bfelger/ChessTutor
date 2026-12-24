@@ -1,0 +1,41 @@
+[Id "immortal-game"]
+[Title "The Immortal Game"]
+[White "Adolf Anderssen"]
+[Black "Lionel Kieseritzky"]
+[Event "Casual game"]
+[Site "London"]
+[Date "1851.??.??"]
+[Result "1-0"]
+[Annotator "Chess Tutor"]
+[ECO "C33"]
+[Opening "King's Gambit Accepted: Bishop's Gambit"]
+[OpeningId "kings-gambit"]
+[Orientation "white"]
+
+{ Anderssen and Kieseritzky played this casual game in London around the time of the great 1851 tournament. White gives up a bishop, both rooks and the queen, then mates with the three minor pieces he has left. Kieseritzky's own report stops at move 20, so the last moves may only have been announced, and some books give moves 18 to 20 in a different order. The play is far from perfect, but few games show better that active pieces can matter more than material. }
+1. e4 e5 2. f4 { The King's Gambit: a pawn for open lines and a bigger share of the center. }
+2... exf4 3. Bc4 { The Bishop's Gambit. White develops and allows the queen check. }
+3... Qh4+ 4. Kf1 { White can no longer castle, but Black's queen will soon be a target. }
+4... b5 { Black returns a pawn to pull the bishop away from f7. }
+5. Bxb5 Nf6 6. Nf3 { Develops and hits the queen: the first of several free moves White gains this way. }
+6... Qh6 7. d3 Nh5 { Guards f4 and eyes g3, but it moves the same knight again while the rest of the army sleeps. }
+8. Nh4 Qg5 9. Nf5 c6 10. g4 Nf6
+11. Rg1! { White lets the bishop go. While Black spends a move taking it, the kingside pawns will roll forward and chase the queen. }
+11... cxb5 12. h4 Qg6 13. h5 Qg5
+14. Qf3 { Now Bxf4 is a threat, and it would trap the queen in the middle of the board. }
+14... Ng8 { Makes room for the queen on f6. The price is that every black piece except the queen is back on its starting square. }
+15. Bxf4 Qf6 16. Nc3 Bc5
+17. Nd5 { Attacks the queen and eyes the fork on c7. White plays for the king instead of guarding the b2 pawn and the rooks. }
+17... Qxb2 { The queen grabs a pawn and attacks a rook, but leaves her own king. }
+18. Bd6! { The famous move. Both rooks are on offer, and the bishop heads for the dark squares around the king. Quieter moves, such as d4, were also very strong. }
+18... Bxg1
+  ( 18... Bxd6 { Taking the other bishop lets the knight in, and White mates by force. }
+    19. Nxd6+ Kd8 20. Nxf7+ Ke8 21. Nd6+ Kd8 22. Qf8# )
+19. e5! { The quiet point. The pawn cuts the black queen off from g7, so White threatens Nxg7+ followed by Bc7 mate. }
+19... Qxa1+ 20. Ke2 { Black has won both rooks, but the queen and bishop on White's back rank cannot help their king. }
+20... Na6 { Covers c7 and stops the first threat, but not the second. }
+  ( 20... Ba6 { A tougher try that frees c8 for the king. White wins the piece back and keeps up the attack. }
+    21. Nc7+ Kd8 22. Nxa6 )
+21. Nxg7+ Kd8
+22. Qf6+! { The queen goes too. Only the knight on g8 can answer the check, and whether it takes or blocks, White mates on e7. }
+22... Nxf6 23. Be7# { A bishop and two knights give mate, while Black still has a queen, both rooks, both bishops and both knights. } 1-0

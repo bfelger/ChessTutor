@@ -1,6 +1,11 @@
 {
   "version": 1,
   "games": [
-    { "file": "opera-game.pgn" }
+    { "file": "immortal-game.pgn" },
+    { "file": "evergreen-game.pgn" },
+    { "file": "opera-game.pgn" },
+    { "file": "steinitz-von-bardeleben.pgn" },
+    { "file": "rubinstein-immortal.pgn" },
+    { "file": "reti-tartakower.pgn" }
   ]
 }
