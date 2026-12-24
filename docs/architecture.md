@@ -80,6 +80,9 @@ There's one row per module. A task's *Context* list is mostly taken from this ta
 | Game builder | `src/core/game-builder.js` | `specs/game-builder.md` | T-024 | `tests/core/game-builder.test.js` |
 | Content loader | `src/core/content-loader.js` | `specs/game-repository.md#content-loader` | T-025 | `tests/core/content-loader.test.js` |
 | Game repository | `src/core/game-repository.js` | `specs/game-repository.md` | T-025 | `tests/core/game-repository.test.js` |
+| Guess session + data | `src/core/guess-session.js`, `src/core/guess-data.js` | `specs/guess.md` | T-034 | `tests/core/guess-session.test.js`, `tests/core/guess-data.test.js` |
+| Guess-data CLI | `scripts/guess-data.js`, `scripts/analysis/guess-moves.js` | `specs/guess.md#cli` | T-035 | `tests/scripts/guess-moves.test.js`, `tests/scripts/guess-data.test.js` |
+| Guess view | `src/ui/views/guess-view.js` | `specs/ui-views.md#guess` | T-036 | `tests/e2e/guess.spec.js` |
 | Validate games CLI | `scripts/validate-games.js` | `specs/game-builder.md#cli` | T-026 | `tests/core/validate-games.test.js` |
 | Engine analysis | `scripts/analyze.js`, `scripts/analysis/*.js` | `specs/analysis.md` | T-032 | `tests/scripts/*.test.js` |
 | Line player | `src/ui/views/line-player.js` | `specs/ui-views.md#line-player` | T-027 | `tests/e2e/learn.spec.js`, `games.spec.js` |

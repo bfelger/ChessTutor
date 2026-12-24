@@ -17,16 +17,16 @@ Tasks and specs refer to these by ID.
 | **US-6 Devices** | I want it to work well on my phone and my desktop. | Tap-tap and drag both work. Portrait phone layout with no horizontal scroll. Board fits the viewport. |
 | **US-7 Progress** | I want the app to remember what I know and focus on what I don't. | Accuracy is stored per move. Spaced repetition picks the moves that are due. Progress can be exported and imported as JSON. |
 | **US-8 Famous games** | I want to explore famous historical games with commentary, so I can see how great players used the ideas I'm learning. | A Games list shows each game's title, players, year and result. I can step through a game with notes and side variations. Games link to the matching opening and back. The notes are original or credited public-domain work. |
+| **US-9 Guess the move** | I want to play through a famous game and guess the great player's moves, so I practice finding them myself. | From move 6 on, I guess each move of the featured player. Moves that are just as good are accepted too. Where the player missed something significantly better, I'm asked "Can you beat the Grandmaster's move?" instead. Hints are available, and I get a summary at the end. |
 
 ## Non-goals
 
-- No engine analysis or evaluation in the app (authors may check content with one, ADR-0007)
+- No engine analysis or evaluation in the app (authors may check content with one, ADR-0007; "Guess the move" looks up answers prepared in advance, ADR-0009)
 - No online play, accounts or backend
 - No build tooling, framework or npm runtime dependencies
 - No full PGN game databases, search or bulk import. Famous games (US-8) are a small, hand-picked set, one per file
 
 ## Future ideas (not planned)
 
-Board arrows and highlights from `[%cal]`/`[%csl]` comments, sound,
-importing a repertoire from Lichess or Chess.com, and "guess the move"
-in famous games.
+Board arrows and highlights from `[%cal]`/`[%csl]` comments, sound, and
+importing a repertoire from Lichess or Chess.com.

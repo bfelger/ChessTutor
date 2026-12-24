@@ -36,7 +36,8 @@ games/
 | `ECO` | | `C41` | ECO code. |
 | `Opening` | | `Philidor Defense` | Opening name, shown as text. |
 | `OpeningId` | | `italian-game` | The `Id` of the closest opening in `openings/`. Links the game and the opening together. Leave it out if there's no good match. |
-| `Orientation` | | `black` | Side at the bottom of the board. Default `white`. Use the winner's or main character's side. |
+| `Orientation` | | `black` | Side at the bottom of the board. Default `white`. Use the winner's or main character's side. "Guess the move" asks for this side's moves. |
+| `GuessFrom` | | `8` | The move number where "Guess the move" starts asking (from T-034). A whole number from 1. Default 6. |
 
 Any other headers are kept but ignored.
 
@@ -111,3 +112,4 @@ This is also the content of `games/opera-game.pgn` (T-026).
 2. Add it to `games/manifest.json`.
 3. Run `npm run validate` and fix anything it reports.
 4. Get a human to review the notes (rule 4).
+5. Run `npm run guess-data <id>` (from T-035) and follow `specs/guess.md#content-rules-for-challenges`.

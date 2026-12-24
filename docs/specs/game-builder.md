@@ -44,6 +44,7 @@ Test cases:
  *   result:'1-0'|'0-1'|'1/2-1/2', annotator:string,
  *   eco:string|null, openingName:string|null, openingId:string|null,
  *   orientation:'white'|'black',
+ *   guessFrom:number,               // header GuessFrom, default 6 (T-034)
  *   description:string,             // root comments joined with '\n\n'
  *   headers:Record<string,string>, root:PositionNode}} Game */
 
@@ -55,7 +56,8 @@ Rules:
 1. Required headers are listed in `specs/game-format.md#headers`. Missing → `missing-header`.
    Blank or malformed → `bad-header`. Formats: `Id` and `OpeningId` match `ID_RE`; `Date`
    matches `/^(\d{4}|\?{4})\.(\d{2}|\?\?)\.(\d{2}|\?\?)$/`; `Result` is one of the three
-   results (not `*`); `Orientation`, if present, is `white` or `black`.
+   results (not `*`); `Orientation`, if present, is `white` or `black`;
+   `GuessFrom`, if present, is a whole number from 1.
 2. The movetext's result token must equal the `Result` header. Different or missing →
    `result-mismatch`. Skip this check if the `Result` header itself is missing or bad.
 3. A game with no moves → `no-moves`.
@@ -77,6 +79,7 @@ Test cases (fixtures in `tests/fixtures/games/`):
 - **TC-G9** A syntax error → `syntax` with line and col.
 - **TC-G10** `createLearnSession(game, {advanced:true})` steps to the end, and lists a variation in `branches`.
 - **TC-G11** The input object is unchanged after building.
+- **TC-G13** `GuessFrom "8"` → 8; left out → 6; `"0"` or `"x"` → `bad-header`.
 - **TC-G12** A blank `Title`, or a malformed `Id`, `OpeningId` or `Orientation` → `bad-header`.
 
 ---
@@ -100,4 +103,4 @@ Test cases (run the script with `spawnSync` on temp directories):
 - **TC-GV5** No manifest → a message on stderr, exit 1, no summary.
 
 ## Out of scope
-Fetching files (`specs/game-repository.md`), judging the quality of notes, "guess the move" play.
+Fetching files (`specs/game-repository.md`), judging the quality of notes, "guess the move" play (`specs/guess.md`).

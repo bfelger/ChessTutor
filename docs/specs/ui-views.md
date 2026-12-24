@@ -1,6 +1,6 @@
 # Spec: UI views
 
-**Files:** `src/ui/views/{home,learn,practice,identify,progress,games,game}-view.js`, `src/ui/views/line-player.js`, `styles/views.css`
+**Files:** `src/ui/views/{home,learn,practice,identify,progress,games,game,guess}-view.js`, `src/ui/views/line-player.js`, `styles/views.css`
 **Lifecycle and layout:** `specs/app-shell.md` · **Board:** `specs/board-view.md`
 Each section is one task. Views stay thin: all decisions come from core APIs.
 Each view root carries `data-view="<name>"` for tests.
@@ -151,6 +151,47 @@ export function createLinePlayer(container, {
   - **TC-GW7** On a 412×839 screen the comment is fully above the control bar without scrolling, and
     the game details come after the bar; at 1280px the details are between the title and the moves.
   - **TC-GW6** An unknown id shows "Game not found"; an axe scan of the list and a game reports no `serious` or `critical` violations.
+
+## Guess the move (T-036) {#guess}
+Route `#/guess/:id`. Linked as **[Guess the move]** from each Games card and from the Game view (under the controls).
+```
+Desktop: [ board ] [ Kasparov's Immortal                       ]
+                   [ Can you beat the Grandmaster's move?      ]  ← challenge; otherwise "Your move as Garry Kasparov"
+                   [ Kasparov played 28. Qc3. Find better.     ]  ← challenge only
+                   [ feedback                                  ]
+                   [ note on the last move                     ]
+                   [ 💡 Hint   ↺ Restart   ⇅ flip              ]
+Mobile: board, prompt, feedback, note, sticky control bar.
+```
+- Uses `createGuessSession(game, ctx.games.guessEntries(id))`, the board, the move entry and the
+  `opponentDelayMs` pause, all as in *Practice*. Orientation = `game.orientation`. The start shows the introduction.
+- While the status is `auto`, moves play by themselves. Moves before `guessFrom` use a 300 ms pause.
+- The surname is the last word of the hero's name. The heading says "Grandmaster" for every player.
+- The note is the played move's comment, shown only **after** the move, so it never gives a guess away.
+- The challenge prompt has its own style (`data-kind="challenge"`), not color alone.
+
+| Verdict | Board | Feedback (also announced) |
+|---|---|---|
+| matched | continues | "✓ That's what Kasparov played." |
+| good | continues with the played move | "✓ Just as good! Kasparov played **24. Rxd4**." |
+| beat | continues with the played move | "★ You beat the Grandmaster! **28. Ra7** is stronger than 28. Qc3." |
+| equal | snaps back | "That's no better than 28. Qc3. Look for something stronger." (the played move itself: "That's the move to beat. Look for something stronger.") |
+| wrong | snaps back, `flash(to,'wrong')` | "✗ Try again" (revealed: "✗ Try again. A strong move is **Ra7**", or in a normal guess "The move was …") |
+
+- **Complete:** a card with `Matched · Just as good · Needed help`, "You beat the Grandmaster n of m
+  times" when there were challenges, **[Play again]**, and a link to the game with its notes.
+- An unknown id shows "Game not found", like *Game*. Nothing is recorded in progress.
+- **E2E** (`tests/e2e/guess.spec.js`, games fixtures with their own `guess-moves.json`):
+  - **TC-GU1** The card and the Game view link here; opening moves play by themselves, then the prompt appears.
+  - **TC-GU2** Matched and good guesses show their feedback, and the game continues with the played move.
+  - **TC-GU3** A wrong guess snaps back; the third reveals the move.
+  - **TC-GU4** A challenge shows the heading and the move to beat; the played move gives "the move to beat"; a better one gives "You beat the Grandmaster!".
+  - **TC-GU5** The note appears only after the move is made.
+  - **TC-GU6** Finishing shows the summary; Play again restarts.
+  - **TC-GU7** A Black hero sits at the bottom, and White moves by itself.
+  - **TC-GU8** Without `guess-moves.json` the game still works with exact moves.
+  - **TC-GU9** On a 412×839 screen the prompt and feedback are above the control bar without scrolling; an axe scan of a guess and a challenge finds no `serious` or `critical` violations.
+  - **TC-GU10** Leaving the page while a move is about to play causes no error.
 
 ## Links between games and openings (T-029) {#game-links}
 - **Learn:** if `ctx.games.byOpening(opening.id)` isn't empty, show "Famous games" with a link

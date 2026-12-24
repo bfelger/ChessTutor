@@ -26,6 +26,7 @@ export function createRouter({ routes, onRoute, win = window }): {start(), navig
 | `#/progress` | `progress` | |
 | `#/games` (T-028) | `games` | |
 | `#/game/:id` (T-028) | `game` | `id` |
+| `#/guess/:id` (T-036) | `guess` | `id` |
 | anything else | `not-found` | `hash` |
 
 Router test cases (node, `parseHash` only): **TC-R1** each row above; **TC-R2** a

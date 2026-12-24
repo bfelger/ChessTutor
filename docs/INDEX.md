@@ -22,7 +22,7 @@ focused on one thing, so you shouldn't need to skim the rest.
 ## All documents
 
 ### Product and architecture
-- `vision.md`: goals, user stories (US-1…US-8), and non-goals
+- `vision.md`: goals, user stories (US-1…US-9), and non-goals
 - `architecture.md`: layers, directory layout, **module map** (module → spec → task → tests), data flow
 - `conventions.md`: code style, TDD loop, definition of done, how to write tasks
 - `glossary.md`: chess and project terms
@@ -43,6 +43,7 @@ focused on one thing, so you shouldn't need to skim the rest.
 | `specs/analysis.md` | Checking openings and games with a local Stockfish; `[%claim]` and `[%accept]` tags | tooling |
 | `specs/game-builder.md` | Shared position tree; parsed game → validated `Game`; validate CLI | core |
 | `specs/game-repository.md` | Shared content loader; loading the famous games | core |
+| `specs/guess.md` | "Guess the move": session, answer data and the script that makes it | core, tooling |
 | `specs/board-view.md` | Board rendering, move input, geometry helpers | ui |
 | `specs/app-shell.md` | index.html, router, settings, layout, view lifecycle | ui |
 | `specs/ui-views.md` | Home, Learn, Practice, Identify, Progress and Games screens | ui |
@@ -56,6 +57,7 @@ focused on one thing, so you shouldn't need to skim the rest.
 - `adr/0006-famous-games-as-pgn-files.md`
 - `adr/0007-stockfish-as-dev-tool.md`
 - `adr/0008-github-pages-hosting.md`
+- `adr/0009-precomputed-guess-answers.md`
 
 ### Tasks
 - `tasks/INDEX.md`: the backlog, with status, dependencies and suggested model tier

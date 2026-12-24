@@ -39,6 +39,7 @@ export function createGameRepository({ fetchText, baseUrl = 'games/' }): GameRep
 //   list(): GameSummary[]              manifest order; [] before loadAll
 //   get(id): Game | null
 //   byOpening(openingId): GameSummary[]  manifest order; [] if none
+//   guessEntries(id): GuessEntry[] | null   from guess-moves.json (specs/guess.md#data, T-034)
 ```
 
 Test cases:
@@ -47,6 +48,8 @@ Test cases:
 - **TC-GR3** `byOpening('italian-game')` returns only matching games; games without an `OpeningId` never match.
 - **TC-GR4** Before `loadAll`, and after a first `loadAll` that rejects, `list()` is `[]` and `get()` is null.
   (A rejected reload keeps the games already loaded, as in `opening-repository`.)
+- **TC-GR5** `loadAll` also reads `guess-moves.json`, in parallel. If it is missing or invalid, the games
+  still load, no LoadError is added, and `guessEntries` is null. An unknown id also gives null.
 
 ## Browser wiring
 See `specs/app-shell.md#startup`. A game loading problem never stops the app.

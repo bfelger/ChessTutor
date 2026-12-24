@@ -22,7 +22,7 @@
   background, so an edit shows up after at most one reload. If nothing is cached,
   go to the network. The refresh revalidates with the server (`cache: 'no-cache'`).
 - **First visit:** the page loads its openings and games before the worker takes over, so
-  `install` also caches both manifests and every file they list. The app then works
+  `install` also caches both manifests, every file they list, and `games/guess-moves.json` (T-036). The app then works
   offline after one visit. A failure here never stops the install.
 - Only same-origin `GET` requests are handled. Navigations fall back to cached
   `index.html` when offline.
