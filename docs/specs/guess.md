@@ -82,18 +82,25 @@ move, from the hero's side. Every score comes from the shared engine pool and ca
 1. Score every legal move at depth 12. Shortlist those less than 15 points worse than the played move.
 2. Score the shortlist and the played move at depth 20.
 3. If any move is at least 5 points better than the played one, score those moves and the
-   played one again at depth 26, and use those scores for them.
+   played one again at depth 26, and judge them by those scores. Scores are only ever compared at
+   the same depth: the other moves keep their depth-20 verdict.
 4. `better`: at least **8 points** better than the played move ("significantly better").
-   `good`: less than **3 points** worse, and not `better`. Both best first.
+   `good`: less than **3 points** worse, and not `better`. Both best first (faster mates first;
+   moves confirmed at depth 26 before the rest).
 - It rewrites only the named games, or all of them, and prints every challenge as
   `opera-game 6. Bc4 (+1.17): Qb3 (+1.87)`.
-- If the position before a move scores at least 8 points better than the position after it but no
+- Naming games is refused (exit 2) if the file was made with another engine version, because `engine`
+  describes the whole file.
+- One position may take up to 30 minutes at depth 26. A first run of ten games takes over an hour;
+  later runs use the cache.
+- If the position before a move scores at least 8 points better than the position after it (both at depth 20) but no
   `better` move is found, print a warning: the shortlist may have missed something.
 - `--check` writes nothing and exits 1 if the file would change. Exit codes are otherwise 0, or 2 if it couldn't run.
 - The same engine version gives the same file, whatever `--jobs` is.
 
 `validate-games.js` also reads the file: `stale-guess` is an error, `missing-guess` a warning
-(one line per game). A missing file is one warning.
+(one line per game). A missing file is one warning. An unreadable file, or data for a game that isn't
+in the manifest, is also `stale-guess`.
 
 ## Content rules for challenges
 1. The note on the played move says what was better **and why**, with a short variation.
@@ -122,10 +129,10 @@ Script (scores given directly, or the fake engine; no test needs Stockfish):
 - **TC-GM1** `classify` at and just under 3 and 8 points, for White and for Black.
 - **TC-GM2** A move that mates counts as 100, and one that stalemates as 50.
 - **TC-GM3** `shortlist` at and just under 15 points.
-- **TC-GM4** A move that is 8 points better at depth 20 but not at depth 26 isn't a challenge.
-- **TC-GM5** The CLI writes the documented format; naming one game leaves the others unchanged.
+- **TC-GM4** A move that is 8 points better at depth 20 but not at depth 26 isn't a challenge, and depth-20 scores are never compared with depth-26 ones.
+- **TC-GM5** The CLI writes the documented format; naming one game leaves the others unchanged, and is refused if the engine version differs.
 - **TC-GM6** `--check` exits 0 on fresh data and 1 on changed data, and writes nothing.
-- **TC-GM7** Validate: stale data is an error; missing data or a missing file is only a warning.
+- **TC-GM7** Validate: stale data, or data for an unknown game, is an error; missing data or a missing file is only a warning.
 
 ## Out of scope
 Guessing the other side's moves, saving scores between visits, showing evaluations, choosing a difficulty.

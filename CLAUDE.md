@@ -36,6 +36,7 @@ identify them, learn them, and practice the right moves, on desktop and mobile.
 | `npm run test:e2e` | Playwright browser tests (desktop + mobile) |
 | `npm run validate` | Checks every opening in `openings/` and every game in `games/` is parseable and legal |
 | `npm run analyze` | Lists doubtful moves, marks and claims in our content, using a local Stockfish (`STOCKFISH_PATH`) |
+| `npm run guess-data` | Rewrites the answers for "Guess the move" (`games/guess-moves.json`) with the same Stockfish. Run it after adding a game or changing its moves |
 | `npm run serve` | Static server at http://localhost:8080 (ES modules don't work over `file://`) |
 
 Requires Node ≥ 20.

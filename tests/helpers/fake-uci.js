@@ -2,6 +2,7 @@
 // A tiny UCI engine with scripted answers. Configure it with JSON in FAKE_UCI:
 //   name       engine name (default "Fakefish 1")
 //   scores     { fen: 'cp 30' | 'mate -2' | [full info lines] }, from the side to move
+//              A key '<depth>|<fen>' applies at that depth only, and wins over a plain one.
 //   fallback   score for every other position (default 'cp 0')
 //   mode       'exit-on-uci' | 'exit-on-go' | 'hang-on-uci' | 'hang-on-go' (hanging also ignores "quit")
 //   delayMs    wait before each bestmove
@@ -52,7 +53,7 @@ if (isEngine) {
     } else if (command === 'go') {
       if (mode === 'exit-on-go') process.exit(3);
       if (mode === 'hang-on-go') return;
-      const answer = scores[fen] ?? fallback;
+      const answer = scores[`${line.split(' ')[2]}|${fen}`] ?? scores[fen] ?? fallback;
       setTimeout(() => {
         for (const info of Array.isArray(answer) ? answer : [`info depth 1 score ${answer} nodes 1 pv a1a2`]) say(info);
         say('bestmove a1a2');

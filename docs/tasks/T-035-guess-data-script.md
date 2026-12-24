@@ -25,10 +25,10 @@ guess, and `npm run validate` notices when they no longer match a game.
 TC-GM1…TC-GM7.
 
 ## Acceptance criteria
-- [ ] All tests pass without Stockfish installed
-- [ ] With Stockfish, all ten games finish, a second run gives an identical file, and no engine is left running
-- [ ] The report gives the run time and the list of challenges found. Don't commit the data file (T-037)
-- [ ] Definition of done in `docs/conventions.md#definition-of-done`
+- [x] All tests pass without Stockfish installed
+- [x] With Stockfish, all ten games finish, a second run gives an identical file, and no engine is left running
+- [x] The report gives the run time and the list of challenges found. Don't commit the data file (T-037)
+- [x] Definition of done in `docs/conventions.md#definition-of-done`
 
 ## Notes / gotchas
 - The first pass is about 9,000 positions at depth 12, so write the cache as `evaluate.js` does.
