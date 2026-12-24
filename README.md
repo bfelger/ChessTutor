@@ -1,5 +1,7 @@
 # Chess Tutor
 
+**Try it: <https://bfelger.github.io/ChessTutor/>**. On a phone, add it to your home screen to use it offline.
+
 An app for teaching yourself chess openings interactively:
 
 - **Identify**: the app plays an opening against you and you name it. There's also a

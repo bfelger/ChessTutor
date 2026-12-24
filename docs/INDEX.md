@@ -55,6 +55,7 @@ focused on one thing, so you shouldn't need to skim the rest.
 - `adr/0005-local-storage-persistence.md`
 - `adr/0006-famous-games-as-pgn-files.md`
 - `adr/0007-stockfish-as-dev-tool.md`
+- `adr/0008-github-pages-hosting.md`
 
 ### Tasks
 - `tasks/INDEX.md`: the backlog, with status, dependencies and suggested model tier

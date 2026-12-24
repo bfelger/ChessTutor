@@ -49,6 +49,7 @@ tests/
   e2e/*.spec.js            Playwright (desktop + mobile projects)
   e2e/harness/*.html       pages that mount a single component for testing
 docs/                      you are here
+.github/workflows/         pages.yml: tests and publishes the app (ADR-0008)
 ```
 
 ## Module map

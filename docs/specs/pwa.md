@@ -14,7 +14,8 @@
 ## Service worker (`sw.js`, served from the site root so its scope covers the app) {#service-worker}
 - **App files** (`index.html`, `styles/*`, `src/**`, `vendor/chess.js`, `assets/**`,
   manifest, icons): **cache-first** in a versioned cache named `chess-tutor-app-vN`.
-  They are precached on `install`, bypassing the browser's HTTP cache. Bump `VERSION` in `sw.js` to ship app changes;
+  They are precached on `install`, bypassing the browser's HTTP cache. The published `sw.js` gets the commit as its
+  `VERSION` (ADR-0008); bump it by hand only if you host the app another way.
   `activate` deletes every `chess-tutor-*` cache that is not current.
 - **Openings** (`openings/*`, i.e. `.pgn` and `manifest.json`): **stale-while-revalidate**
   in `chess-tutor-openings`. Serve the cached copy immediately and refresh it in the
