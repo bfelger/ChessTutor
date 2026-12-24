@@ -34,8 +34,8 @@ Model tier: **small** = Haiku-class, **mid** = Sonnet-class, **large** = Opus-cl
 | [T-024](T-024-game-builder.md) | Shared position tree and game builder | 5 Famous games | T-005 | mid | done |
 | [T-025](T-025-game-repository.md) | Shared content loader and game repository | 5 Famous games | T-006, T-024 | small | done |
 | [T-026](T-026-validate-games.md) | Validate games CLI and the Opera Game | 5 Famous games | T-024 | small + human review | done |
-| [T-027](T-027-line-player.md) | Extract the line player from the Learn view | 5 Famous games | T-016, T-021 | mid | ready |
-| [T-028](T-028-games-views.md) | Games list and game view | 5 Famous games | T-025, T-026, T-027 | mid | todo |
+| [T-027](T-027-line-player.md) | Extract the line player from the Learn view | 5 Famous games | T-016, T-021 | mid | done |
+| [T-028](T-028-games-views.md) | Games list and game view | 5 Famous games | T-025, T-026, T-027 | mid | ready |
 | [T-029](T-029-game-opening-links.md) | Link games and openings | 5 Famous games | T-028 | small | todo |
 | [T-030](T-030-early-games.md) | Famous games, part 1 (1851–1910) | 5 Content | T-026 | large + human review | ready |
 | [T-031](T-031-modern-games.md) | Famous games, part 2 (1918–1999) | 5 Content | T-030 | large + human review | todo |

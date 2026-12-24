@@ -136,7 +136,9 @@ export function createLinePlayer(container, {
 - At the start position the comment area shows the introduction (the root comments).
 - **`mainLineReturn`:** while the current node is off the main line (its id has a segment
   other than `0`), show a **[Back to game]** button that goes to the last main-line move
-  before the variation. Hidden on the main line.
+  before the variation (or the start position, if the variation replaces the first move).
+  Hidden on the main line. It sits between the branches and the controls, with
+  `data-action="back-to-game"`.
 - An unknown id shows a friendly "Game not found" with a link to `#/games`.
 - Nothing is recorded in progress.
 - **E2E:**
