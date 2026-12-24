@@ -29,7 +29,7 @@ Model tier: **small** = Haiku-class, **mid** = Sonnet-class, **large** = Opus-cl
 | [T-019](T-019-progress-view.md) | Progress view (stats, export/import) | 2 UI | T-011, T-015 | small | done |
 | [T-020](T-020-e2e-journeys.md) | End-to-end user journeys (desktop and mobile) | 3 Polish | T-016…T-019 | mid | done |
 | [T-021](T-021-accessibility.md) | Accessibility: keyboard and SAN entry, ARIA | 3 Polish | T-014 | mid | done |
-| [T-022](T-022-pwa-offline.md) | PWA / offline (optional) | 3 Polish | T-015 | small | ready |
+| [T-022](T-022-pwa-offline.md) | PWA / offline (optional) | 3 Polish | T-015 | small | done |
 | [T-023](T-023-shared-position-names.md) | Shared positions: quiz distractors + validate warning | 4 Content tooling | T-005, T-007, T-010 | mid | done |
 | [T-024](T-024-game-builder.md) | Shared position tree and game builder | 5 Famous games | T-005 | mid | done |
 | [T-025](T-025-game-repository.md) | Shared content loader and game repository | 5 Famous games | T-006, T-024 | small | done |

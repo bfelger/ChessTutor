@@ -27,6 +27,6 @@ Tasks and specs refer to these by ID.
 
 ## Future ideas (not planned)
 
-Board arrows and highlights from `[%cal]`/`[%csl]` comments, an offline PWA (T-022 is
-optional), sound, importing a repertoire from Lichess or Chess.com, and "guess the move"
+Board arrows and highlights from `[%cal]`/`[%csl]` comments, sound,
+importing a repertoire from Lichess or Chess.com, and "guess the move"
 in famous games.

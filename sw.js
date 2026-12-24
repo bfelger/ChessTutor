@@ -1,5 +1,5 @@
 // Spec: docs/specs/pwa.md
-const VERSION = 'v5';
+const VERSION = 'v6';
 const APP_CACHE = `chess-tutor-app-${VERSION}`;
 const OPENINGS_CACHE = 'chess-tutor-openings';
 
@@ -52,8 +52,36 @@ const APP_FILES = [
   'assets/icons/apple-touch-icon.png',
 ];
 
+// Skip the browser's HTTP cache, so a new version never stores old copies of its files.
+async function precacheApp() {
+  const cache = await caches.open(APP_CACHE);
+  await cache.addAll(APP_FILES.map((file) => new Request(file, { cache: 'reload' })));
+}
+
+// The first visit loads the openings and games before this worker takes over, so fetch them
+// here too. A failure must not stop the install: they are cached on a later visit instead.
+async function precacheContent(folder, key) {
+  try {
+    const cache = await caches.open(OPENINGS_CACHE);
+    const manifestUrl = `${folder}/manifest.json`;
+    const res = await fetch(manifestUrl, { cache: 'no-cache' });
+    if (!res.ok) return;
+    const entries = (await res.clone().json())[key];
+    await cache.put(manifestUrl, res);
+    await Promise.allSettled(
+      entries.map(({ file }) => cache.add(new Request(`${folder}/${file}`, { cache: 'no-cache' }))),
+    );
+  } catch {
+    // Offline or a bad manifest.
+  }
+}
+
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(APP_CACHE).then((c) => c.addAll(APP_FILES)).then(() => self.skipWaiting()));
+  event.waitUntil(
+    Promise.all([precacheApp(), precacheContent('openings', 'openings'), precacheContent('games', 'games')]).then(() =>
+      self.skipWaiting(),
+    ),
+  );
 });
 
 self.addEventListener('activate', (event) => {
@@ -67,15 +95,17 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-async function staleWhileRevalidate(request) {
+async function staleWhileRevalidate(event) {
+  const { request } = event;
   const cache = await caches.open(OPENINGS_CACHE);
   const cached = await cache.match(request);
-  const refresh = fetch(request)
-    .then((res) => {
-      if (res.ok) cache.put(request, res.clone());
+  const refresh = fetch(request, { cache: 'no-cache' })
+    .then(async (res) => {
+      if (res.ok) await cache.put(request, res.clone());
       return res;
     })
     .catch(() => null);
+  event.waitUntil(refresh); // keep the worker alive until the new copy is stored
   if (cached) return cached;
   return (await refresh) || Response.error();
 }
@@ -95,7 +125,7 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
 
   if (url.pathname.includes('/openings/') || url.pathname.includes('/games/')) {
-    event.respondWith(staleWhileRevalidate(request));
+    event.respondWith(staleWhileRevalidate(event));
   } else if (request.mode === 'navigate') {
     event.respondWith(
       cacheFirst(new Request(new URL('index.html', self.location.href))).catch(() => cacheFirst(request)),
