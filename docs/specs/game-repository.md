@@ -45,7 +45,8 @@ Test cases:
 - **TC-GR1** Two valid files → 2 games in manifest order; `list()` has the summary fields and no `root`.
 - **TC-GR2** `get` returns the game, or null for an unknown id.
 - **TC-GR3** `byOpening('italian-game')` returns only matching games; games without an `OpeningId` never match.
-- **TC-GR4** Before `loadAll`, and after it rejects, `list()` is `[]` and `get()` is null.
+- **TC-GR4** Before `loadAll`, and after a first `loadAll` that rejects, `list()` is `[]` and `get()` is null.
+  (A rejected reload keeps the games already loaded, as in `opening-repository`.)
 
 ## Browser wiring
 See `specs/app-shell.md#startup`. A game loading problem never stops the app.

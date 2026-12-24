@@ -32,7 +32,7 @@ Model tier: **small** = Haiku-class, **mid** = Sonnet-class, **large** = Opus-cl
 | [T-022](T-022-pwa-offline.md) | PWA / offline (optional) | 3 Polish | T-015 | small | ready |
 | [T-023](T-023-shared-position-names.md) | Shared positions: quiz distractors + validate warning | 4 Content tooling | T-005, T-007, T-010 | mid | done |
 | [T-024](T-024-game-builder.md) | Shared position tree and game builder | 5 Famous games | T-005 | mid | done |
-| [T-025](T-025-game-repository.md) | Shared content loader and game repository | 5 Famous games | T-006, T-024 | small | ready |
+| [T-025](T-025-game-repository.md) | Shared content loader and game repository | 5 Famous games | T-006, T-024 | small | done |
 | [T-026](T-026-validate-games.md) | Validate games CLI and the Opera Game | 5 Famous games | T-024 | small + human review | done |
 | [T-027](T-027-line-player.md) | Extract the line player from the Learn view | 5 Famous games | T-016, T-021 | mid | ready |
 | [T-028](T-028-games-views.md) | Games list and game view | 5 Famous games | T-025, T-026, T-027 | mid | todo |
