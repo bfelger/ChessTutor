@@ -34,7 +34,7 @@ identify them, learn them, and practice the right moves, on desktop and mobile.
 |---|---|
 | `npm test` | Unit tests for core and UI helpers (`node --test`) |
 | `npm run test:e2e` | Playwright browser tests (desktop + mobile) |
-| `npm run validate` | Checks every opening in `openings/` is parseable and legal |
+| `npm run validate` | Checks every opening in `openings/` and every game in `games/` is parseable and legal |
 | `npm run serve` | Static server at http://localhost:8080 (ES modules don't work over `file://`) |
 
 Requires Node ≥ 20.
