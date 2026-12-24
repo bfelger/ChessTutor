@@ -1,5 +1,5 @@
 // Spec: docs/specs/pwa.md
-const VERSION = 'v1';
+const VERSION = 'v2';
 const APP_CACHE = `chess-tutor-app-${VERSION}`;
 const OPENINGS_CACHE = 'chess-tutor-openings';
 
@@ -13,12 +13,16 @@ const APP_FILES = [
   'vendor/chess.js',
   'src/app.js',
   'src/core/chess-adapter.js',
+  'src/core/content-loader.js',
+  'src/core/game-builder.js',
+  'src/core/game-repository.js',
   'src/core/identifier.js',
   'src/core/learn-session.js',
   'src/core/opening-builder.js',
   'src/core/opening-repository.js',
   'src/core/pgn-parser.js',
   'src/core/pgn-tokenizer.js',
+  'src/core/position-tree.js',
   'src/core/practice-session.js',
   'src/core/progress.js',
   'src/core/quiz.js',
@@ -33,9 +37,12 @@ const APP_FILES = [
   'src/ui/board/geometry.js',
   'src/ui/board/legal-dests.js',
   'src/ui/board/move-entry.js',
+  'src/ui/views/game-view.js',
+  'src/ui/views/games-view.js',
   'src/ui/views/home-view.js',
   'src/ui/views/identify-view.js',
   'src/ui/views/learn-view.js',
+  'src/ui/views/line-player.js',
   'src/ui/views/practice-view.js',
   'src/ui/views/progress-view.js',
   ...['b', 'w'].flatMap((c) => ['B', 'K', 'N', 'P', 'Q', 'R'].map((p) => `assets/pieces/${c}${p}.svg`)),
@@ -87,7 +94,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  if (url.pathname.includes('/openings/')) {
+  if (url.pathname.includes('/openings/') || url.pathname.includes('/games/')) {
     event.respondWith(staleWhileRevalidate(request));
   } else if (request.mode === 'navigate') {
     event.respondWith(

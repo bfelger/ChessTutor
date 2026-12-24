@@ -15,7 +15,7 @@ export function parseHash(hash) {
   const notFound = { name: 'not-found', params: { hash: raw } };
   if (parts.length === 0) return { name: 'home', params: {} };
   const [head, ...rest] = parts;
-  if ((head === 'learn' || head === 'practice') && rest.length === 1) {
+  if ((head === 'learn' || head === 'practice' || head === 'game') && rest.length === 1) {
     const id = decode(rest[0]);
     if (id === null || id === '') return notFound;
     return { name: head, params: { id } };
@@ -24,6 +24,7 @@ export function parseHash(hash) {
   if (head === 'identify' && rest.length === 1 && rest[0] === 'explore') {
     return { name: 'identify', params: { tab: 'explore' } };
   }
+  if (head === 'games' && rest.length === 0) return { name: 'games', params: {} };
   if (head === 'progress' && rest.length === 0) return { name: 'progress', params: {} };
   return notFound;
 }

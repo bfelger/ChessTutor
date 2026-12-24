@@ -77,6 +77,23 @@
 .branch { min-height: 44px; padding: 0 var(--space-3); }
 .controls-bar button:disabled { opacity: 0.4; }
 
+/* Games list and game view */
+.game-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: var(--space-3) var(--space-4);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.game-card h3 { margin: 0; }
+.game-card h3 a { display: inline-flex; align-items: center; min-height: 44px; }
+.game-card p { margin: 0; }
+.game-meta { color: var(--muted); }
+.game-info { margin: var(--space-1) 0; overflow-wrap: anywhere; }
+.game-info p { margin: 0; color: var(--muted); }
+[data-action="back-to-game"] { min-height: 44px; padding: 0 var(--space-3); margin-bottom: var(--space-2); }
+
 /* Practice view */
 .practice-status { margin: var(--space-1) 0; color: var(--muted); }
 .feedback { min-height: 1.5em; font-weight: 600; overflow-wrap: anywhere; }

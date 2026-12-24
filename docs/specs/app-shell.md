@@ -69,6 +69,8 @@ router starts. It never stops startup and shows no toast. If it rejects, `gameEr
   targets of at least 44px.
 - **Desktop (≥ 768px):** a grid `[board minmax(320px, min(80vh, 640px))] [panel 1fr, max 420px]`.
 - The page must not scroll horizontally at 320px width or wider.
+- Only `html` may set `overflow-x: hidden`. On `body` it creates a second scroll container,
+  which stops the sticky control bar from sticking.
 
 ## E2E (`tests/e2e/shell.spec.js`)
 - **TC-E1** Loading `/` shows the Home list from the fixture manifest.
@@ -76,6 +78,8 @@ router starts. It never stops startup and shows no toast. If it rejects, `gameEr
   `data-view="…"` attribute on the view root).
 - **TC-E3** The Advanced toggle persists across reloads.
 - **TC-E4** No horizontal overflow at 320, 375, 768 and 1280 px widths.
+- **TC-E5** On a 412×700 screen, Learn and Game are taller than the screen, and the control bar
+  sits at the bottom edge without scrolling (in `tests/e2e/games.spec.js`).
 
 E2E tests serve `tests/e2e/fixture-site/` or override `openings/` through Playwright
 route interception, so the tests don't depend on real content.

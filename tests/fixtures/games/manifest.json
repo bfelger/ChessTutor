@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "games": [
+    { "file": "short-mate.pgn" },
+    { "file": "italian-draw.pgn" },
+    { "file": "minimal.pgn" }
+  ]
+}

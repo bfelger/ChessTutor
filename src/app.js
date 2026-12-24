@@ -1,6 +1,7 @@
 // Spec: docs/specs/app-shell.md
 import { createSafeStorage } from './core/storage.js';
 import { createRepository } from './core/opening-repository.js';
+import { createGameRepository } from './core/game-repository.js';
 import { buildPositionIndex } from './core/identifier.js';
 import { createProgressStore } from './core/progress.js';
 import { createRouter } from './ui/router.js';
@@ -11,6 +12,8 @@ import * as learnView from './ui/views/learn-view.js';
 import * as practiceView from './ui/views/practice-view.js';
 import * as identifyView from './ui/views/identify-view.js';
 import * as progressView from './ui/views/progress-view.js';
+import * as gamesView from './ui/views/games-view.js';
+import * as gameView from './ui/views/game-view.js';
 
 document.title = 'Chess Tutor';
 
@@ -49,6 +52,16 @@ async function start() {
   const storage = createSafeStorage(tryLocalStorage());
   if (storage.degraded) toast("Progress won't be saved (storage unavailable)");
 
+  // Games load in parallel with the openings and never stop startup.
+  const games = createGameRepository({ fetchText });
+  const gamesLoaded = games.loadAll().then(
+    ({ errors }) => errors,
+    (err) => {
+      const message = err instanceof Error ? err.message : String(err);
+      return [{ file: 'manifest.json', errors: [{ code: 'manifest', message }] }];
+    },
+  );
+
   const repo = createRepository({ fetchText });
   let loadErrors = [];
   try {
@@ -75,10 +88,14 @@ async function start() {
     practice: practiceView,
     identify: identifyView,
     progress: progressView,
+    games: gamesView,
+    game: gameView,
   };
 
+  const gameErrors = await gamesLoaded;
+
   let unmount = null;
-  const ctx = { repo, index, progress, settings, router: null, toast, loadErrors };
+  const ctx = { repo, index, progress, settings, router: null, toast, loadErrors, games, gameErrors };
 
   const router = createRouter({
     routes,

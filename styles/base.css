@@ -32,7 +32,9 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html, body { margin: 0; overflow-x: hidden; }
+html, body { margin: 0; }
+/* Not on body: that would stop the sticky control bar from sticking. */
+html { overflow-x: hidden; }
 
 body {
   background: var(--bg);
