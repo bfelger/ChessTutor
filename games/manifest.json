@@ -6,6 +6,10 @@
     { "file": "opera-game.pgn" },
     { "file": "steinitz-von-bardeleben.pgn" },
     { "file": "rubinstein-immortal.pgn" },
-    { "file": "reti-tartakower.pgn" }
+    { "file": "reti-tartakower.pgn" },
+    { "file": "capablanca-marshall.pgn" },
+    { "file": "game-of-the-century.pgn" },
+    { "file": "fischer-spassky-game-6.pgn" },
+    { "file": "kasparovs-immortal.pgn" }
   ]
 }

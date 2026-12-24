@@ -1,0 +1,42 @@
+[Id "kasparovs-immortal"]
+[Title "Kasparov's Immortal"]
+[White "Garry Kasparov"]
+[Black "Veselin Topalov"]
+[Event "Hoogovens Tournament"]
+[Site "Wijk aan Zee"]
+[Date "1999.01.20"]
+[Result "1-0"]
+[Annotator "Chess Tutor"]
+[ECO "B07"]
+[Opening "Pirc Defense"]
+[Orientation "white"]
+
+{ Many players call this the finest attacking game of modern times. Garry Kasparov offers a rook on move 24, and Veselin Topalov, a future world champion himself, accepts it. The black king is then driven across the whole board, from a7 to d1. Follow the king, and notice how often White makes a quiet move instead of a check. }
+1. e4 d6 2. d4 Nf6 3. Nc3 g6
+4. Be3 Bg7 5. Qd2 c6 6. f3 b5 7. Nge2 Nbd7
+8. Bh6 Bxh6 9. Qxh6 Bb7 10. a3 e5 11. O-O-O Qe7 12. Kb1 a6 13. Nc1 O-O-O 14. Nb3 exd4 15. Rxd4 c5 16. Rd1 Nb6 17. g3 Kb8
+18. Na5 { The knight annoys the bishop on b7 and takes squares near the black king. It will matter for the next eight moves. }
+18... Ba8 19. Bh3 d5 20. Qf4+ Ka7 21. Rhe1 d4 22. Nd5! { White answers the pawn push by jumping forward. The trades that follow open the e-file for the rook. }
+22... Nbxd5 23. exd5 Qd6
+24. Rxd4!! { A rook for a pawn. White wants the queen on d4, where it checks the king. }
+24... cxd4? { Taking the rook loses. }
+  ( 24... Kb6! { The way to stay in the game: the king attacks the knight. }
+    25. b4 Qxf4 26. Rxf4 Nxd5 27. Rxf7 { The queens are off, and the position is about level. } )
+25. Re7+!! { The second rook is offered to pull the queen away from the defense of d4. }
+25... Kb6
+  ( 25... Qxe7 { Accepting leads to mate. }
+    26. Qxd4+ Kb8 27. Qb6+ Bb7 28. Nc6+ Ka8 29. Qa7# )
+26. Qxd4+ Kxa5 27. b4+ Ka4
+28. Qc3 { Threatens mate on b3. It is good enough, but there was something even stronger. }
+  ( 28. Ra7! { Attacks a6 at once. }
+    28... Bb7 29. Rxb7 Qxd5 30. Rb6 { White is winning. The black king has no shelter, and the rook joins the attack on a6. } )
+28... Qxd5 29. Ra7 Bb7 30. Rxb7 Qc4 { The best defense. After 30...Qxb7, White mates with 31. Qb3. }
+31. Qxf6 Kxa3? { Black should have started with 31...Rd1+, which makes White work much harder for the win. }
+32. Qxa6+ Kxb4 33. c3+! Kxc3 34. Qa1+ Kd2 35. Qb2+ Kd1
+36. Bf1! { A quiet move in the middle of the hunt. The bishop attacks the queen, the only piece stopping Qe2 mate. }
+36... Rd2
+  ( 36... Qxf1 { Taking the bishop runs into a forced mate. }
+    37. Qc2+ Ke1 38. Re7+ Qe2 39. Qxe2# )
+37. Rd7! { A second attack on the rook on d2. If White takes the queen at once with 37. Bxc4, then 37...Rxb2+ wins the queen back and the advantage is gone. }
+37... Rxd7 38. Bxc4 bxc4 39. Qxh8 { The hunt is over, and White has won a queen for a rook and a pawn. The rest is technique. }
+39... Rd3 40. Qa8 c3 41. Qa4+ Ke1 42. f4 f5 43. Kc1 Rd2 44. Qa7 { Black's pawn cannot get past the king on c1, and the queen will pick off the others. Topalov resigned. } 1-0

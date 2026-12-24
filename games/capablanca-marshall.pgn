@@ -1,0 +1,39 @@
+[Id "capablanca-marshall"]
+[Title "Capablanca Meets the Marshall Attack"]
+[White "José Raúl Capablanca"]
+[Black "Frank Marshall"]
+[Event "New York Masters"]
+[Site "New York"]
+[Date "1918.10.23"]
+[Result "1-0"]
+[Annotator "Chess Tutor"]
+[ECO "C89"]
+[Opening "Ruy Lopez: Marshall Attack"]
+[OpeningId "ruy-lopez"]
+[Orientation "white"]
+
+{ Frank Marshall gives up a pawn in the opening and throws everything at the white king. José Raúl Capablanca, seeing these problems for the first time at the board, takes the pawn and defends. The story goes that Marshall had saved the idea for years to use against him, but earlier games with it are known. Marshall lost this one, yet the opening still carries his name. }
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 6. Re1 b5 7. Bb3 O-O 8. c3 d5 { The Marshall Attack. Black offers the e5 pawn to open lines while White's queenside is still asleep. }
+9. exd5 Nxd5 10. Nxe5 Nxe5 11. Rxe5 Nf6
+12. Re1 Bd6 13. h3 Ng4
+14. Qf3! { White leaves the knight alone. The queen guards f2 and looks at both f7 and the rook on a8. }
+14... Qh4 15. d4! { Opens a path for the bishop on c1. Development matters more than the knight. }
+  ( 15. hxg4? { Greedy. }
+    15... Bh2+ 16. Kf1 Bxg4 { The white queen is attacked, and it has no good square. }
+    17. Qe4 Bf4 { Now ...Qh1 mate is threatened, and White must lose a lot of material to stop it. } )
+15... Nxf2? { Spectacular, but White has an answer. }
+  ( 15... h5 { This supports the knight and keeps the pressure on. }
+    16. Be3 { White is a pawn up, but Black still has active pieces to show for it. } )
+16. Re2! { The calm reply. The rook leaves the queen's line to e1 and attacks the knight a second time. }
+  ( 16. Qxf2 Bh2+! { The check comes first, because 16...Bg3 at once allows 17. Qxf7+ Rxf7 18. Re8 mate. }
+    17. Kf1 Bg3 { The bishop hits the queen and the rook behind it. White has to give back what he won. } )
+16... Bg4 17. hxg4 Bh2+ 18. Kf1 Bg3 19. Rxf2 Qh1+ 20. Ke2 Bxf2
+21. Bd2! { Develops and moves the bishop out of the queen's reach. After 21. Kxf2 Qxc1, Black would win it. White has two minor pieces for a rook, and the king has a way out through d3. }
+21... Bh4 22. Qh3 Rae8+ 23. Kd3 Qf1+ 24. Kc2 { The king has walked out of the attack and is safe behind its own pawns. Now White's extra material starts to count. }
+24... Bf2 25. Qf3 Qg1
+26. Bd5 c5 27. dxc5 Bxc5
+28. b4! { White opens a second front on the queenside, where his pieces outnumber Black's. }
+28... Bd6 29. a4 a5 30. axb5 axb4 31. Ra6 bxc3 32. Nxc3 Bb4
+33. b6 { A passed pawn with no black pawn to stop it. Black's pieces must now watch it as well as the king. }
+33... Bxc3 34. Bxc3 h6 35. b7 Re3
+36. Bxf7+! { White forces mate. The finish would be 36...Rxf7 37. b8=Q+ Kh7 38. Rxh6+ Kxh6 39. Qh8+ Kg6 40. Qh5 mate. Black can last a little longer with 37...Re8, but he cannot escape. } 1-0
