@@ -25,6 +25,9 @@ function openingLink(ctx, game) {
   );
 }
 
+const guessLink = (game) =>
+  h('p', { class: 'game-guess' }, h('a', { href: `#/guess/${encodeURIComponent(game.id)}` }, 'Guess the move'));
+
 export function mount(container, ctx, params) {
   const id = params?.id;
   const game = id != null ? ctx.games.get(id) : null;
@@ -51,7 +54,7 @@ export function mount(container, ctx, params) {
     title: () => game.title,
     isAdvanced: () => true,
     beforeMoves: info(game),
-    afterControls: openingLink(ctx, game),
+    afterControls: h('div', { class: 'game-more' }, guessLink(game), openingLink(ctx, game)),
     mainLineReturn: true,
   });
 

@@ -3,6 +3,8 @@
   "games": [
     { "file": "short-mate.pgn" },
     { "file": "italian-draw.pgn" },
-    { "file": "minimal.pgn" }
+    { "file": "minimal.pgn" },
+    { "file": "guess-white.pgn" },
+    { "file": "guess-black.pgn" }
   ]
 }

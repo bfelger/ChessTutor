@@ -159,16 +159,20 @@ Desktop: [ board ] [ Kasparov's Immortal                       ]
                    [ Can you beat the Grandmaster's move?      ]  ← challenge; otherwise "Your move as Garry Kasparov"
                    [ Kasparov played 28. Qc3. Find better.     ]  ← challenge only
                    [ feedback                                  ]
-                   [ note on the last move                     ]
+                   [ notes since your last guess               ]
                    [ 💡 Hint   ↺ Restart   ⇅ flip              ]
-Mobile: board, prompt, feedback, note, sticky control bar.
+Mobile: board, prompt, feedback, notes, sticky control bar, then the title.
 ```
 - Uses `createGuessSession(game, ctx.games.guessEntries(id))`, the board, the move entry and the
-  `opponentDelayMs` pause, all as in *Practice*. Orientation = `game.orientation`. The start shows the introduction.
+  `opponentDelayMs` pause, all as in *Practice*. Orientation = `game.orientation`.
 - While the status is `auto`, moves play by themselves. Moves before `guessFrom` use a 300 ms pause.
 - The surname is the last word of the hero's name. The heading says "Grandmaster" for every player.
-- The note is the played move's comment, shown only **after** the move, so it never gives a guess away.
-- The challenge prompt has its own style (`data-kind="challenge"`), not color alone.
+- **Notes:** the introduction stays until the first accepted guess, and notes on moves before it are
+  skipped. From then on, the notes of every move since the last accepted guess (that move included)
+  stay up, each starting with its move (`28. Qc3`), so there is time to read them. A note appears
+  only **after** its move, so it never gives a guess away.
+- The challenge prompt has its own style (`data-kind="challenge"`), not color alone. When a challenge
+  starts, its text is announced together with the opponent's move.
 
 | Verdict | Board | Feedback (also announced) |
 |---|---|---|

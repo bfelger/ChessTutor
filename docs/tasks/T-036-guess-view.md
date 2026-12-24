@@ -24,10 +24,10 @@ challenges, on desktop and phone.
 The router row, then TC-GU1…TC-GU10.
 
 ## Acceptance criteria
-- [ ] All tests pass on desktop and mobile, including the existing suites
-- [ ] No horizontal overflow at 320px
-- [ ] `sw.js` lists the new `src/` files and caches `games/guess-moves.json` on the first visit. If that file is missing, the install still works
-- [ ] Definition of done in `docs/conventions.md#definition-of-done`
+- [x] All tests pass on desktop and mobile, including the existing suites
+- [x] No horizontal overflow at 320px
+- [x] `sw.js` lists the new `src/` files and caches `games/guess-moves.json` on the first visit. If that file is missing, the install still works
+- [x] Definition of done in `docs/conventions.md#definition-of-done`
 
 ## Notes / gotchas
 - Look at how Practice cancels its timer when the view closes (TC-GU10).

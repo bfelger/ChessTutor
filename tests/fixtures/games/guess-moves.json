@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "engine": "fixture",
+  "depth": 20,
+  "confirmDepth": 26,
+  "games": {
+    "guess-white": [
+      { "ply": 3, "played": "b1c3", "good": ["e2e4"], "better": [] },
+      { "ply": 7, "played": "e2e4", "good": ["f1g2"], "better": ["d2d4", "d2d3"] },
+      { "ply": 9, "played": "d2d3", "good": ["d2d4"], "better": [] },
+      { "ply": 11, "played": "c1e3", "good": [], "better": [] }
+    ],
+    "guess-black": [
+      { "ply": 6, "played": "e7e5", "good": ["d7d6"], "better": [] },
+      { "ply": 8, "played": "b8c6", "good": [], "better": [] }
+    ]
+  }
+}

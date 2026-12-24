@@ -101,7 +101,7 @@
 }
 .game-links h3 { margin: var(--space-3) 0 var(--space-1); }
 .game-links ul { margin: 0; padding-left: var(--space-5); }
-.game-links a, .game-learn a { display: inline-flex; align-items: center; min-height: 44px; }
+.game-links a, .game-learn a, .game-guess a { display: inline-flex; align-items: center; min-height: 44px; }
 .game-learn { margin: var(--space-2) 0 0; }
 [data-action="back-to-game"] { min-height: 44px; padding: 0 var(--space-3); margin-bottom: var(--space-2); }
 
@@ -123,6 +123,28 @@
 .summary-card p { margin: 0 0 var(--space-1); }
 .summary-card .actions { margin-top: var(--space-3); }
 .summary-card .btn { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+
+/* Guess the move */
+.guess-prompt { min-height: 1.5em; margin: var(--space-1) 0; overflow-wrap: anywhere; }
+.guess-prompt h3, .guess-prompt p { margin: 0; }
+.guess-prompt[data-kind="challenge"] {
+  padding: var(--space-2) var(--space-3);
+  background: var(--warn-bg);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+}
+/* Phones: the prompt and two lines of feedback must fit between the board and the controls */
+@media (max-width: 767.98px) {
+  [data-view="guess"] .view-layout { gap: var(--space-2); }
+  [data-view="guess"] .move-entry-error { min-height: 0; }
+  [data-view="guess"] .panel { display: flex; flex-direction: column; }
+  [data-view="guess"] .panel > * { min-width: 0; }
+  [data-view="guess"] .learn-title { order: 1; margin-top: var(--space-3); }
+  .guess-prompt { margin-top: 0; }
+  .guess-prompt h3 { font-size: 1rem; }
+  .guess-prompt[data-kind="challenge"] { padding-block: var(--space-1); }
+}
 
 /* Identify view */
 .tabs { display: flex; gap: var(--space-2); margin-bottom: var(--space-3); }

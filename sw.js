@@ -41,6 +41,7 @@ const APP_FILES = [
   'src/ui/board/move-entry.js',
   'src/ui/views/game-view.js',
   'src/ui/views/games-view.js',
+  'src/ui/views/guess-view.js',
   'src/ui/views/home-view.js',
   'src/ui/views/identify-view.js',
   'src/ui/views/learn-view.js',
@@ -78,11 +79,24 @@ async function precacheContent(folder, key) {
   }
 }
 
+// Optional: without it, guessing accepts only the moves that were played.
+async function precacheGuessData() {
+  try {
+    const cache = await caches.open(OPENINGS_CACHE);
+    await cache.add(new Request('games/guess-moves.json', { cache: 'no-cache' }));
+  } catch {
+    // Offline or no such file.
+  }
+}
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    Promise.all([precacheApp(), precacheContent('openings', 'openings'), precacheContent('games', 'games')]).then(() =>
-      self.skipWaiting(),
-    ),
+    Promise.all([
+      precacheApp(),
+      precacheContent('openings', 'openings'),
+      precacheContent('games', 'games'),
+      precacheGuessData(),
+    ]).then(() => self.skipWaiting()),
   );
 });
 

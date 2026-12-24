@@ -65,15 +65,21 @@ test('TC-P4 the app registers no service worker on the test server', async ({ pa
   expect(await page.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).length)).toBe(0);
 });
 
-test('TC-P5 one visit caches every app file, opening and game', async ({ page }) => {
-  await visitOnce(page);
-  const cached = await page.evaluate(async () => {
+const GUESS_DATA = 'games/guess-moves.json';
+const cachedPaths = (page) =>
+  page.evaluate(async () => {
     const paths = [];
     for (const name of await caches.keys()) {
       for (const req of await (await caches.open(name)).keys()) paths.push(new URL(req.url).pathname.slice(1));
     }
     return paths;
   });
+
+test('TC-P5 one visit caches every app file, opening and game, and the guess answers', async ({ page, context }) => {
+  // The worker's own requests go through the context's routes too.
+  await context.route(`**/${GUESS_DATA}`, (route) => route.fulfill({ json: { version: 1, games: {} } }));
+  await visitOnce(page);
+  const cached = await cachedPaths(page);
   const root = new URL('../../', import.meta.url);
   const appFiles = ['src', 'styles'].flatMap((dir) =>
     fs
@@ -81,6 +87,15 @@ test('TC-P5 one visit caches every app file, opening and game', async ({ page })
       .map((f) => `${dir}/${String(f).replaceAll('\\', '/')}`)
       .filter((f) => /\.(js|css)$/.test(f)),
   );
-  const expected = [...appFiles, 'vendor/chess.js', ...listed('openings', 'openings'), ...listed('games', 'games')];
+  const content = [...listed('openings', 'openings'), ...listed('games', 'games'), GUESS_DATA];
+  const expected = [...appFiles, 'vendor/chess.js', ...content];
   expect(expected.filter((f) => !cached.includes(f))).toEqual([]);
+});
+
+test('TC-P5 without the guess answers the install still works', async ({ page, context }) => {
+  await context.route(`**/${GUESS_DATA}`, (route) => route.fulfill({ status: 404, body: 'not found' }));
+  await visitOnce(page);
+  const cached = await cachedPaths(page);
+  expect(cached).not.toContain(GUESS_DATA);
+  expect(listed('games', 'games').filter((f) => !cached.includes(f))).toEqual([]);
 });

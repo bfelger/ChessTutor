@@ -14,6 +14,7 @@ import * as identifyView from './ui/views/identify-view.js';
 import * as progressView from './ui/views/progress-view.js';
 import * as gamesView from './ui/views/games-view.js';
 import * as gameView from './ui/views/game-view.js';
+import * as guessView from './ui/views/guess-view.js';
 
 document.title = 'Chess Tutor';
 
@@ -90,6 +91,7 @@ async function start() {
     progress: progressView,
     games: gamesView,
     game: gameView,
+    guess: guessView,
   };
 
   const gameErrors = await gamesLoaded;

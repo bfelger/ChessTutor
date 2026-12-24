@@ -13,6 +13,8 @@ test('TC-R1 each route row', () => {
   assert.deepEqual(parseHash('#/progress'), { name: 'progress', params: {} });
   assert.deepEqual(parseHash('#/games'), { name: 'games', params: {} });
   assert.deepEqual(parseHash('#/game/opera-game'), { name: 'game', params: { id: 'opera-game' } });
+  assert.deepEqual(parseHash('#/guess/opera-game'), { name: 'guess', params: { id: 'opera-game' } });
+  assert.equal(parseHash('#/guess').name, 'not-found');
   assert.equal(parseHash('#/game').name, 'not-found');
   assert.equal(parseHash('#/games/opera-game').name, 'not-found');
   assert.deepEqual(parseHash('#/nope'), { name: 'not-found', params: { hash: '#/nope' } });

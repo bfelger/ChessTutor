@@ -10,6 +10,7 @@ function card(game) {
     h('h3', null, h('a', { href: `#/game/${encodeURIComponent(game.id)}` }, game.title)),
     h('p', { class: 'game-players' }, `${game.white} – ${game.black}`),
     h('p', { class: 'game-meta' }, meta),
+    h('p', { class: 'game-guess' }, h('a', { href: `#/guess/${encodeURIComponent(game.id)}` }, 'Guess the move')),
   );
 }
 

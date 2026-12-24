@@ -37,7 +37,7 @@ test('TC-GL1 the Games nav link lists each game with title, players, year and re
   await expect(page).toHaveURL(/#\/games$/);
   await expect(view(page, 'games')).toBeVisible();
   const cards = page.locator('.game-card');
-  await expect(cards).toHaveCount(3);
+  await expect(cards).toHaveCount(5);
   await expect(cards.nth(0)).toContainText('A Short Mate');
   await expect(cards.nth(0)).toContainText('Alice Example – Bob Sample');
   await expect(cards.nth(0).locator('.game-meta')).toHaveText("Testville, 1858 · 1-0 · King's Pawn Game");
@@ -136,7 +136,7 @@ test('TC-GW6 unknown id shows "Game not found"; axe finds no serious violations'
   await page.goto('/#/game/does-not-exist');
   await expect(view(page, 'game')).toContainText('Game not found');
   await view(page, 'game').getByRole('link', { name: 'Back to games' }).click();
-  await expect(page.locator('.game-card')).toHaveCount(3);
+  await expect(page.locator('.game-card')).toHaveCount(5);
   await scan();
 
   await page.getByRole('link', { name: 'A Short Mate' }).click();
