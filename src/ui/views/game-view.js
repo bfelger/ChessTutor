@@ -14,6 +14,17 @@ function info(game) {
   );
 }
 
+// Link back to the opening, when it is loaded; otherwise nothing.
+function openingLink(ctx, game) {
+  const opening = game.openingId ? ctx.repo.get(game.openingId) : null;
+  if (!opening) return null;
+  return h(
+    'p',
+    { class: 'game-learn', 'data-role': 'opening-link' },
+    h('a', { href: `#/learn/${encodeURIComponent(opening.id)}` }, `Learn the ${opening.name}`),
+  );
+}
+
 export function mount(container, ctx, params) {
   const id = params?.id;
   const game = id != null ? ctx.games.get(id) : null;
@@ -40,6 +51,7 @@ export function mount(container, ctx, params) {
     title: () => game.title,
     isAdvanced: () => true,
     beforeMoves: info(game),
+    afterControls: openingLink(ctx, game),
     mainLineReturn: true,
   });
 

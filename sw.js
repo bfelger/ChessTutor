@@ -1,5 +1,5 @@
 // Spec: docs/specs/pwa.md
-const VERSION = 'v3';
+const VERSION = 'v4';
 const APP_CACHE = `chess-tutor-app-${VERSION}`;
 const OPENINGS_CACHE = 'chess-tutor-openings';
 

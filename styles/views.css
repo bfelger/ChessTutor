@@ -99,6 +99,10 @@
   [data-view="game"] .game-info { order: 1; margin-top: var(--space-3); }
   [data-action="back-to-game"] { align-self: flex-start; }
 }
+.game-links h3 { margin: var(--space-3) 0 var(--space-1); }
+.game-links ul { margin: 0; padding-left: var(--space-5); }
+.game-links a, .game-learn a { display: inline-flex; align-items: center; min-height: 44px; }
+.game-learn { margin: var(--space-2) 0 0; }
 [data-action="back-to-game"] { min-height: 44px; padding: 0 var(--space-3); margin-bottom: var(--space-2); }
 
 /* Practice view */

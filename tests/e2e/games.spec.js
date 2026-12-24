@@ -179,3 +179,44 @@ test('TC-GW7 phones show the game details below the controls, desktops under the
   expect(info.y).toBeGreaterThanOrEqual(title.y + title.height);
   expect(moves.y).toBeGreaterThanOrEqual(info.y + info.height);
 });
+
+test('TC-LK1 Learn for italian-game lists its famous game, and the link opens it', async ({ page }) => {
+  await page.goto('/#/learn/italian-game');
+  const learn = view(page, 'learn');
+  await expect(learn.getByRole('heading', { name: 'Famous games' })).toBeVisible();
+  const link = learn.getByRole('link', { name: 'A Quiet Italian' });
+  await expect(link).toBeVisible();
+  await link.click();
+  await expect(page).toHaveURL(/#\/game\/italian-draw$/);
+  await expect(view(page, 'game').locator('[data-role="title"]')).toHaveText('A Quiet Italian');
+});
+
+test('TC-LK2 an opening with no games shows no "Famous games" heading', async ({ page }) => {
+  await page.goto('/#/learn/black-sample');
+  await expect(view(page, 'learn')).toBeVisible();
+  await expect(view(page, 'learn').getByRole('heading', { name: 'Famous games' })).toHaveCount(0);
+});
+
+test('TC-LK3 the game links back to Learn; a game with no OpeningId has no link', async ({ page }) => {
+  await page.goto('/#/game/italian-draw');
+  const back = view(page, 'game').getByRole('link', { name: 'Learn the Italian Game' });
+  await expect(back).toBeVisible();
+  await back.click();
+  await expect(page).toHaveURL(/#\/learn\/italian-game$/);
+  await expect(view(page, 'learn').locator('[data-role="title"]')).toContainText('Italian Game');
+
+  await page.goto('/#/game/short-mate');
+  await expect(view(page, 'game')).toBeVisible();
+  await expect(view(page, 'game').getByRole('link', { name: /^Learn the/ })).toHaveCount(0);
+});
+
+test('TC-LK4 the Learn link shows the year when it is known', async ({ page }) => {
+  const link = view(page, 'learn').locator('[data-role="game-links"] a');
+  await page.goto('/#/learn/italian-game');
+  await expect(link).toHaveText('A Quiet Italian');
+
+  const dated = fs.readFileSync(path.join(GAMES_DIR, 'italian-draw.pgn'), 'utf8').replace('????.??.??', '1901.??.??');
+  await page.route('**/games/italian-draw.pgn', (route) => route.fulfill({ contentType: 'text/plain', body: dated }));
+  await page.reload();
+  await expect(link).toHaveText('A Quiet Italian (1901)');
+});
