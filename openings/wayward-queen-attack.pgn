@@ -1,0 +1,44 @@
+[Id "wayward-queen-attack"]
+[Opening "Wayward Queen Attack"]
+[ECO "C20"]
+[Side "black"]
+
+{ White brings the queen out on move 2 and hopes for a quick mate on f7. Learn to recognize it and you have little to fear: defend e5, block the queen, and gain time by chasing it. A warning if you are tempted to play it as White: it wins quick games against beginners, but stronger players know the replies. They develop while your queen runs, and you have given away the advantage of moving first. }
+1. e4 { [%name "King's Pawn Opening"] }
+1... e5 { [%name "Open Game"] Claim an equal share of the center. }
+2. Qh5?! { [%name "Wayward Queen Attack"] The queen attacks e5 and looks at f7. The first threat is Qxe5+, not mate. [%claim threatens-Qxe5+] }
+2... Nc6 { The standard defense: protect e5 and develop. It is sound, but White gets to follow the script: your next two moves must each stop a mate on f7, in the right order. Avoid 2...g6, because 3. Qxe5+ attacks the king and the h8 rook together. }
+  ( 2... Nf6 { [%name "Wayward Queen Attack: Kiddie Countergambit"] Tear up White's script. Instead of answering threats, you make them: the queen is attacked at once, and it will be chased again and again. The price is a real pawn. [%claim threatens-Nxh5] }
+    3. Qxe5+ Be7 { Block the check and get ready to castle. White has a pawn but no quick mate, and the queen is now the one in danger. That is frustrating for a player who came for an easy win. Against careful play the game is about level. [%claim equal] }
+    4. d3 { White protects e4 and stays careful. }
+      ( 4. Bc4 { White still dreams of f7. }
+        4... O-O { Castling defends f7 and frees the rook. }
+        5. d3? { It looks solid, but the queen is in danger on the e-file. }
+        5... Re8 { Now ...Bb4+ would give check and uncover the rook's attack on the queen. [%claim threatens-Bb4+] }
+        6. Qf4 d5 { Hit the bishop and open the center while White's king is still there. [%claim threatens-dxc4] }
+        7. Bb3 dxe4 { Black has the pawn back and much the better position. [%claim black-better] } )
+    4... O-O { King first, then the rook can come to e8. }
+    5. Nf3 Nc6 { Develop and chase the queen again. [%claim threatens-Nxe5] }
+    6. Qf4 d5 { Open the center while you are ahead in development. [%claim threatens-dxe4] }
+    7. Be2 Bb4+ { Clear the e-file with check. }
+    8. Bd2 Re8 { Black's active pieces make up for the pawn. [%claim equal] } )
+3. Bc4 { This is the trap: White threatens Qxf7 mate. [%claim threatens-Qxf7#] }
+  ( 3. Nf3 { White attacks e5 a second time. }
+    3... Nf6 { Ignore it and hit the queen. If 4. Nxe5, Black simply takes the queen. [%claim threatens-Nxh5] }
+    4. Qh4 Be7 { Develop and get ready to castle. [%claim black-better] } )
+3... g6 { Block the queen and attack it. The move to avoid is 3...Nf6, which attacks the queen but allows 4. Qxf7 mate. [%claim threatens-gxh5] }
+4. Qf3 { White renews the threat of mate on f7. [%claim threatens-Qxf7#] }
+4... Nf6 { Now this move is right: the knight blocks the f-file and develops. }
+5. Ne2 { White's best. The knight guards d4, where Black's knight wants to go. }
+  ( 5. g4? { White wants g5 to push the knight away and mate on f7. [%claim threatens-g5] }
+    5... Nd4! { Attack the queen and c2 at the same time. [%claim threatens-Nxf3+, threatens-Nxc2+] }
+    6. Qd1 d5 { Hit the bishop, and open the c8 bishop's path to g4. Black is winning. [%claim threatens-dxc4, threatens-Bxg4, black-wins] } )
+  ( 5. Qb3? { The queen and bishop line up against f7. [%claim threatens-Bxf7+] }
+    5... Nd4! { Attack the queen and do not worry about f7. [%claim threatens-Nxb3] }
+    6. Bxf7+ Ke7 { The king is safe enough here. White's queen is attacked, and it is the only piece protecting the bishop. [%claim threatens-Nxb3] }
+    7. Qc4 b5 { Drive the queen away from the defense of its bishop. [%claim threatens-bxc4, black-wins] }
+    8. Qd3 Kxf7 { Black has won a bishop for a pawn. } )
+5... Bg7 { Finish the setup that ...g6 began. }
+6. Nbc3 6... d6 { Support e5 and open the way for the c8 bishop. }
+7. d3 7... Bg4 { Gain more time by attacking the queen. [%claim threatens-Bxf3] }
+8. Qe3 8... O-O { The attack is over. Black is safely castled and level, and White has moved the queen three times. [%claim equal] } *
