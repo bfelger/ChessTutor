@@ -50,7 +50,10 @@ export function createCache({ read, write, engineName }): { get(fen, depth), set
 ## Tags {#tags}
 Written inside comments like other directives. The parser already keeps them in
 `directives.raw` and hides them from readers. If a move needs both tags, put them in the
-**same** comment, because a later comment on that move replaces the earlier `raw`.
+**same** comment, because a later comment on that move replaces the earlier `raw`. Use one
+`[%claim …]` per move and separate claims with commas; of two, only the last is kept.
+Tags belong to moves, so one before the first move is a `bad-claim`. So is an empty tag
+(`[%claim]`, `[%accept]`), which the parser leaves in the visible text.
 
 | Tag | Meaning |
 |---|---|
@@ -80,12 +83,12 @@ export function checkItem(item, evals: Map<fen, Entry>): Finding[];   // pure; f
 
 | Code | When |
 |---|---|
-| `loss` | Opening: a learner move loses ≥ 10 points, or an opponent move ≥ 15, with no `?`, `??` or `?!`. Game: any move, variations included, loses ≥ 15 without one of those marks. |
+| `loss` | Opening: a learner move loses ≥ 10 points, or an opponent move ≥ 15, with no `?`, `??` or `?!`. Game: any move, variations included, loses ≥ 15 without one of those marks. Not reported when `mark-too-kind` is, so a move gets one finding. |
 | `mark-too-kind` | A `!` or `!!` move loses ≥ 5, or a `?!` move loses ≥ 15. |
 | `mark-too-harsh` | A `?` or `??` move loses < 5. |
 | `bad-line` | Opening: after a move, the learner's win percent is below 35. Reported once, at the first such move on each branch. |
 | `false-claim` | A claim doesn't hold. The message gives the engine's score. |
-| `bad-claim` | An unknown claim, an impossible pass, or an empty `[%accept]` reason (`""`). |
+| `bad-claim` | An unknown claim, an impossible pass, an empty `[%accept]` reason (`""`), an empty tag, or a tag before the first move. |
 
 - `!?` is never checked.
 - Messages show the move, the scores before and after (`+0.35`, `#3`, `#-2`), and the points lost.
@@ -101,11 +104,11 @@ export function checkItem(item, evals: Map<fen, Entry>): Finding[];   // pure; f
   `Stockfish 17, depth 20: 32 files, 1422 positions, 5 findings`.
 - **Exit codes:** 0 = no findings, 1 = findings, 2 = couldn't run (no engine, bad option, or a
   file that doesn't build). For a missing engine, say how to install it and set `STOCKFISH_PATH`.
-- On Ctrl+C, save the cache and stop every engine.
+- On Ctrl+C, save the cache, stop every engine and exit 2.
 
 ## Test cases
 Use `tests/helpers/fake-uci.js`, a small Node script that speaks UCI and returns scripted
-scores. **No test may need Stockfish.**
+scores. **No test may need Stockfish.** The CLI tests need Node 20.19 or later.
 
 Engine:
 - **TC-EN1** `init` returns the engine's name; `evaluate` returns the last exact score, ignoring bounds.
@@ -129,6 +132,9 @@ Checks (scores given directly, no engine):
 - **TC-CK7** `threatens-Qxg7#` fails when the queen's check isn't mate; a pass while in check is `bad-claim`.
 - **TC-CK8** `[%accept "known gambit"]` hides `loss` and marks on its move and `bad-line` below it, but not a `false-claim`.
 - **TC-CK9** Every FEN that `checkItem` looks up is in `positionsNeeded`.
+- **TC-CK10** Findings are in file order, so a variation comes before the rest of the main line.
+- **TC-CK11** A tag before the first move and an empty tag, before or after a move, are each a `bad-claim`.
+- **TC-CK12** An unsound `!` move gets `mark-too-kind` only, not `loss` as well.
 
 CLI (`spawnSync` with the fake engine and temp folders):
 - **TC-AN1** Clean content → only the summary, exit 0.

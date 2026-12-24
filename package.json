@@ -10,7 +10,8 @@
     "test": "node --test",
     "test:e2e": "playwright test",
     "serve": "node scripts/serve.js",
-    "validate": "node scripts/validate-openings.js && node scripts/validate-games.js"
+    "validate": "node scripts/validate-openings.js && node scripts/validate-games.js",
+    "analyze": "node scripts/analyze.js"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",

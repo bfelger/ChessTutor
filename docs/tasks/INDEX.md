@@ -39,8 +39,8 @@ Model tier: **small** = Haiku-class, **mid** = Sonnet-class, **large** = Opus-cl
 | [T-029](T-029-game-opening-links.md) | Link games and openings | 5 Famous games | T-028 | small | done |
 | [T-030](T-030-early-games.md) | Famous games, part 1 (1851–1910) | 5 Content | T-026 | large + human review | done |
 | [T-031](T-031-modern-games.md) | Famous games, part 2 (1918–1999) | 5 Content | T-030 | large + human review | done |
-| [T-032](T-032-engine-analysis.md) | Engine analysis tool (Stockfish) | 6 Content tooling | T-024, T-026 | large | ready |
-| [T-033](T-033-analyze-content.md) | First engine review of all content | 6 Content tooling | T-031, T-032 | large + human review | todo |
+| [T-032](T-032-engine-analysis.md) | Engine analysis tool (Stockfish) | 6 Content tooling | T-024, T-026 | large | done |
+| [T-033](T-033-analyze-content.md) | First engine review of all content | 6 Content tooling | T-031, T-032 | large + human review | ready |
 
 ## Tracks that can run in parallel
 
