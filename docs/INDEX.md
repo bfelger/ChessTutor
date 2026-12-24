@@ -12,6 +12,7 @@ focused on one thing, so you shouldn't need to skim the rest.
 | Writing a new task | `tasks/_TEMPLATE.md`, `conventions.md#writing-tasks`, `architecture.md#module-map` | Add a row to `tasks/INDEX.md` |
 | Adding or editing an opening (content) | `specs/opening-format.md` | `npm run validate` |
 | Adding or editing a famous game (content) | `specs/game-format.md` | `npm run validate` |
+| Checking content with an engine (from T-032) | `specs/analysis.md` | `npm run analyze` |
 | Changing a core module | `architecture.md#module-map` → that module's spec | |
 | Changing UI / layout | `specs/app-shell.md`, `specs/ui-views.md`, and `specs/board-view.md` if it's board work | |
 | Asking "why is it built like this?" | `adr/` (titles below) | |
@@ -39,6 +40,7 @@ focused on one thing, so you shouldn't need to skim the rest.
 | `specs/quiz.md` | Questions for the Identify quiz | core |
 | `specs/progress.md` | Storage wrapper, progress records, spaced repetition | core |
 | `specs/game-format.md` | The PGN format and content rules for famous games (**for humans adding games**) | data |
+| `specs/analysis.md` | Checking openings and games with a local Stockfish; `[%claim]` and `[%accept]` tags | tooling |
 | `specs/game-builder.md` | Shared position tree; parsed game → validated `Game`; validate CLI | core |
 | `specs/game-repository.md` | Shared content loader; loading the famous games | core |
 | `specs/board-view.md` | Board rendering, move input, geometry helpers | ui |
@@ -52,6 +54,7 @@ focused on one thing, so you shouldn't need to skim the rest.
 - `adr/0004-testing-strategy.md`
 - `adr/0005-local-storage-persistence.md`
 - `adr/0006-famous-games-as-pgn-files.md`
+- `adr/0007-stockfish-as-dev-tool.md`
 
 ### Tasks
 - `tasks/INDEX.md`: the backlog, with status, dependencies and suggested model tier

@@ -47,6 +47,7 @@ The same syntax as `specs/opening-format.md#movetext`, with these differences:
 - End with the real result token, not `*`.
 - The comment before the first move is the introduction: who, where, and why it's famous.
 - `[%name]` and `[%level]` are accepted but do nothing here. All variations are always shown.
+- `[%claim …]` and `[%accept "…"]` tags let `npm run analyze` check the notes (from T-032). See `specs/analysis.md#tags`.
 
 ## Content rules {#content-rules}
 1. **Write original notes.** Never copy or closely paraphrase notes from books, websites,

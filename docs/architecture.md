@@ -40,7 +40,8 @@ vendor/chess.js            vendored rules library (ADR-0002)
 assets/pieces/             piece SVGs + LICENSE
 openings/                  manifest.json + *.pgn (content)
 games/                     manifest.json + *.pgn (famous games, US-8)
-scripts/                   serve.js, validate-openings.js, validate-games.js
+scripts/                   serve.js, validate-openings.js, validate-games.js,
+                           analyze.js + analysis/ (dev tool, needs Stockfish)
 tests/
   core/*.test.js           node:test unit tests, one per core module
   ui/*.test.js             node:test tests for pure UI helpers (geometry, router parsing)
@@ -79,6 +80,7 @@ There's one row per module. A task's *Context* list is mostly taken from this ta
 | Content loader | `src/core/content-loader.js` | `specs/game-repository.md#content-loader` | T-025 | `tests/core/content-loader.test.js` |
 | Game repository | `src/core/game-repository.js` | `specs/game-repository.md` | T-025 | `tests/core/game-repository.test.js` |
 | Validate games CLI | `scripts/validate-games.js` | `specs/game-builder.md#cli` | T-026 | `tests/core/validate-games.test.js` |
+| Engine analysis | `scripts/analyze.js`, `scripts/analysis/*.js` | `specs/analysis.md` | T-032 | `tests/scripts/*.test.js` |
 | Line player | `src/ui/views/line-player.js` | `specs/ui-views.md#line-player` | T-027 | `tests/e2e/learn.spec.js`, `games.spec.js` |
 | Games views | `src/ui/views/games-view.js`, `game-view.js` | `specs/ui-views.md#games` | T-028, T-029 | `tests/e2e/games.spec.js` |
 

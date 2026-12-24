@@ -54,6 +54,7 @@ This is standard PGN import format:
 | `[%level core]` / `[%level advanced]` | `[%level core]` | Overrides the level from this move down. Default: main line = `core`, variations = `advanced`. |
 | `[%cal Ge2e4,Rd8d1]` | | *(Future)* Arrows. Parsed and stored; not drawn yet. |
 | `[%csl Gd5]` | | *(Future)* Highlighted squares. Parsed and stored. |
+| `[%claim …]`, `[%accept "…"]` | `[%claim white-better]` | Checked by `npm run analyze` (from T-032). See `specs/analysis.md#tags`. |
 
 Directives are removed from the comment text before it's shown.
 

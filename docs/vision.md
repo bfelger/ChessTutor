@@ -20,7 +20,7 @@ Tasks and specs refer to these by ID.
 
 ## Non-goals
 
-- No engine analysis or evaluation
+- No engine analysis or evaluation in the app (authors may check content with one, ADR-0007)
 - No online play, accounts or backend
 - No build tooling, framework or npm runtime dependencies
 - No full PGN game databases, search or bulk import. Famous games (US-8) are a small, hand-picked set, one per file
