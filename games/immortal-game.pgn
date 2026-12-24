@@ -17,25 +17,28 @@
 2... exf4 3. Bc4 { The Bishop's Gambit. White develops and allows the queen check. }
 3... Qh4+ 4. Kf1 { White can no longer castle, but Black's queen will soon be a target. }
 4... b5 { Black returns a pawn to pull the bishop away from f7. }
-5. Bxb5 Nf6 6. Nf3 { Develops and hits the queen: the first of several free moves White gains this way. }
+5. Bxb5 Nf6 6. Nf3 { Develops and hits the queen: the first of several free moves White gains this way. [%claim threatens-Nxh4] }
 6... Qh6 7. d3 Nh5 { Guards f4 and eyes g3, but it moves the same knight again while the rest of the army sleeps. }
 8. Nh4 Qg5 9. Nf5 c6 10. g4 Nf6
 11. Rg1! { White lets the bishop go. While Black spends a move taking it, the kingside pawns will roll forward and chase the queen. }
-11... cxb5 12. h4 Qg6 13. h5 Qg5
-14. Qf3 { Now Bxf4 is a threat, and it would trap the queen in the middle of the board. }
+11... cxb5? { Black takes the bait. 11... h5, breaking up the pawns before they roll, was much better. [%claim white-better] }
+12. h4 Qg6 13. h5 Qg5
+14. Qf3 { Now Bxf4 is a threat, and it would trap the queen in the middle of the board. [%claim threatens-Bxf4] }
 14... Ng8 { Makes room for the queen on f6. The price is that every black piece except the queen is back on its starting square. }
 15. Bxf4 Qf6 16. Nc3 Bc5
-17. Nd5 { Attacks the queen and eyes the fork on c7. White plays for the king instead of guarding the b2 pawn and the rooks. }
-17... Qxb2 { The queen grabs a pawn and attacks a rook, but leaves her own king. }
-18. Bd6! { The famous move. Both rooks are on offer, and the bishop heads for the dark squares around the king. Quieter moves, such as d4, were also very strong. }
-18... Bxg1
-  ( 18... Bxd6 { Taking the other bishop lets the knight in, and White mates by force. }
+17. Nd5 { Attacks the queen and eyes the fork on c7. White plays for the king instead of guarding the b2 pawn and the rooks. [%claim threatens-Nxf6+, threatens-Nc7+] }
+17... Qxb2 { The queen grabs a pawn and attacks a rook, but leaves her own king. [%claim threatens-Qxa1+] }
+18. Bd6!? { The famous move. Both rooks are on offer, and the bishop heads for the dark squares around the king. It is brilliant but not best: quieter moves, such as d4 or Re1, keep a winning attack, while this gives Black one way to hold. [%claim equal] }
+18... Bxg1? { Now the attack crashes through. [%claim white-wins] }
+  ( 18... Qxa1+ { Taking this rook first, with check, is the way to hold. }
+    19. Ke2 Qb2 { Back on the long diagonal, the queen guards g7. With best play the game is about level. [%claim equal] } )
+  ( 18... Bxd6? { Taking the other bishop lets the knight in, and White mates by force. [%claim white-mates-4] }
     19. Nxd6+ Kd8 20. Nxf7+ Ke8 21. Nd6+ Kd8 22. Qf8# )
-19. e5! { The quiet point. The pawn cuts the black queen off from g7, so White threatens Nxg7+ followed by Bc7 mate. }
+19. e5! { The quiet point. The pawn cuts the black queen off from g7, so White threatens Nxg7+ followed by Bc7 mate. [%claim threatens-Nxg7+, threatens-mate-2] }
 19... Qxa1+ 20. Ke2 { Black has won both rooks, but the queen and bishop on White's back rank cannot help their king. }
-20... Na6 { Covers c7 and stops the first threat, but not the second. }
+20... Na6? { Covers c7, but White has another mate on e7. [%claim white-mates-3] }
   ( 20... Ba6 { A tougher try that frees c8 for the king. White wins the piece back and keeps up the attack. }
-    21. Nc7+ Kd8 22. Nxa6 )
+    21. Nc7+ Kd8 22. Nxa6 { [%claim white-wins] } )
 21. Nxg7+ Kd8
-22. Qf6+! { The queen goes too. Only the knight on g8 can answer the check, and whether it takes or blocks, White mates on e7. }
+22. Qf6+! { The queen goes too. Only the knight on g8 can answer the check, and whether it takes or blocks, White mates on e7. [%claim white-mates-1] }
 22... Nxf6 23. Be7# { A bishop and two knights give mate, while Black still has a queen, both rooks, both bishops and both knights. } 1-0

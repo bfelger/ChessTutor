@@ -11,19 +11,19 @@
   ( 3. Bc4 { White develops first and looks at f7. }
     3... Be7 { Cover g5 and get ready to castle. }
     4. d4 exd4 { Release the tension before White can win the e5 pawn. }
-    5. Nxd4 Nf6 { Develop and attack e4. }
+    5. Nxd4 Nf6 { Develop and attack e4. [%claim threatens-Nxe4] }
     6. Nc3 O-O { The king is safe and the f8 rook can come to e8. }
     7. O-O )
-3... Nf6 { [%name "Philidor Defense: Nimzowitsch Variation"] Counterattack e4. The tempting 3...Bg4 runs into 4. dxe5, as Morphy showed in the Opera Game. }
+3... Nf6 { [%name "Philidor Defense: Nimzowitsch Variation"] Counterattack e4. The tempting 3...Bg4 runs into 4. dxe5, as Morphy showed in the Opera Game. [%claim threatens-Nxe4] }
   ( 3... exd4 { [%name "Philidor Defense: Exchange Variation"] Give up the center in return for easy development. }
     4. Nxd4 Nf6 5. Nc3 Be7 { Prepare to castle. } 6. Be2 O-O 7. O-O Re8 { Line up against e4; ...Bf8 will open the file for the rook. } )
 4. Nc3 { White protects e4. }
-  ( 4. dxe5 { White takes the pawn and hits the knight. }
+  ( 4. dxe5 { White takes the pawn and hits the knight. [%claim threatens-exf6] }
     4... Nxe4 { Take back a pawn; the knight has left the danger square. }
-    5. Qd5 { [%name "Philidor Defense: Rellstab Variation"] The queen chases the knight. }
+    5. Qd5 { [%name "Philidor Defense: Rellstab Variation"] The queen chases the knight. [%claim threatens-Qxe4+] }
     5... Nc5 { Step back to a safe square. }
     6. Bg5 Qd7 { It looks odd to block the bishop, but the queen is out of danger and Black will develop soon. }
-    7. exd6 Bxd6 { Material is level and the bishop is active. }
+    7. exd6 Bxd6 { Material is level and the bishop is active, though White is a little better. [%claim white-better] }
     8. Nc3 O-O { Castle before starting anything else. } )
 4... Nbd7 { [%name "Philidor Defense: Hanham Variation"] Give e5 a second defender and keep the center closed. }
 5. Bc4 5... Be7 { Finish kingside development and cover g5. }

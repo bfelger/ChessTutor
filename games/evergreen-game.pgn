@@ -19,25 +19,28 @@
 7... d3 { Black gives a pawn back to slow White down, but this does nothing for development. }
 8. Qb3 { Queen and bishop line up against f7. } 8... Qf6
 9. e5 { Gains space and pushes the queen again. } 9... Qg6
-  ( 9... Nxe5 { Taking the pawn opens the e-file toward an uncastled king. }
-    10. Re1 d6 11. Bg5 Qg6 12. Nxe5 dxe5 13. Rxe5+ { The rook gives check and also attacks the bishop on a5. } )
+  ( 9... Nxe5? { Taking the pawn opens the e-file toward an uncastled king. }
+    10. Re1 d6 11. Bg5 Qg6 12. Nxe5 dxe5 13. Rxe5+ { The rook gives check and also attacks the bishop on a5. [%claim white-wins] } )
 10. Re1 Nge7 11. Ba3
 11... b5 { Black offers a pawn of his own to open the b-file for the rook. Castling was the calmer way to get the king safe. }
 12. Qxb5 Rb8 13. Qa4
 13... Bb6 { It is now too late to castle at once. }
-  ( 13... O-O 14. Bxe7 { The knight on c6 cannot guard both e7 and a5. }
-    14... Nxe7 15. Qxa5 { White has won a piece. } )
-14. Nbd2 Bb7 15. Ne4 Qf5 16. Bxd3 Qh5
-17. Nf6+ { A knight to rip open the e-file. It is spectacular, though modern analysis prefers the simple Ng3, which keeps a big advantage. }
-17... gxf6 18. exf6 { The knight on e7 is now pinned to the king and attacked by pawn, bishop and rook. }
+  ( 13... O-O? 14. Bxe7 { The knight on c6 cannot guard both e7 and a5. }
+    14... Nxe7 15. Qxa5 { White has won a piece. [%claim white-wins] } )
+14. Nbd2 Bb7 15. Ne4
+15... Qf5? { This loses time. Bxd3 comes next, and the queen has to move again, because any move of the knight on e4 would uncover an attack on her. [%claim white-wins] }
+16. Bxd3 Qh5
+17. Nf6+!? { A knight to rip open the e-file. It is spectacular, but it lets most of White's advantage go. [%claim equal] }
+  ( 17. Ng3 { The simple move. It chases the queen and keeps a winning advantage. [%claim threatens-Nxh5, white-wins] } )
+17... gxf6 18. exf6 { The knight on e7 is now pinned to the king and attacked by pawn, bishop and rook. [%claim threatens-fxe7, threatens-Bxe7, threatens-Rxe7+] }
 18... Rg8 { Black hits back: the rook pins the g2 pawn, so the knight on f3 has lost its protection. }
 19. Rad1 { White brings in his last piece and lets the knight go. The rook lines up against d7, and that is what makes the coming combination work. }
-19... Qxf3? { Natural, and it threatens mate on g2, but White strikes first. Later analysts found that 19... Rg4 puts up a much better defense. }
+19... Qxf3? { Natural, and it threatens mate on g2, but White strikes first. Later analysts found that 19... Rg4 puts up a much better defense. [%claim threatens-Qxg2#, white-wins] }
 20. Rxe7+! { Removes the piece that was blocking the e-file and leaves d7 short of defenders. }
 20... Nxe7
   ( 20... Kd8 { Stepping aside is tougher, but White can keep checking. }
     21. Rxd7+ Kc8 22. Rd8+ { Black can take in three ways. This one allows a forced mate. }
-    22... Nxd8 23. Qd7+ Kxd7 24. Bf5+ Ke8 25. Bd7# )
+    22... Nxd8 { [%claim white-mates-3] } 23. Qd7+ Kxd7 24. Bf5+ Ke8 25. Bd7# )
 21. Qxd7+!! { The queen drags the king onto the d-file, in front of the rook on d1. }
 21... Kxd7
 22. Bf5+ { Double check from bishop and rook. Black could take either piece, but not both at once, so the king has to move. }

@@ -12,7 +12,7 @@
     4... Bg7 5. Qb3 dxc4 6. Qxc4 O-O 7. e4 Bg4 )
   ( 4. Bf4 { [%name "Grünfeld Defense: Bf4 Variation"] White develops quickly and keeps the center in view. }
     4... Bg7 5. e3 O-O 6. Rc1 c5 )
-4... Nxd5 5. e4 { White builds the center and gains a tempo on the knight. } 5... Nxc3 { Trade a piece to relieve the pressure. }
+4... Nxd5 5. e4 { White builds the center and gains a tempo on the knight. [%claim threatens-exd5] } 5... Nxc3 { Trade a piece to relieve the pressure. }
 6. bxc3 6... Bg7 { Aim at the c3 pawn and the long diagonal. }
 7. Nf3 7... c5 { Attack the center, as the d4 pawn is hard to protect. }
 8. Be3 8... Qa5 { Pin the c3 pawn and eye e4 and c3. }

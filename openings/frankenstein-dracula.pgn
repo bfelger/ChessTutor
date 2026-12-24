@@ -8,15 +8,15 @@
 2. Nc3 { [%name "Vienna Game"] Defend e4 with a piece and keep options open. } 2... Nf6
 3. Bc4 { [%name "Vienna Game: Frankenstein-Dracula Variation"] Aim at f7 and invite Black to take on e4. }
 3... Nxe4 { Black takes the pawn, planning to fork with d5 if White takes back. }
-4. Qh5 { Threaten mate on f7 and attack e5. Recapturing on e4 would allow d5. }
-4... Nd6 { The only good move: it covers f7 and attacks the bishop. }
+4. Qh5 { Threaten mate on f7 and attack e5. Recapturing on e4 would allow d5. [%claim threatens-Qxf7#, threatens-Qxe5+] }
+4... Nd6 { The only good move: it covers f7 and attacks the bishop. [%claim threatens-Nxc4] }
 5. Bb3 { Keep the bishop on the diagonal to f7. }
 5... Nc6 { The sharpest reply: Black is ready to give up a rook. }
   ( 5... Be7 { The quiet way out. Black returns the pawn and develops safely. }
     6. Nf3 Nc6 7. Nxe5 { Win the pawn back. } 7... Nxe5 8. Qxe5 O-O 9. Nd5 { Use the lead in space. } 9... Re8 10. O-O Bf8 11. Qf4 )
 6. Nb5 { Go after d6, the knight holding Black's position together. }
-6... g6 { Chase the queen. }
-7. Qf3 { Threaten mate on f7 again. }
+6... g6 { Chase the queen. [%claim threatens-gxh5] }
+7. Qf3 { Look at f7 again. White threatens Nxd6+, and if Black takes the knight, Qxf7 is mate. [%claim threatens-Nxd6+] }
 7... f5 { Block the queen's path. }
 8. Qd5 { Hit f7 from another angle. }
 8... Qe7 { Defend f7 and offer the rook on a8. }

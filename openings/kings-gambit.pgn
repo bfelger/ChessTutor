@@ -13,6 +13,6 @@
     3. Nf3 d6 4. c3 Nf6 5. d4 Bb6 )
 3. Nf3 { Stop ...Qh4+ and prepare to win the pawn back. } 3... g5 { Black tries to hold the extra pawn. }
 4. h4 { Undermine the g5 pawn. } 4... g4
-5. Ne5 { [%name "Kieseritzky Gambit"] The knight lands in the center and hits g4. }
-5... Nf6 { [%name "Kieseritzky Gambit: Berlin Defense"] Attack e4 and force White to act. }
+5. Ne5 { [%name "Kieseritzky Gambit"] The knight lands in the center and hits g4. [%claim threatens-Nxg4] }
+5... Nf6 { [%name "Kieseritzky Gambit: Berlin Defense"] Attack e4 and force White to act. [%claim threatens-Nxe4] }
 6. Bc4 d5 7. exd5 Bd6 8. d4 Nh5 9. O-O *

@@ -6,20 +6,20 @@
 { How to meet 4. Ng5 without getting fried: challenge the bishop with d5, then play Na5 instead of recapturing on d5. }
 1. e4 { [%name "King's Pawn Opening"] } 1... e5 { [%name "Open Game"] Claim your share of the center. }
 2. Nf3 2... Nc6 { Defend e5. }
-3. Bc4 { [%name "Italian Game"] } 3... Nf6 { [%name "Two Knights Defense"] Develop and attack e4. }
-4. Ng5 { [%name "Two Knights Defense: Knight Attack"] White threatens f7 twice. }
+3. Bc4 { [%name "Italian Game"] } 3... Nf6 { [%name "Two Knights Defense"] Develop and attack e4. [%claim threatens-Nxe4] }
+4. Ng5 { [%name "Two Knights Defense: Knight Attack"] White threatens f7 twice. [%claim threatens-Nxf7, threatens-Bxf7+] }
 4... d5 { Block the bishop's path to f7. }
-5. exd5 5... Na5 { [%name "Two Knights Defense: Polerio Defense"] Hit the bishop. Avoid 5... Nxd5, which invites the Fried Liver sacrifice 6. Nxf7. }
+5. exd5 5... Na5 { [%name "Two Knights Defense: Polerio Defense"] Hit the bishop. Avoid 5... Nxd5, which invites the Fried Liver sacrifice 6. Nxf7. [%claim threatens-Nxc4] }
 6. Bb5+ { The usual check. }
-  ( 6. d3 { White protects the bishop. } 6... h6 { Kick the knight. } 7. Nf3 e4 { Gain more time. }
+  ( 6. d3 { White protects the bishop. } 6... h6 { Kick the knight. [%claim threatens-hxg5] } 7. Nf3 e4 { Gain more time. }
     8. Qe2 Nxc4 9. dxc4 Bc5 )
 6... c6 { Block and offer a pawn for fast development. }
-7. dxc6 7... bxc6 { Opens the b-file and attacks the bishop. }
+7. dxc6 7... bxc6 { Opens the b-file and attacks the bishop. [%claim threatens-cxb5] }
 8. Be2 { The main retreat. }
-  ( 8. Qf3 { White pins the c6 pawn. } 8... Rb8 { Unpin from the rook and attack the bishop. }
-    9. Bxc6+ Nxc6 10. Qxc6+ Nd7 { Black is two pawns down but far ahead in development. } )
+  ( 8. Qf3 { White pins the c6 pawn. } 8... Rb8 { Unpin from the rook and attack the bishop. [%claim threatens-Rxb5] }
+    9. Bxc6+ Nxc6 10. Qxc6+ Nd7 { Black is two pawns down but far ahead in development. [%claim black-better] } )
 8... h6 { Ask the knight where it is going. }
 9. Nf3 9... e4 { Push it again while gaining space. }
-10. Ne5 10... Bd6 { Attack the knight and prepare to castle. }
+10. Ne5 10... Bd6 { Attack the knight and prepare to castle. [%claim threatens-Bxe5] }
 11. d4 11... exd3 { Take en passant to keep the initiative. }
-12. Nxd3 12... Qc7 { Black's active pieces make up for the pawn. } *
+12. Nxd3 12... Qc7 { Black's active pieces make up for the pawn. [%claim equal] } *

@@ -15,5 +15,5 @@
 4... O-O 5. Bd3 5... d5 { Claim the center. }
 6. Nf3 6... c5 { Attack the center again. }
 7. O-O 7... Nc6 8. a3 { Ask the bishop what it will do. } 8... Bxc3 { Trade the bishop to give White doubled pawns. }
-9. bxc3 9... dxc4 { Gain a tempo on the bishop. }
+9. bxc3 9... dxc4 { Gain a tempo on the bishop. [%claim threatens-cxd3] }
 10. Bxc4 10... Qc7 { Prepare ...e5 to attack the center and keep an eye on the c3 pawn. } *

@@ -19,17 +19,17 @@
 10... Bg4 11. Bg5? { Moves the same bishop a second time. 11. Be2, preparing to castle, was the right idea. }
 11... Na4!! { A knight steps onto a square that White's knight controls. The real target is the e4 pawn, which only the knight on c3 protects. }
 12. Qa3
-  ( 12. Nxa4 Nxe4 { Forks the queen and the bishop, and uncovers the bishop on g7. }
-    13. Bxe7 Nxc5 14. Bxd8 Nxa4 { Material is level for the moment, but White's pieces are scattered, b2 is hanging and the king is still stuck in the center. } )
+  ( 12. Nxa4 Nxe4 { Forks the queen and the bishop, and uncovers the bishop on g7. [%claim threatens-Nxc5, threatens-Nxg5] }
+    13. Bxe7 Nxc5 14. Bxd8 Nxa4 { Material is level for the moment, but White's pieces are scattered, b2 is hanging and the king is still stuck in the center. [%claim threatens-Nxb2, black-wins] } )
 12... Nxc3 13. bxc3 Nxe4!
 14. Bxe7 Qb6
-15. Bc4 Nxc3 16. Bc5 { Attacks the queen, and White's own queen attacks the knight on c3. It looks as if Black must lose something. }
-16... Rfe8+ 17. Kf1 Be6!! { The famous move. Black leaves the queen where it is and attacks the bishop on c4, which guards the light squares around the white king. }
-18. Bxb6
-  ( 18. Bxe6 { Taking the other piece allows a smothered mate. }
+15. Bc4 Nxc3 16. Bc5 { Attacks the queen, and White's own queen attacks the knight on c3. It looks as if Black must lose something. [%claim threatens-Bxb6, threatens-Qxc3] }
+16... Rfe8+ 17. Kf1 Be6!! { The famous move. Black leaves the queen where it is and attacks the bishop on c4, which guards the light squares around the white king. [%claim threatens-Bxc4+] }
+18. Bxb6? { White takes the queen, and Black gets far more for her. [%claim black-wins] }
+  ( 18. Bxe6? { Taking the other piece allows a smothered mate. [%claim black-mates] }
     18... Qb5+ 19. Kg1 Ne2+ 20. Kf1 Ng3+ 21. Kg1 Qf1+! 22. Rxf1 Ne2# )
   ( 18. Qxc3 { The best try. }
-    18... Qxc5! 19. dxc5 Bxc3 { White survives into an endgame, but Black is clearly better. } )
+    18... Qxc5! 19. dxc5 Bxc3 { White reaches an endgame, but Black is winning. [%claim black-wins] } )
 18... Bxc4+ { The windmill begins. The knight will check, step away, and uncover the bishop's check again. }
 19. Kg1 Ne2+ 20. Kf1 Nxd4+ { This is not just a pawn. With d4 gone, the bishop on g7 protects the c3 square, where the knight is going. }
 21. Kg1 Ne2+ 22. Kf1 Nc3+ 23. Kg1 axb6
@@ -37,7 +37,7 @@
 25. Qxb6 Nxd1 { For the queen Black has a rook, two bishops and a pawn. Just as important, White's last rook is still shut in on h1. }
 26. h3 Rxa2 27. Kh2 Nxf2 28. Re1 Rxe1 29. Qd8+ Bf8 30. Nxe1 Bd5 31. Nf3 Ne4 32. Qb8 b5
 33. h4 h5 34. Ne5 Kg7
-35. Kg1 Bc5+ 36. Kf1 Ng3+ 37. Ke1 Bb4+ { Every black move from here is a check. }
-  ( 37... Re2+ { This mates one move sooner. }
+35. Kg1 Bc5+ 36. Kf1 Ng3+ 37. Ke1 Bb4+ { Every black move from here is a check. [%claim black-mates-4] }
+  ( 37... Re2+ { This mates one move sooner. [%claim black-mates-3] }
     38. Kd1 Bb3+ 39. Kc1 Ba3+ 40. Kb1 Re1# )
 38. Kd1 Bb3+ 39. Kc1 Ne2+ 40. Kb1 Nc3+ 41. Kc1 Rc2# { Checkmate. A rook, two bishops and a knight work together, while the white queen watches from b8. } 0-1

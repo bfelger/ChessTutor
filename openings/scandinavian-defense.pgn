@@ -9,7 +9,7 @@
 2. exd5 2... Qxd5 { Recapture with the queen. }
   ( 2... Nf6 { [%name "Scandinavian Defense: Modern Variation"] Develop first and win the pawn back later. }
     3. d4 Nxd5 4. Nf3 g6 5. Be2 Bg7 )
-3. Nc3 { White gains a tempo on the queen. } 3... Qa5 { Retreat to a safe square that keeps pressure on the knight on c3. }
+3. Nc3 { White gains a tempo on the queen. [%claim threatens-Nxd5] } 3... Qa5 { Retreat to a safe square that keeps pressure on the knight on c3. }
   ( 3... Qd6 { A more modest retreat that avoids a pin. }
     4. d4 Nf6 5. Nf3 a6 )
 4. d4 4... Nf6 { Develop and fight for the center. }

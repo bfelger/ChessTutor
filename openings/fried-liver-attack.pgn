@@ -5,13 +5,13 @@
 
 { White sends the knight at f7 early and, if Black recaptures on d5 carelessly, sacrifices it to drag the king into the open. }
 1. e4 { [%name "King's Pawn Opening"] Open lines for the queen and bishop. } 1... e5 { [%name "Open Game"] }
-2. Nf3 { Attack e5 while developing. } 2... Nc6
-3. Bc4 { [%name "Italian Game"] Aim at f7, which only the king defends. } 3... Nf6 { [%name "Two Knights Defense"] Black counterattacks e4. }
-4. Ng5 { [%name "Two Knights Defense: Knight Attack"] Knight and bishop both hit f7. }
+2. Nf3 { Attack e5 while developing. [%claim threatens-Nxe5] } 2... Nc6
+3. Bc4 { [%name "Italian Game"] Aim at f7, which only the king defends. } 3... Nf6 { [%name "Two Knights Defense"] Black counterattacks e4. [%claim threatens-Nxe4] }
+4. Ng5 { [%name "Two Knights Defense: Knight Attack"] Knight and bishop both hit f7. [%claim threatens-Nxf7, threatens-Bxf7+] }
 4... d5 { Blocks the bishop. This is Black's normal answer. }
-  ( 4... Bc5 { [%name "Traxler Counterattack"] Black ignores the threat and attacks f2. }
+  ( 4... Bc5 { [%name "Traxler Counterattack"] Black ignores the threat and attacks f2. [%claim threatens-Bxf2+] }
     5. Bxf7+ { The safest reply: take a pawn and keep your king out of trouble. } 5... Ke7 6. Bb3 Rf8 7. O-O )
-5. exd5 { Win a pawn and attack c6. } 5... Nxd5 { The natural recapture, but it allows the sacrifice. }
+5. exd5 { Win a pawn and attack c6. [%claim threatens-dxc6] } 5... Nxd5 { The natural recapture, but it allows the sacrifice. }
   ( 5... Na5 { [%name "Two Knights Defense: Polerio Defense"] The best defense: Black gives up a pawn to chase your pieces. }
     6. Bb5+ { Keep the extra pawn with check. } 6... c6 7. dxc6 bxc6 8. Be2 h6 9. Nf3 e4 10. Ne5 { The knight finds a strong square. } )
 6. Nxf7 { [%name "Fried Liver Attack"] The sacrifice: the knight forks the queen and rook, so the king must take it. } 6... Kxf7
@@ -19,10 +19,10 @@
 8. Nc3 { Pile up on the pinned knight on d5. }
 8... Ncb4 { Black defends d5 again and eyes c2. }
   ( 8... Nce7 { The other way to support d5. }
-    9. d4 { Open the center while the king is stuck there. } 9... c6 10. Bg5 { Attack a defender of d5. } 10... h6
-    11. Bxe7 Bxe7 12. O-O-O { Bring the rook to the d-file. } 12... Rf8 13. Qe4 )
-9. Qe4 { Protect c2 and keep the pressure on the center. } 9... c6
-10. a3 { Drive the knight back. } 10... Na6
+    9. d4 { Open the center while the king is stuck there. } 9... c6 10. dxe5 { Take a second pawn for the piece and open the d-file toward d5. [%claim white-better] } 10... Qe8
+    11. Be3 { Develop and get ready to castle. } 11... b5 12. Bb3 Qg6 13. O-O-O { Bring the rook to the d-file, against the knight. [%claim white-wins] } )
+9. Qe4 { Protect c2 and keep the pressure on the center. This is the traditional move; engines prefer 9. O-O, which lets c2 go for faster development. [%accept "Traditional main line, kept for its practical chances at club level. 9. O-O is stronger (depth 26: +0.72 against -0.85)."] } 9... c6
+10. a3 { Drive the knight back. [%claim threatens-axb4] } 10... Na6
 11. d4 { Break open the position around the black king. } 11... Nac7
-12. Bf4 { Develop and hit e5. } 12... Kf7
-13. Bxe5 { White has two pawns for the piece and the safer king. } *
+12. Bf4 { Develop and hit e5. [%claim threatens-Bxe5] } 12... Kf7
+13. Bxe5 { White has two pawns for the piece and the safer king. With best play Black is a little better, but a king this exposed is hard to defend over the board. Keep the pressure on. [%claim black-better] } *

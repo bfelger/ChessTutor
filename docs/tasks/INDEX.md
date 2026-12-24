@@ -40,7 +40,7 @@ Model tier: **small** = Haiku-class, **mid** = Sonnet-class, **large** = Opus-cl
 | [T-030](T-030-early-games.md) | Famous games, part 1 (1851–1910) | 5 Content | T-026 | large + human review | done |
 | [T-031](T-031-modern-games.md) | Famous games, part 2 (1918–1999) | 5 Content | T-030 | large + human review | done |
 | [T-032](T-032-engine-analysis.md) | Engine analysis tool (Stockfish) | 6 Content tooling | T-024, T-026 | large | done |
-| [T-033](T-033-analyze-content.md) | First engine review of all content | 6 Content tooling | T-031, T-032 | large + human review | ready |
+| [T-033](T-033-analyze-content.md) | First engine review of all content | 6 Content tooling | T-031, T-032 | large + human review | done |
 
 ## Tracks that can run in parallel
 
