@@ -11,6 +11,7 @@ focused on one thing, so you shouldn't need to skim the rest.
 | Picking the next task / planning | `tasks/INDEX.md` | |
 | Writing a new task | `tasks/_TEMPLATE.md`, `conventions.md#writing-tasks`, `architecture.md#module-map` | Add a row to `tasks/INDEX.md` |
 | Adding or editing an opening (content) | `specs/opening-format.md` | `npm run validate` |
+| Adding or editing a famous game (content) | `specs/game-format.md` | `npm run validate` |
 | Changing a core module | `architecture.md#module-map` → that module's spec | |
 | Changing UI / layout | `specs/app-shell.md`, `specs/ui-views.md`, and `specs/board-view.md` if it's board work | |
 | Asking "why is it built like this?" | `adr/` (titles below) | |
@@ -20,7 +21,7 @@ focused on one thing, so you shouldn't need to skim the rest.
 ## All documents
 
 ### Product and architecture
-- `vision.md`: goals, user stories (US-1…US-7), and non-goals
+- `vision.md`: goals, user stories (US-1…US-8), and non-goals
 - `architecture.md`: layers, directory layout, **module map** (module → spec → task → tests), data flow
 - `conventions.md`: code style, TDD loop, definition of done, how to write tasks
 - `glossary.md`: chess and project terms
@@ -37,9 +38,12 @@ focused on one thing, so you shouldn't need to skim the rest.
 | `specs/trainer.md` | Learn and Practice sessions (state machines) | core |
 | `specs/quiz.md` | Questions for the Identify quiz | core |
 | `specs/progress.md` | Storage wrapper, progress records, spaced repetition | core |
+| `specs/game-format.md` | The PGN format and content rules for famous games (**for humans adding games**) | data |
+| `specs/game-builder.md` | Shared position tree; parsed game → validated `Game`; validate CLI | core |
+| `specs/game-repository.md` | Shared content loader; loading the famous games | core |
 | `specs/board-view.md` | Board rendering, move input, geometry helpers | ui |
 | `specs/app-shell.md` | index.html, router, settings, layout, view lifecycle | ui |
-| `specs/ui-views.md` | Home, Learn, Practice, Identify and Progress screens | ui |
+| `specs/ui-views.md` | Home, Learn, Practice, Identify, Progress and Games screens | ui |
 
 ### Decisions (ADRs)
 - `adr/0001-vanilla-esm-no-build.md`
@@ -47,6 +51,7 @@ focused on one thing, so you shouldn't need to skim the rest.
 - `adr/0003-openings-as-pgn-files.md`
 - `adr/0004-testing-strategy.md`
 - `adr/0005-local-storage-persistence.md`
+- `adr/0006-famous-games-as-pgn-files.md`
 
 ### Tasks
 - `tasks/INDEX.md`: the backlog, with status, dependencies and suggested model tier

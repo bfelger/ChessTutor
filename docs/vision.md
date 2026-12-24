@@ -16,15 +16,17 @@ Tasks and specs refer to these by ID.
 | **US-5 Author** | I want to add openings as SAN lines with annotations and comments. | Write a `.pgn` file and add it to `openings/manifest.json`. `npm run validate` reports illegal moves with line numbers. |
 | **US-6 Devices** | I want it to work well on my phone and my desktop. | Tap-tap and drag both work. Portrait phone layout with no horizontal scroll. Board fits the viewport. |
 | **US-7 Progress** | I want the app to remember what I know and focus on what I don't. | Accuracy is stored per move. Spaced repetition picks the moves that are due. Progress can be exported and imported as JSON. |
+| **US-8 Famous games** | I want to explore famous historical games with commentary, so I can see how great players used the ideas I'm learning. | A Games list shows each game's title, players, year and result. I can step through a game with notes and side variations. Games link to the matching opening and back. The notes are original or credited public-domain work. |
 
 ## Non-goals
 
 - No engine analysis or evaluation
 - No online play, accounts or backend
 - No build tooling, framework or npm runtime dependencies
-- No full PGN game databases (one opening tree per file is enough)
+- No full PGN game databases, search or bulk import. Famous games (US-8) are a small, hand-picked set, one per file
 
 ## Future ideas (not planned)
 
 Board arrows and highlights from `[%cal]`/`[%csl]` comments, an offline PWA (T-022 is
-optional), sound, and importing a repertoire from Lichess or Chess.com.
+optional), sound, importing a repertoire from Lichess or Chess.com, and "guess the move"
+in famous games.

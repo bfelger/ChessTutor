@@ -31,6 +31,14 @@ Model tier: **small** = Haiku-class, **mid** = Sonnet-class, **large** = Opus-cl
 | [T-021](T-021-accessibility.md) | Accessibility: keyboard and SAN entry, ARIA | 3 Polish | T-014 | mid | done |
 | [T-022](T-022-pwa-offline.md) | PWA / offline (optional) | 3 Polish | T-015 | small | ready |
 | [T-023](T-023-shared-position-names.md) | Shared positions: quiz distractors + validate warning | 4 Content tooling | T-005, T-007, T-010 | mid | done |
+| [T-024](T-024-game-builder.md) | Shared position tree and game builder | 5 Famous games | T-005 | mid | ready |
+| [T-025](T-025-game-repository.md) | Shared content loader and game repository | 5 Famous games | T-006, T-024 | small | todo |
+| [T-026](T-026-validate-games.md) | Validate games CLI and the Opera Game | 5 Famous games | T-024 | small + human review | todo |
+| [T-027](T-027-line-player.md) | Extract the line player from the Learn view | 5 Famous games | T-016, T-021 | mid | ready |
+| [T-028](T-028-games-views.md) | Games list and game view | 5 Famous games | T-025, T-026, T-027 | mid | todo |
+| [T-029](T-029-game-opening-links.md) | Link games and openings | 5 Famous games | T-028 | small | todo |
+| [T-030](T-030-early-games.md) | Famous games, part 1 (1851–1910) | 5 Content | T-026 | large + human review | todo |
+| [T-031](T-031-modern-games.md) | Famous games, part 2 (1918–1999) | 5 Content | T-030 | large + human review | todo |
 
 ## Tracks that can run in parallel
 
@@ -45,6 +53,13 @@ Board UI: T-001 ─ T-013 ─ T-014
 Views:    (T-006, T-011, T-013) ─ T-015 ─┬─ T-016 ─ T-017
                                          ├─ T-018
                                          └─ T-019        ─── T-020
+```
+Famous games (US-8):
+```
+T-024 ─┬─ T-025 ───────────┐
+       └─ T-026 ─┬─────────┼─ T-028 ─ T-029
+T-027 ───────────┼─────────┘
+                 └─ T-030 ─ T-031 (content)
 ```
 Up to three agents can work at once without touching the same files: one on the core
 track, one on the board track, and one on content.

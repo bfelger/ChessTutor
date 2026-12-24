@@ -10,7 +10,7 @@
 `maskable` 512). `index.html` also has `<meta name="theme-color">` and an
 `apple-touch-icon`.
 
-## Service worker (`sw.js`, served from the site root so its scope covers the app)
+## Service worker (`sw.js`, served from the site root so its scope covers the app) {#service-worker}
 - **App files** (`index.html`, `styles/*`, `src/**`, `vendor/chess.js`, `assets/**`,
   manifest, icons): **cache-first** in a versioned cache named `chess-tutor-app-vN`.
   They are precached on `install`. Bump `VERSION` in `sw.js` to ship app changes;
@@ -22,6 +22,8 @@
 - Only same-origin `GET` requests are handled. Navigations fall back to cached
   `index.html` when offline.
 - `install` calls `skipWaiting()` and `activate` calls `clients.claim()`.
+
+- **Games** (`games/*`, T-028): handled exactly like openings, in the same `chess-tutor-openings` cache.
 
 ## Registration (`src/app.js`)
 - Register `sw.js` only when `'serviceWorker' in navigator`.

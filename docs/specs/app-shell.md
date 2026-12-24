@@ -9,7 +9,7 @@
   `<div id="toast" role="status" aria-live="polite">`.
 - Loads `styles/*.css` and `<script type="module" src="src/app.js">`.
 - `<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">`.
-- Nav links: Openings `#/`, Identify `#/identify`, Progress `#/progress`, and an
+- Nav links: Openings `#/`, Identify `#/identify`, Games `#/games` (T-028), Progress `#/progress`, and an
   **Advanced** toggle switch.
 
 ## Router (`src/ui/router.js`)
@@ -24,6 +24,8 @@ export function createRouter({ routes, onRoute, win = window }): {start(), navig
 | `#/practice/:id` | `practice` | `id` |
 | `#/identify` and `#/identify/explore` | `identify` | `tab: 'quiz'|'explore'` |
 | `#/progress` | `progress` | |
+| `#/games` (T-028) | `games` | |
+| `#/game/:id` (T-028) | `game` | `id` |
 | anything else | `not-found` | `hash` |
 
 Router test cases (node, `parseHash` only): **TC-R1** each row above; **TC-R2** a
@@ -43,17 +45,22 @@ Every view module exports:
 ```js
 export function mount(container: HTMLElement, ctx: AppContext, params): () => void; // returns unmount
 ```
-`AppContext = { repo, index, progress, settings, router, toast(msg), loadErrors }`
+`AppContext = { repo, index, progress, settings, router, toast(msg), loadErrors, games, gameErrors }`
 (`loadErrors` is the `errors` array from `repo.loadAll()`; Home lists it).
+`games` is the `GameRepository` and `gameErrors` its `LoadError[]`; Games lists them (T-028).
 `app.js` unmounts the previous view before mounting the next one. Views must remove
 every listener and timer when unmounted.
 
-## `app.js` startup
+## `app.js` startup {#startup}
 1. `storage = createSafeStorage(tryLocalStorage())`. If it's degraded, toast "Progress
    won't be saved (storage unavailable)".
 2. `repo.loadAll()`. If there's a ManifestError, show a full-page error. If individual
    files fail, show a toast and list them on Home.
 3. Build the index, progress store and settings, then start the router.
+
+**Games (T-028):** `games.loadAll()` starts in parallel with step 2 and is awaited before the
+router starts. It never stops startup and shows no toast. If it rejects, `gameErrors` is
+`[{file:'manifest.json', errors:[{code:'manifest', message}]}]`.
 
 ## Layout {#layout}
 - CSS custom properties live in `base.css`: colors (with a `prefers-color-scheme: dark` variant), spacing, and `--board-max`.

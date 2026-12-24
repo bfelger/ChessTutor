@@ -20,4 +20,6 @@
 | **Verdict** | The result of a learner move in Practice: `correct`, `alternative`, `wrong` or `illegal`. |
 | **Move key** | `openingId|positionKeyBefore|uci`. Identifies a learner move for progress tracking, and still works if the PGN is edited. |
 | **Out of book** | The position isn't in any loaded opening. |
+| **Famous game** | A complete historical game with notes, stored in `games/`. Never used by Identify, Practice or Progress. See `specs/game-format.md`. |
+| **Annotator** | Whoever wrote a famous game's notes. `Chess Tutor` means original prose for this app. |
 | **Core / ui** | The two code layers: `src/core` is pure logic and testable in Node; `src/ui` is DOM code. |

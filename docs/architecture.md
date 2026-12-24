@@ -14,7 +14,7 @@
  │          │          passed in. Unit-tested in Node.              │
  │          └── src/core/chess-adapter.js ── vendor/chess.js        │
  └──────────────────────────────────────────────────────────────────┘
-   data: openings/manifest.json + openings/*.pgn  (fetched at startup)
+   data: openings/manifest.json + openings/*.pgn, and the same in games/  (fetched at startup)
 ```
 
 Dependency rules (see `CLAUDE.md`):
@@ -34,11 +34,13 @@ src/
     router.js
     settings.js
     board/                 board-view.js, board-input.js, geometry.js
-    views/                 home-, learn-, practice-, identify-, progress-view.js
+    views/                 home-, learn-, practice-, identify-, progress-, games-, game-view.js,
+                           line-player.js (shared by Learn and Game)
 vendor/chess.js            vendored rules library (ADR-0002)
 assets/pieces/             piece SVGs + LICENSE
 openings/                  manifest.json + *.pgn (content)
-scripts/                   serve.js, validate-openings.js
+games/                     manifest.json + *.pgn (famous games, US-8)
+scripts/                   serve.js, validate-openings.js, validate-games.js
 tests/
   core/*.test.js           node:test unit tests, one per core module
   ui/*.test.js             node:test tests for pure UI helpers (geometry, router parsing)
@@ -72,6 +74,15 @@ There's one row per module. A task's *Context* list is mostly taken from this ta
 | Router / settings / shell | `src/ui/router.js`, `src/ui/settings.js`, `src/ui/dom.js`, `src/app.js`, `index.html` | `specs/app-shell.md` | T-015 | `tests/ui/router.test.js`, `tests/ui/settings.test.js`, `tests/e2e/shell.spec.js` |
 | NAG symbols | `src/ui/nag.js` | `specs/ui-views.md#learn` | T-016 | `tests/ui/nag.test.js` |
 | Views | `src/ui/views/*.js` | `specs/ui-views.md` | T-016–T-019 | `tests/e2e/*.spec.js` |
+| Position tree | `src/core/position-tree.js` | `specs/game-builder.md#position-tree` | T-024 | `tests/core/position-tree.test.js` |
+| Game builder | `src/core/game-builder.js` | `specs/game-builder.md` | T-024 | `tests/core/game-builder.test.js` |
+| Content loader | `src/core/content-loader.js` | `specs/game-repository.md#content-loader` | T-025 | `tests/core/content-loader.test.js` |
+| Game repository | `src/core/game-repository.js` | `specs/game-repository.md` | T-025 | `tests/core/game-repository.test.js` |
+| Validate games CLI | `scripts/validate-games.js` | `specs/game-builder.md#cli` | T-026 | `tests/core/validate-games.test.js` |
+| Line player | `src/ui/views/line-player.js` | `specs/ui-views.md#line-player` | T-027 | `tests/e2e/learn.spec.js`, `games.spec.js` |
+| Games views | `src/ui/views/games-view.js`, `game-view.js` | `specs/ui-views.md#games` | T-028, T-029 | `tests/e2e/games.spec.js` |
+
+Modules from T-024 on exist only once their task is `done` (`tasks/INDEX.md`).
 
 ## Shared data shapes
 
@@ -79,6 +90,7 @@ Their full definitions are in the specs. This is the summary.
 
 - `ParsedPgn { headers, root: MoveNode }`: syntax only (pgn-parser)
 - `Opening { id, name, eco, side, description, root: PositionNode }`: validated and enriched (opening-builder)
+- `Game { id, title, white, black, year, result, openingId, …, root: PositionNode }`: validated famous game (game-builder)
 - `PositionNode`: a MoveNode plus `fen`, `key`, `keyBefore`, `uci`, `from`, `to`, `level`, `lineName`, `learnerMove` (opening-builder)
 - `MoveInfo { san, uci, from, to, piece, color, promotion?, captured?, fenAfter }` (chess-adapter)
 
@@ -87,9 +99,10 @@ Their full definitions are in the specs. This is the summary.
 ```
 app.js → repository.loadAll(fetchText) → parsePgn → buildOpening → Opening[]
        → identifier.buildPositionIndex(openings)
+app.js → games.loadAll(fetchText) → parsePgn → buildGame → Game[]   (in parallel; never blocks startup; T-028)
        → progress = createProgressStore(safeLocalStorage())
        → router.start() → view.mount(container, ctx)
-ctx = { repo, index, progress, settings, router }
+ctx = { repo, index, progress, settings, router, games, gameErrors }
 ```
 
 ## Runtime constraints

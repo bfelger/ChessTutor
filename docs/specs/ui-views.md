@@ -1,6 +1,6 @@
 # Spec: UI views
 
-**Files:** `src/ui/views/{home,learn,practice,identify,progress}-view.js`, `styles/views.css`
+**Files:** `src/ui/views/{home,learn,practice,identify,progress,games,game}-view.js`, `src/ui/views/line-player.js`, `styles/views.css`
 **Lifecycle and layout:** `specs/app-shell.md` · **Board:** `specs/board-view.md`
 Each section is one task. Views stay thin: all decisions come from core APIs.
 Each view root carries `data-view="<name>"` for tests.
@@ -88,6 +88,73 @@ Two tabs:
   confirmation, per opening or all).
 - **E2E:** after one practice attempt, the table shows Seen ≥ 1; export and then
   import round-trips.
+
+---
+
+## Line player (T-027) {#line-player}
+The stepping UI shared by Learn and Game: board, title, move list, comment, branches, and
+the control bar. It keeps the layout, class names, `data-role`/`data-action` attributes,
+keyboard, swipe and announcements described in *Learn*.
+```js
+export function createLinePlayer(container, {
+  session,                       // LearnSession
+  orientation,                   // 'white' | 'black'
+  showCoordinates,               // boolean
+  title,                         // (LearnState) => string
+  isAdvanced,                    // () => boolean; which moves the move list shows
+  beforeMoves = null,            // Node placed under the title
+  afterControls = null,          // Node placed under the control bar
+  mainLineReturn = false,        // see Game
+}): { update(state: LearnState), destroy() };
+```
+- The view creates the session and the `data-view` root, and handles "not found".
+- `update` renders a state the view got from the session itself (Learn uses it after `setAdvanced`).
+- `destroy` removes every listener, the board and the DOM it added.
+
+## Games (T-028) {#games}
+```
+│ Famous games                                            │
+│ ┌─────────────────────────────────────────────────────┐ │
+│ │ The Opera Game                                      │ │
+│ │ Paul Morphy – Duke of Brunswick and Count Isouard   │ │
+│ │ Paris, 1858 · 1-0 · Philidor Defense                │ │
+│ └─────────────────────────────────────────────────────┘ │
+```
+- One card per `ctx.games.list()` entry, in manifest order. The title links to `#/game/:id`.
+- An unknown year or missing opening name is left out, along with its separator.
+- `ctx.gameErrors` appear as a collapsible warning list, like Home's. With no games, show "No games available."
+- **E2E** (`tests/e2e/games.spec.js`, games fixtures):
+  - **TC-GL1** The Games nav link opens the list, with title, players, year and result on each card.
+  - **TC-GL2** Clicking a title opens that game.
+  - **TC-GL3** With `games/manifest.json` returning 404, Home still works, and Games shows the warning and "No games available."
+
+## Game (T-028) {#game}
+- A line player with `createLearnSession(game, {advanced:true})` and `isAdvanced: () => true`.
+  The Advanced setting has no effect here: variations are always available.
+- Orientation = `game.orientation`. Title = `game.title`.
+- Under the title: players, event, site, year, result, and "Notes: <annotator>".
+- At the start position the comment area shows the introduction (the root comments).
+- **`mainLineReturn`:** while the current node is off the main line (its id has a segment
+  other than `0`), show a **[Back to game]** button that goes to the last main-line move
+  before the variation. Hidden on the main line.
+- An unknown id shows a friendly "Game not found" with a link to `#/games`.
+- Nothing is recorded in progress.
+- **E2E:**
+  - **TC-GW1** The start position shows the introduction, players, result and annotator.
+  - **TC-GW2** Next shows the move's comment; End reaches the last move and disables Next.
+  - **TC-GW3** With Advanced off, a branch button still appears where the fixture has a variation.
+  - **TC-GW4** Entering the variation shows [Back to game]; clicking it returns to the main line and hides the button.
+  - **TC-GW5** A game with `Orientation "black"` starts with Black at the bottom.
+  - **TC-GW6** An unknown id shows "Game not found"; an axe scan of the list and a game reports no `serious` or `critical` violations.
+
+## Links between games and openings (T-029) {#game-links}
+- **Learn:** if `ctx.games.byOpening(opening.id)` isn't empty, show "Famous games" with a link
+  to each one (`title (year)`) under the controls.
+- **Game:** if `game.openingId` is a loaded opening, show a "Learn the <opening name>" link to
+  `#/learn/:id` under the controls. If it isn't loaded, show nothing.
+- **E2E:** **TC-LK1** Learn for `italian-game` links to the fixture game, and the link works.
+  **TC-LK2** An opening with no games shows no "Famous games" heading. **TC-LK3** The game links
+  back to Learn; a game with no `OpeningId` has no link.
 
 ---
 
