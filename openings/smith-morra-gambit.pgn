@@ -1,0 +1,58 @@
+[Id "smith-morra-gambit"]
+[Opening "Smith-Morra Gambit"]
+[ECO "B21"]
+[Side "white"]
+
+{ An attacking answer to the Sicilian. White gives one pawn for quick development and open c- and d-files for the rooks. The plan is easy to remember: knights to c3 and f3, bishop to c4, castle, queen to e2, rooks to d1 and c1. Good defense keeps Black level, but one slip is often punished at once. }
+1. e4 { [%name "King's Pawn Opening"] } 1... c5 { [%name "Sicilian Defense"] }
+2. d4 { Open the center right away. [%claim threatens-dxc5] } 2... cxd4
+3. c3 { [%name "Smith-Morra Gambit"] Offer a pawn to open lines and gain time. }
+3... dxc3 { [%name "Smith-Morra Gambit Accepted"] }
+  ( 3... Nf6 { [%name "Smith-Morra Gambit Declined: Alapin Formation"] Black attacks e4 instead of taking. [%claim threatens-Nxe4] }
+    4. e5 { Push past and chase the knight. [%claim threatens-exf6] } 4... Nd5
+    5. Nf3 Nc6 6. Bc4 { Develop and hit the knight. [%claim threatens-Bxd5] }
+    6... Nb6 7. Bb3 { Keep the bishop on its diagonal to f7. }
+    7... d5 8. exd6 { Take en passant to keep the position open. }
+    8... Qxd6 9. O-O { You are ahead in development and will win back the d4 pawn or gain time for it. [%claim equal] } )
+  ( 3... d5 { [%name "Smith-Morra Gambit Declined: Scandinavian Formation"] Black strikes back in the center. }
+    4. exd5 Qxd5 5. cxd4 { Now you have a pawn in the center. } 5... Nc6 6. Nf3 { Protect d4 and develop. }
+    6... Bg4 { Black pins the knight and attacks d4 a second time. }
+    7. Nc3 { Hit the queen and let Black have the d4 pawn. [%claim threatens-Nxd5] }
+    7... Bxf3 8. gxf3 Qxd4 9. Qxd4 Nxd4
+    10. Nb5 { Attack the knight and threaten the fork on c7. [%claim threatens-Nxd4, threatens-Nc7+] } )
+  ( 3... d3 { [%name "Smith-Morra Gambit Declined: Push Variation"] Black gives the pawn back to keep the files closed. }
+    4. Bxd3 Nc6 5. Nf3 d6 6. O-O Nf6
+    7. c4 { Take space. The pawns on c4 and e4 hold down ...d5. }
+    7... g6 8. Nc3 Bg7 9. h3 { Stop ...Bg4 before you develop the c1 bishop. }
+    9... O-O 10. Be3 { You have more space and lost no pawn. [%claim white-better] } )
+4. Nxc3 { One pawn down, but a knight is out and the c- and d-files are open. } 4... Nc6
+5. Nf3 { Develop and control e5. } 5... d6
+  ( 5... e6 { Black blunts the bishop that is coming to c4. }
+    6. Bc4 { Put it there anyway. }
+    6... Qc7 { [%name "Smith-Morra Gambit Accepted: Siberian Variation"] Black sets a trap. }
+      ( 6... a6 { Black takes b5 away from your pieces. }
+        7. O-O Nge7 8. Bg5 { Pin the knight and make Black decide. } 8... f6
+        9. Be3 { The pin is gone, but ...f6 has weakened e6. Your free play makes up for the pawn. [%claim equal] } )
+    7. O-O Nf6 { Black hopes for 8. Qe2 Ng4 9. h3?? Nd4!, which wins the queen because of the mate on h2. }
+    8. Nb5! { Skip Qe2 and avoid the trap. The queen has to move. [%claim threatens-Nxc7+] }
+    8... Qb8 9. e5! { Open lines while Black's king is in the center. [%claim threatens-exf6] }
+    9... Nxe5 10. Nxe5 Qxe5 { Black is two pawns up, with nothing but the queen in play. }
+    11. Re1 { Gain time on the queen. [%claim threatens-Rxe5, white-better] }
+    11... Qb8 12. Qd4 { Keep the bishop off c5 and prepare Bf4, hitting the queen again. [%claim threatens-Bf4, white-better] } )
+6. Bc4 { The best square: the bishop looks at f7. }
+6... e6 { Black shuts the diagonal. }
+  ( 6... Nf6 { It looks natural, but it allows a break in the center. }
+    7. e5! { Attack the knight and open the d-file. [%claim threatens-exf6] }
+    7... dxe5
+      ( 7... Nxe5?? { This loses at once. }
+        8. Nxe5 dxe5 9. Bxf7+! { Pull the king away from the queen. }
+        9... Kxf7 10. Qxd8 { Black has lost the queen. [%claim white-wins] } )
+    8. Qxd8+ Nxd8 9. Nb5 { Threaten the fork on c7. [%claim threatens-Nc7+] }
+    9... Rb8 10. Nxe5 { You are still a pawn down, but your pieces are all over the board and Black's are at home. [%claim white-better] } )
+7. O-O { Castle before starting anything. } 7... Nf6
+8. Qe2 { Clear d1 for the rook and support e5. } 8... Be7
+9. Rd1 { Stand opposite the queen. Now e5 is a threat, because the d6 pawn is pinned. [%claim threatens-e5] }
+9... e5 { Black stops e5, but leaves a hole on d5. }
+10. Be3 { Develop the last minor piece. } 10... O-O
+11. Rac1 { All your pieces are in play, and both rooks have open files. } 11... Be6
+12. b4 { Gain space and get ready to push the c6 knight away. White's activity makes up for the pawn. [%claim threatens-b5, equal] } *

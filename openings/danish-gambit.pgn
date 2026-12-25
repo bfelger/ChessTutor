@@ -1,0 +1,63 @@
+[Id "danish-gambit"]
+[Opening "Danish Gambit"]
+[ECO "C21"]
+[Side "white"]
+
+{ White gives up two pawns to point both bishops at Black's king before Black has a single piece out. One careless move and Black can be lost. It is a gamble, though: a well-prepared opponent can give the pawns back and reach a level game, so learn that line too. }
+1. e4 { [%name "King's Pawn Opening"] Grab the center and open lines for the queen and bishop. } 1... e5 { [%name "Open Game"] }
+2. d4 { [%name "Center Game"] Open the center at once. [%claim threatens-dxe5] } 2... exd4
+3. c3 { [%name "Danish Gambit"] Offer a pawn instead of recapturing with the queen, which would only be chased by ...Nc6. }
+3... dxc3 { [%name "Danish Gambit Accepted"] }
+  ( 3... d5 { [%name "Danish Gambit Declined: Sorensen Defense"] Black leaves the pawn and strikes back in the center. }
+    4. exd5 Qxd5 5. cxd4 { Take the pawn back. You have a lone d-pawn, but easy development. }
+    5... Nc6 6. Nf3 { Protect d4 and develop. }
+    6... Bg4 { Black pins the knight to put more pressure on d4. }
+      ( 6... Nf6 7. Nc3 { Develop and hit the queen. [%claim threatens-Nxd5] }
+        7... Bb4 { Black pins the knight, so the queen can stay. }
+        8. Be2 O-O 9. O-O { Both sides are castled and White has free piece play. [%claim equal] } )
+    7. Be2 { Break the pin on the knight. } 7... Bb4+ 8. Nc3 Bxf3 9. Bxf3 { Hit the queen. [%claim threatens-Bxd5] }
+    9... Qc4 { Black stops White from castling and attacks d4 again. }
+    10. Bxc6+ { Remove one attacker of d4 and damage Black's pawns. }
+    10... bxc6 11. Qe2+ { Offer the queen trade that solves the problem of your king. }
+    11... Qxe2+ 12. Kxe2 { With queens off, the king is fine in the center. [%claim equal] } )
+4. Bc4 { Offer a second pawn. The bishop takes aim at f7. The calmer 4. Nxc3 is also good. }
+4... cxb2
+  ( 4... d6 { Black is happy with one pawn. }
+    5. Nxc3 { Now take the pawn on c3 and develop. } 5... Nc6 6. Nf3 Nf6
+    7. Qb3 { Line up the queen and bishop against f7. [%claim threatens-Bxf7+] }
+    7... Qd7 8. Ng5 { Bring a third attacker. Your active pieces make up for the pawn. [%claim threatens-Nxf7, equal] } )
+5. Bxb2 { This is the position you gave two pawns for: the bishops rake across the board at f7 and g7. }
+5... d5 { [%name "Danish Gambit Accepted: Schlechter Defense"] The best-known defense. Black gives a pawn back to free the pieces. }
+  ( 5... Bb4+ { Black develops with check, but the bishop leaves g7 without a defender. }
+    6. Nc3 { Block the check and develop. } 6... Nf6
+    7. Nge2 { Get ready to castle. The knight also backs up c3. 7. Qb3 is a good alternative. }
+    7... Nxe4? { Greedy. Black opens more lines against an uncastled king. }
+    8. O-O { King to safety first. The attack will not run away. [%claim threatens-Nxe4, white-better] }
+    8... Nxc3 9. Nxc3 { [%claim threatens-Re1+] }
+    9... Bxc3 10. Bxc3 { Black is three pawns up, but your bishops now rule the board. [%claim threatens-Bxg7, white-wins] }
+    10... O-O?? { It looks like safety, but the king castles straight into the bishops. }
+    11. Qg4 { Threaten mate on g7. [%claim threatens-Qxg7#, white-mates] }
+    11... g6 12. Qd4 { Take over the long diagonal. The f-pawn cannot block, because your c4 bishop pins it to the king. [%claim threatens-Qg7#, white-mates] }
+    12... Re8 13. Qh8# )
+  ( 5... d6 { Black keeps both pawns and builds a solid wall in the center. }
+    6. Nf3 Nc6 7. O-O { Develop and castle. There is no need to rush. }
+    7... Be6 { Black offers to trade your best attacker. }
+    8. Bxe6 fxe6 9. Qb3 { Attack e6 and b7 together. [%claim threatens-Qxe6+] }
+    9... Qd7 { Do not grab b7 now: after 10. Qxb7 Rb8 your queen must run and the bishop on b2 falls. Bring out the b1 knight instead. }
+    10. Nbd2 { Finish developing. Black is two pawns up, but the king is still in the center. [%claim equal] } )
+  ( 5... Nf6 { Black develops and attacks e4. [%claim threatens-Nxe4] }
+    6. Nc3 { Protect e4 and develop. } 6... Nc6 7. Nf3 d6
+    8. Qb3 { Line up against f7. [%claim threatens-Bxf7+] } 8... Qd7
+    9. Ng5 { Add a third attacker to f7. [%claim threatens-Nxf7, equal] } )
+6. Bxd5 { Take with the bishop and keep aiming at f7. } 6... Nf6 { Black attacks the bishop and dares you to strike. [%claim threatens-Nxd5] }
+7. Bxf7+! { The bishop is offered to pull the king away from the queen. }
+7... Kxf7 8. Qxd8 { Black's queen falls, but it is not over. }
+8... Bb4+ { The point: Black gives check and uncovers the rook, which attacks your queen. [%claim equal] }
+9. Qd2 { Give the queen back in the best way. It is the only good move. } 9... Bxd2+
+10. Nxd2 { Count the material: it is level. You have more pawns on the kingside, Black has more on the queenside. [%claim equal] }
+10... Re8 11. Ngf3 { Develop. The e4 pawn is safer than it looks. } 11... Nc6
+12. O-O { Castle and play the endgame: push your extra kingside pawns when you are ready. }
+12... Kg8
+  ( 12... Nxe4? { Black takes the pawn, but it costs a piece. }
+    13. Nxe4 { [%claim white-wins] } 13... Rxe4 14. Ng5+ { Taking back loses to this fork: king and rook are both attacked. [%claim white-wins] } )
+13. Rfe1 { Protect e4 and put the rook behind your extra pawns. [%claim equal] } *

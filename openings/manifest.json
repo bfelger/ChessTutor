@@ -12,6 +12,7 @@
     { "file": "frankenstein-dracula.pgn" },
     { "file": "petrov-defense.pgn" },
     { "file": "philidor-defense.pgn" },
+    { "file": "danish-gambit.pgn" },
     { "file": "wayward-queen-attack.pgn" },
     { "file": "kiddie-countergambit.pgn" },
     { "file": "pirc-defense.pgn" },
@@ -25,6 +26,7 @@
     { "file": "nimzo-indian-defense.pgn" },
     { "file": "grunfeld-defense.pgn" },
     { "file": "queens-gambit-declined.pgn" },
-    { "file": "sicilian-najdorf.pgn" }
+    { "file": "sicilian-najdorf.pgn" },
+    { "file": "smith-morra-gambit.pgn" }
   ]
 }
